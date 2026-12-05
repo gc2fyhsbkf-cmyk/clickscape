@@ -1,7 +1,7 @@
 // Clickscape service worker — keeps the game playable offline.
 // Bump VERSION whenever you change any file so phones pick up the update.
-const VERSION = 'clickscape-v13.34';
-const FILES = ['./', 'index.html', 'style.css?v=13.34', 'app.js?v=13.34', 'manifest.webmanifest?v=13.34', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'art/ui/logo.webp'];
+const VERSION = 'clickscape-v13.37';
+const FILES = ['./', 'index.html', 'style.css?v=13.37', 'app.js?v=13.37', 'manifest.webmanifest?v=13.37', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'art/ui/logo.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).catch(() => { })); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
