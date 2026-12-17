@@ -2,23 +2,16 @@ const XPR = { star: 1.05, H: {}, curve: null, n: 0 },
   XPR_SKIP_SK = new Set(["farming", "thieving", "darkmagic"]),
   xprLv = (a) => (null != a._L && a._L < 9999 ? a._L : a.lvl) || 1;
 function xprCurve() {
-  const pts = [];
-  for (const a of STATION_ACTIONS.forest || [])
-    !(!a || a.retired || Math.max(a._s0 || 0, a._s || 0) > 0) && a.hp > 0 && a.xp > 0 && pts.push([xprLv(a), a.xp / a.hp]);
-  pts.sort((x, y) => x[0] - y[0]);
-  const P = [];
-  for (const p of pts) (!P.length || p[0] > P[P.length - 1][0]) && P.push(p);
-  return P.length < 2
-    ? null
-    : (L) => {
-        L = Math.max(1, Math.min(99, L));
-        let i = 0;
-        for (; i < P.length - 2 && L > P[i + 1][0];) i++;
-        const [l0, v0] = P[i],
-          [l1, v1] = P[i + 1],
-          t = (L - l0) / (l1 - l0);
-        return Math.exp(Math.log(v0) + t * (Math.log(v1) - Math.log(v0)));
-      };
+  // v14.57: fixed anchor points (the Woodcutting trees' XP per unit of work). Reading them live made the curve depend on
+  // how far loading had got when it was first built, so star XP could differ from one launch to the next.
+  const P = [[1, 3.1875], [15, 5.44], [30, 9.1167], [46, 15.15], [60, 23.0562], [75, 31.7611], [90, 42.875]];
+  return (L) => {
+    L = Math.max(1, Math.min(99, L));
+    let i = 0;
+    for (; i < P.length - 2 && L > P[i + 1][0]; ) i++;
+    const [l0, v0] = P[i], [l1, v1] = P[i + 1], t = (L - l0) / (l1 - l0);
+    return Math.exp(Math.log(v0) + t * (Math.log(v1) - Math.log(v0)));
+  };
 }
 const xprIn = (a) => {
   if (!a || a.retired || !(a.hp > 0) || a.hx || a.crate || /^(hx_|bind_|work_)/.test(a.id)) return !1;

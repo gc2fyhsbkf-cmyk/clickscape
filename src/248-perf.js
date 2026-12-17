@@ -39,7 +39,7 @@ function calcSave() {
   })(refKit)),
   (ltNeedAll = ((o) =>
     function () {
-      if (!LT_NEED_ON && CALC_C?.lt && CALC_C.ltT === calcTrans()) return (Object.assign(LT_NEED, CALC_C.lt), void (LT_NEED_ON = !0));
+      // (v14.58: the cache is read innermost now, in 214b-ltcache, so the passes around it still run)
       const was = LT_NEED_ON,
         r = o.apply(this, arguments);
       return (!was && LT_NEED_ON && calcSave(), r);

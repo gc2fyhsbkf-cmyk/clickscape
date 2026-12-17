@@ -115,3 +115,24 @@ ipSources = ((o) => function (id) {
   try { if (ITEMS[id]?.nest) r.unshift(ipRow("🐦", "Bird houses", "Trapping · hang a house, bait it, collect: nests are a rarer find", 'data-act="bh-open"')); } catch (e) {}
   return r;
 })(ipSources);
+// v14.58 · load speed: memoise the melee-gear lookup for the length of one loot-table rebuild
+ltAll = ((o) => function () { const was = LTM_MEMO; if (!was) LTM_MEMO = {}; try { return o.apply(this, arguments); } finally { if (!was) LTM_MEMO = null; } })(ltAll);
+// v14.59 · tier 2 (anchor level 46: Ferrous ore, Elm logs) opens sooner: the Ferrous bar smelts at 46, and the first
+// Ferrous tools (Smithing) and Elm tools (Woodworking) are made from 46 to 48 instead of 48 to 50
+function tier2Levels() {
+  const shift = (a) => {
+    if (!a || a.retired) return;
+    if (a._t2L == null) { if (!(a.lvl < 9999)) return; a._t2L = Math.max(46, Math.min(49, a.lvl - 2)); }
+    if (Object.getOwnPropertyDescriptor(a, "lvl")?.get?._t2) return;
+    const g = () => a._t2L; g._t2 = 1;
+    try { Object.defineProperty(a, "lvl", { get: g, set() {}, configurable: !0, enumerable: !0 }); Object.defineProperty(a, "_L", { get: g, set() {}, configurable: !0, enumerable: !0 }); } catch (e) {}
+  };
+  for (const a of Object.values(ACTIONS)) {
+    if (!a || !a.out) continue;
+    const o = Object.keys(a.out)[0], sk = STATIONS[a.st]?.skill;
+    if (sk === "smithing" && (o === "iron_bar" || ((/^iron_(hatchet|pickaxe)$/.test(o) || /^gt_[a-z]+_1$/.test(o)) && a.inp?.iron_bar))) shift(a);
+    else if (sk === "fletching" && a.inp?.elm_logs && (/^gt_[a-z]+_1$/.test(o) || o === "iron_harpoon")) shift(a);
+  }
+}
+try { tier2Levels(); } catch (e) {}
+for (const t of [700, 2500, 9000]) setTimeout(() => { try { tier2Levels(); } catch (e) {} }, t);

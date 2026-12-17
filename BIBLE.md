@@ -73,6 +73,58 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Don't reference or build for removed systems** (see section 2).
 - **Ask before deleting a whole feature.**
 
+## 1b. Anchor tiers (metal, wood, tools and armour)
+
+**What an anchor is.** An anchor is the level at which a new tier opens across every skill at once. Each anchor pairs one metal with one wood:
+- The metal's ore and bar open at the anchor level.
+- The matching wood opens at the same level.
+- Tools made from either at that tier are worn from that same level and count as the same tier: a Ferrous pickaxe and an Elm fishing rod are both tier 2.
+- The tier number, not the material, is what the game balances on: tool multipliers, drill levels, loot tiers, the skill-tile tool ring and so on.
+
+| Tier | Anchor level | Metal (ore → bar) | Wood (logs) | Tools worn from | Tools made at |
+|---|---|---|---|---|---|
+| 1 | 1 | Bronze (copper + tin, bar 1) | Wooden (Logs, 1) | 1 | Smithing 4–14, Woodworking 6–14 |
+| 2 | 46 | Ferrous (ore 46, bar 46) | Elm (46) | 46 | Smithing 46–48, Woodworking 46–48 |
+| 3 | about 80 | Gold (ore 80, bar 84) | Ironwood (75) | 80+ | Woodworking 85–86 |
+
+- **Tier 3 is out of line today:** Gold opens at 80/84 but Ironwood at 75. Line these up when tier 3 gets its pass.
+- **The other woods are for training and recipes, not tool tiers:** Spruce 15, Ash 30, Cedar 60, Redwood 90.
+- **Star tiers:** Steel, Blue Steel, Ancient, Volcanic, Shadow, Demonic and Gold Steel, and the star woods (Pine, Birch, Maple, Arcane, Mystical, and Ascended through Primordial) open through ascension stars, not by level. In the data their level shows as 9999 until the star unlocks.
+
+**Which tools are metal and which are wood:**
+- **Metal, made at the anvil (Smithing):**
+  - Hatchet (Woodcutting)
+  - Pickaxe (Mining)
+  - Smith's Hammer (Smithing)
+  - Frying Pan (Cooking)
+  - Hoe (Farming)
+  - Lockpicks (Thieving)
+  - Whittling Knife (Woodworking)
+  - Binoculars (Trapping)
+  - Chisel (Spellcraft)
+  - Saw (Carpentry)
+  - Crucible (Dark Magic)
+- **Wood, made at the bench (Woodworking):**
+  - Fishing Rod (Fishing)
+  - Bowl (Brewing)
+  - Crafting Box (Crafting)
+  - Moonflame Brooch (Spiritualism)
+- Each tool exists once per tier, named after that tier's metal or wood. For example, the Ferrous Pickaxe pairs with the Elm Bowl.
+
+**Armour, one set per combat style per tier.** Each set is 5 pieces, all needing the tier's bar. Make the 5 pieces, bind them into the set at Improve (+0), then work the set up to +5.
+
+| Style | Skill | Made from | Bronze | Ferrous | Gold |
+|---|---|---|---|---|---|
+| Melee | Smithing (anvil) | bars only (plate) | 33 | 54 | 87 |
+| Archery | Crafting | the tier's hide or lining + bars | 26 (Leather) | 55 (Hare-lined hide) | 87 (Wolfhide) |
+| Spellcasting | Crafting | the tier's cloth + bars | 26 (Linen) | 55 (Fur-trimmed wool) | 87 (Wolf-lined cloth) |
+
+- **Weapons and off-hands follow the same tiers:**
+  - Melee weapons are smithed.
+  - Bows, staffs and their parts (limbs, stave, shaft, staff head) are carved in Woodworking from the tier's wood, with metal parts from the tier's bar.
+  - Armguards and tomes are crafted.
+- **The rule:** a tier's tools, weapons and all three armour styles open within a few levels of its anchor. No style or tool line should lag its anchor by more than about 3 levels.
+
 ## 2. Removed: don't mention, don't develop
 - Firemaking. Its place is now Dark Magic: the Dark Animus circle, melting and boons.
 - Combat draughts (might, guard, aim, focus and battle potions), and the prayer potion.
@@ -117,4 +169,8 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - screenshots of anything changed;
   - for speed work, a data snapshot diff (actions, monsters, items, rates must be identical).
 - **Ship:** `clickscape-v<ver>-test-site.zip` with index.html, app.js, style.css, sw.js, manifest, icons and art. Say whether the art folder changed.
+- **Speed work rules:**
+  - Every change is checked with a data snapshot diff against the previous build (`snap.js`); it must show 0 differences.
+  - Nothing may depend on how far loading has got: no values read "live" while passes are still running (the XP curve anchors are fixed constants for this reason).
+  - Caches are read at the innermost level, so the passes wrapped around a function still run.
 - **Keep this file in the repo root and in the zip.**

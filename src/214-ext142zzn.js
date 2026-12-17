@@ -53,7 +53,15 @@ function ltRungs() {
   }
   return (e.sort((t, e) => t.star - e.star || t.tier - e.tier), e);
 }
-const ltMelee = (t) =>
+let LTM_MEMO = null;   // v14.58: one lookup per metal per table rebuild (it scanned all ~5,000 items every call)
+let LTM_ALL = null, LTM_N = -1;
+const ltMelee = (t) => {
+  if (LTM_MEMO) return (LTM_MEMO[t] ||= ltMelee0(t));
+  const n = Object.keys(ITEMS).length;
+  if (n !== LTM_N) ((LTM_ALL = {}), (LTM_N = n));
+  return (LTM_ALL[t] ||= ltMelee0(t));
+};
+const ltMelee0 = (t) =>
   Object.keys(ITEMS).filter((e) => e.startsWith(t + "_") && metalOfId(e) === t && ltStd(ITEMS[e]) && "melee" === ltClass(ITEMS[e]));
 function ltRungOf(t, e) {
   LT_NEED_ON || ltNeedAll();
