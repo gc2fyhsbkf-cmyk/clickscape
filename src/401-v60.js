@@ -9,7 +9,7 @@ try {
   item("glowing_sap", "Glowing sap", 40, { cat: "herb", desc: "Warm, faintly lit sap. A rare find while woodcutting (about 1 in 150 logs). Brews Searing Pitch for fire arrows." });
   item("dense_sap", "Dense sap", 40, { cat: "herb", desc: "Heavy, slow sap. A rare find while woodcutting (about 1 in 150 logs). Brews Tempering Oil for heavy arrows." });
   item("bitter_sap", "Bitter sap", 40, { cat: "herb", desc: "Sharp-smelling sap. A rare find while woodcutting (about 1 in 150 logs). Brews Arrow Venom for poison arrows." });
-  item("fish_oil", "Fish oil", 5, { cat: "herb", desc: "Rendered while fishing (1 in 2 catches, you keep the fish). Brewing uses it in every Slayer oil and in Searing Pitch." });
+  item("fish_oil", "Fish oil", 5, { cat: "herb", desc: "Rendered while fishing (1 in 2 catches, you keep the fish). Brewing uses it in every slaying oil and in Searing Pitch." });
   item("stone_dust", "Stone dust", 4, { cat: "herb", desc: "Fine dust shaken loose while mining (1 in 3 ores, you keep the ore). Spellcraft binds it into Earth glyphs." });
   for (const id of ["sap", "glowing_sap", "dense_sap", "bitter_sap", "fish_oil", "stone_dust"]) ITEMS[id].blurb = ITEMS[id].desc;
   // placeholder art (tinted existing art) until the art pack lands: see BIBLE "Outstanding art"

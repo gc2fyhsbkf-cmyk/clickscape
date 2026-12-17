@@ -400,4 +400,9 @@
 400-stocktidy.js
 401-v60.js
 402-themes.js
+403-iteminfo.js
+404-brew.js
+405-riddle.js
+406-puzzles.js
+407-games.js
 398-ext143.js

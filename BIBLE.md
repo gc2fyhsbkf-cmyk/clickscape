@@ -60,11 +60,17 @@ Read this before every change. These are the game's fixed rules: if a change wou
   |---|---|---|---|
   | Tree sap | Woodcutting, any tree | 1 in 10 logs | Ink (Brewing) |
   | Glowing / Dense / Bitter sap | Woodcutting (a sap roll turns rare) | 1 in 5 saps, about 1 in 150 logs each | Searing Pitch / Tempering Oil / Arrow Venom (arrow coatings) |
-  | Fish oil | Fishing, any catch | 1 in 2 | Every Slayer oil (in place of raw fish), Searing Pitch |
+  | Fish oil | Fishing, any catch | 1 in 2 | Every slaying oil (in place of raw fish), Searing Pitch |
   | Stone dust | Mining, any rock | 1 in 3 ores | Earth glyphs (Spellcraft, in place of limestone blocks) |
   | Ashes | Dark Magic, melting fuel | 1 in 2 items | Shadow glyphs, demon oils (was combat-only after Stoking went) |
+- **Brewing ingredients:** basic oils = bones + magic herb + fish oil; basic lacquers = bones + magic herb + tier logs; tiers II and III add holy water. Graded (Super to Ultimate, Transcendence 1 to 4) = the same plus a part from the monster type the coat works on, scaled up: magic herb tier = recipe tier + grade (capped at VII), fish oil (tier × (grade+1)) or tier logs + sap (tier × grade), more bones, Kingsroot at Ultimate. No ingredient may sit far below the recipe's level.
+- **Herbs:** only the 7 magic herbs (I to VII), Kingsroot and the star herbs exist. The 12 old herbs (Ghostsage, Embercress, Frostmint, Halowort, Mendleaf, Sunfennel, Dozebloom, Ironroot, Briarrose, Rockroot, Fangbane/Wolfsbane, Duskbell) are swapped for the magic herb of their tier everywhere; Salamander Eye, Scalethorn and the Newt pond are gone.
+- **Riddle Boxes:** one plain Riddle Box drops everywhere; the player picks the difficulty when starting it. Difficulties open by **earned total level** = current levels + each skill's cap for every star it has (ascending resets a skill to 1, so plain total level drops; earned total never does): Easy 0, Medium 300, Hard 1,200, Elite 2,200 (all-99 with no stars is 2,079, so Elite needs a couple of stars). Steps come from the player's own unlocked content (lower part of what they have on Easy, top part on Elite; stars only from starred skills). Loot tier = the best bar the player can smelt (Easy −1, Hard +1 a quarter of the time, Elite +1). Common loot is fish, logs, ore, bars and herb seeds from the player's own unlocked range. Rolls: 2 / 2–3 / 3 / 3–4. Chance Card: never on Easy/Medium, 15% Hard, 25% Elite, max 1. Never a box, key or chest inside a box. The big-reward table is still to design (backlog).
+- **Riddle Box steps** are our own, built from the game's items: riddles, skill tasks, hand-ins, kills, spot the difference, find it in the pile, line them up (lowest level to highest), pairs (memory grid), what does it make (recipe), odd one out. Only use things the player has unlocked. Never copy RuneScape step types (no anagrams, emote clues, coordinates, sliding puzzles or light boxes).
+- **Riddle Box mini-games** (WarioWare-style: one-word prompt, a few seconds of play, "GREAT!"): Forge strike, Bite!, Timber!, Lock picking, Herb sorting. Skill-themed, built from the game's own scenes and items. A miss only restarts the attempt; harder boxes tighten the window and need more hits. More can follow the same pattern (target to hit, never a high score).
+- **Item pages must be true:** every item that a recipe needs has a "Where to get it"; every material lists what uses it; nothing lists retired recipes, cut bosses or removed systems.
 - **Spellcraft makes scrolls and glyphs.** The old rune system is gone; never write runes or rune altars.
-- **Meals (planned, v14.64):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
+- **Meals (planned, v14.68):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
 
 ### Art
 - **Use the existing art, never emojis, for anything a player looks at often.**
@@ -165,7 +171,7 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Bossing pass:**
   - Fill the gaps the v14.55 cuts left: raids, minigames and the Divine War boss slots, their gear and their collection log pages.
   - Rework Boss Arena perfect kills. These are the rhythm-timed fights, where a fight won without breaking the beat streak counts as Perfect. Keep the idea.
-- **Riddle boxes:** a new super-rare reward table to replace the removed third-age-style loot.
+- **Riddle boxes:** a super-rare jackpot table (about 1 in 1,000 Elite boxes) to replace the removed third-age-style loot.
 - **Relics and sigils:** needs a pass.
 - **Transcend:** keep developing it alongside ascension.
 - **Apotheosis:** shows "Coming soon" at launch.
@@ -174,17 +180,20 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **XP play-test** of the one XP rule.
 - **Wheelbarrows idea (Farming):** a uses-based consumable. Parked until fairness and display are worked out.
 
-- **×10 health display (v14.63):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
-- **Meals (v14.64):** see the rule in section 1.
-- **Village requests + Research notes (v14.65):** villagers post small cross-skill orders. Research notes are one-skill items giving double proficiency gain for 30 min; from village requests, the wheel (rare) and the daily challenge pool.
+- **×10 health display (v14.67):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
+- **Meals (v14.68):** see the rule in section 1.
+- **Village requests + Research notes (v14.69):** villagers post small cross-skill orders. Research notes are one-skill items giving double proficiency gain for 30 min; from village requests, the wheel (rare) and the daily challenge pool.
 - **Village gating audit:** a table of every village upgrade and feature with a proposed skill-level or ascension-count gate, so the village keeps growing through AC1 to AC5. On hold until Daniel says go.
 - **Super rewards and scene themes:** see section 3b.
+
+- **Load speed round 3, retired recipes:** 2,868 of 4,869 recipes are retired leftovers still built at start-up. They can't simply be deleted: the level-layout maths still counts them (a test delete moved Marlin from 91 to 75 and changed 94 live recipes). Freeze every live level and XP first, then delete them and their source.
+- **Item cleanup:** about 115 items with a source but no use (old trophies, star pelts and statues, star planks and slabs, totems, Crystal Shard, Obsidian Coin, Dragonheart, "Sleepless Demon" drops) and about 2,200 never-obtainable item definitions. Needs Daniel's call per group.
 
 ## 3b. Outstanding art
 Placeholders in the game until the pack lands. Make each its own folder in the next ChatGPT pack.
 - **Byproduct icons (v14.60):** Tree sap, Glowing sap, Dense sap, Bitter sap, Fish oil, Stone dust. Today they are tinted copies of the vial, beast oil and diamond dust icons.
-- **Village requests (v14.65):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
-- **Meals (v14.64):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
+- **Village requests (v14.69):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
+- **Meals (v14.68):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
 - **Packs 21 and 22:** Raw Primordial Eel and the rest of pack 22 (Daniel doing these).
 - **Scene themes (super rewards):** see below.
 
