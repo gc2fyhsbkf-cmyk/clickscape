@@ -398,4 +398,6 @@
 397-rsclean.js
 399-cut.js
 400-stocktidy.js
+401-v60.js
+402-themes.js
 398-ext143.js

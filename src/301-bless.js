@@ -1,7 +1,7 @@
 const BL_TAP = 0.2,
-  BL_CREW = 0.1,
-  BL_XP = 0.2,
-  BL_SHARE = 0.1,
+  BL_CREW = 0.2,
+  BL_XP = 0,
+  BL_SHARE = 0.2,
   BL_GOODS = 30,
   BL_BONES = 10,
   BL_CAP = 36e5,
@@ -85,7 +85,7 @@ function blBless(sk) {
   BLS()[sk] = Date.now() + Math.min(BL_CAP, blLeft(sk) + 6e4 * blMin(d[1]));
   const bx = (STATION_ACTIONS.altar || []).find((a) => a.inp && a.inp[cost[0].id]);
   (bx && gainXP("prayer", (bx.xp / bx.inp[cost[0].id]) * cost[0].q),
-    toast(`🙏 <b>${d[2]}</b>: ${SKILLS[sk].name} +20% taps & XP, crew +10%, for ${blClock(blLeft(sk))}.`, "rare", 4500));
+    toast(`🙏 <b>${d[2]}</b>: ${SKILLS[sk].name} taps +20%, crew +20%, Spiritualism gets 20% of its XP, for ${blClock(blLeft(sk))}.`, "rare", 4500));
   try {
     SFX.play("rare");
   } catch (e) {}
@@ -96,7 +96,7 @@ function blBless(sk) {
 }
 function blPanel() {
   const L = LV.prayer || 1;
-  return `<div class="panel bl-panel"><h3>🙏 Blessings</h3><p class="muted small">Bless a skill with its own goods + bones. While it lasts: your taps there +20%, its XP +20%, your crew there +10% speed, and 10% of that XP also comes to Spiritualism. Each blessing adds 10 min, stacking to 1 hour. Go and work it while it's on!</p>${BL_DEF.map(
+  return `<div class="panel bl-panel"><h3>🙏 Blessings</h3><p class="muted small">Bless a skill with its own goods + bones. While it lasts: your taps and your crew there work 20% faster, and Spiritualism earns a copy of 20% of that skill's XP. The skill's own XP per action is unchanged. Each blessing adds 10 min, stacking to 1 hour. Go and work it while it's on!</p>${BL_DEF.map(
     ([sk, lv, name]) => {
       const lock = L < lv,
         left = blLeft(sk);
@@ -116,7 +116,7 @@ function blPanel() {
         for (const [sk] of BL_DEF)
           if (blLeft(sk) > 0)
             for (const st of SKILL_STATIONS[sk] || [])
-              (void 0 !== M.rate[st] && (M.rate[st] *= 1.1), void 0 !== M.tap[st] && (M.tap[st] *= 1.2));
+              (void 0 !== M.rate[st] && (M.rate[st] *= 1.2), void 0 !== M.tap[st] && (M.tap[st] *= 1.2));
     } catch (e) {}
     return r;
   })(recalc)),
@@ -135,9 +135,8 @@ function blPanel() {
   (gainXP = ((o) =>
     function (sk, amt) {
       if (amt > 0 && "prayer" !== sk && blLeft(sk) > 0) {
-        amt *= 1.2;
         try {
-          o.call(this, "prayer", 0.1 * amt);
+          o.call(this, "prayer", 0.2 * amt);
         } catch (e) {}
       }
       return o.call(this, sk, amt, ...[].slice.call(arguments, 2));
@@ -150,7 +149,7 @@ function blPanel() {
         const left = blLeft(UI.skill);
         if (left > 0) {
           const m = h.match(/<div class="fbar panel"|<div class="rc">/),
-            tag = `<div class="bl-on">🙏 <b>Blessed</b> · your taps & XP +20%, crew +10% · <b data-bl="${UI.skill}">${blClock(left)}</b> left</div>`;
+            tag = `<div class="bl-on">🙏 <b>Blessed</b> · taps &amp; crew +20%, Spiritualism +20% share · <b data-bl="${UI.skill}">${blClock(left)}</b> left</div>`;
           m && (h = h.replace(m[0], tag + m[0]));
         }
       } catch (e) {}

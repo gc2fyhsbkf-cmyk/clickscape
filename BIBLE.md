@@ -53,6 +53,18 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - A fight ends your own drill.
 - **Arrow coatings** use common materials only, never loot-box items like nests. One coating covers 25 arrows.
 - **Chance Cards** are never guaranteed on opening the game. An overdue card survives a reopen 1 time in 4.
+- **Blessings (Spiritualism):** your taps and your crew in the blessed skill work 20% faster, and Spiritualism earns a copy of 20% of that skill's XP. The blessed skill's XP per action never changes (no per-skill XP multiplier). 10 min per blessing, stacking to 1 hour.
+- **Byproducts:** gathering sometimes gives a side material on top of the main item (you always keep the main item). They exist to fix awkward recipes, not to add chores. Current rates:
+
+  | Byproduct | From | Rate | Used for |
+  |---|---|---|---|
+  | Tree sap | Woodcutting, any tree | 1 in 10 logs | Ink (Brewing) |
+  | Glowing / Dense / Bitter sap | Woodcutting (a sap roll turns rare) | 1 in 5 saps, about 1 in 150 logs each | Searing Pitch / Tempering Oil / Arrow Venom (arrow coatings) |
+  | Fish oil | Fishing, any catch | 1 in 2 | Every Slayer oil (in place of raw fish), Searing Pitch |
+  | Stone dust | Mining, any rock | 1 in 3 ores | Earth glyphs (Spellcraft, in place of limestone blocks) |
+  | Ashes | Dark Magic, melting fuel | 1 in 2 items | Shadow glyphs, demon oils (was combat-only after Stoking went) |
+- **Spellcraft makes scrolls and glyphs.** The old rune system is gone; never write runes or rune altars.
+- **Meals (planned, v14.64):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
 
 ### Art
 - **Use the existing art, never emojis, for anything a player looks at often.**
@@ -61,6 +73,8 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Item icons** are 128 px transparent webp in `art/i/`, cut with an alpha-bbox crop at about 86% fill.
 
 ### UI
+- **Home screen:** banner, current activity, pinned recipes (only if any are pinned, max 3), events, daily objectives, quick links, crews. Don't add more cards without asking.
+- **Welcome back:** shows what each crew made, when and why a crew stopped (ran out of X, locked), which crews rested (not on a Night team), and at most one tip.
 - **Mobile first.** Keep screens short, put clear information first, and avoid wasted space.
 - **Stock against needed** shows the player's real stock, for example `329/10`, in the short format (999, 1.2k, 99.9k, 100k, 1M, 1.1M, 100M, 1B) with the bank's colours.
 - **Crafting-style screens** use the two-pane list and detail menu everywhere it fits.
@@ -159,6 +173,29 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Bank and inventory tidy:** waiting on Daniel's screenshots.
 - **XP play-test** of the one XP rule.
 - **Wheelbarrows idea (Farming):** a uses-based consumable. Parked until fairness and display are worked out.
+
+- **×10 health display (v14.63):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
+- **Meals (v14.64):** see the rule in section 1.
+- **Village requests + Research notes (v14.65):** villagers post small cross-skill orders. Research notes are one-skill items giving double proficiency gain for 30 min; from village requests, the wheel (rare) and the daily challenge pool.
+- **Village gating audit:** a table of every village upgrade and feature with a proposed skill-level or ascension-count gate, so the village keeps growing through AC1 to AC5. On hold until Daniel says go.
+- **Super rewards and scene themes:** see section 3b.
+
+## 3b. Outstanding art
+Placeholders in the game until the pack lands. Make each its own folder in the next ChatGPT pack.
+- **Byproduct icons (v14.60):** Tree sap, Glowing sap, Dense sap, Bitter sap, Fish oil, Stone dust. Today they are tinted copies of the vial, beast oil and diamond dust icons.
+- **Village requests (v14.65):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
+- **Meals (v14.64):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
+- **Packs 21 and 22:** Raw Primordial Eel and the rest of pack 22 (Daniel doing these).
+- **Scene themes (super rewards):** see below.
+
+**Super rewards and scene themes (idea, not started).** Very rare rewards that change how the game looks rather than its numbers:
+- Sources: wheel jackpot, very rare skilling drops, seasonal events; possibly sold in the store version later.
+- Seasonal themes: Christmas, Halloween. All-year themes: cyberpunk, steampunk, demonic, party, messy, ancient ruins.
+- **Built (v14.61, test):** the overlay system in `402-themes.js`. Every `.sfield` scene gets a theme layer: colour grade, falling snow (two depths), garland along the top, snow drift along the bottom. Indoor rooms get the garland and a warm glow only (no snow indoors). Hotspots stay above the overlay and it never takes taps. Settings → Scene theme (Off / Christmas). The test build has Christmas on by default; later themes are earned rewards. Art in `art/thm/<theme>/`; the Christmas pieces are pack 23 (in since v14.62). Indoor rooms get garland and glow only; outdoor rooms (Farming, Trapping, Thieving, Agility) get the full snow set.
+- The cost problem: one full theme is about 20 skill scenes plus the tool sheds and upgrade features in each. Ways to make it cheaper, in order of preference:
+  1. **Overlay themes:** keep the base scene and add a theme layer (snow, pumpkins, bunting, neon trim, cobwebs) plus a colour grade. One overlay sheet per theme works across every scene. Cheapest, and it keeps every hotspot and upgrade layer lined up.
+  2. **Theme one scene at a time:** each theme is a set of per-skill scene rewards (for example "Steampunk Forge"), so art ships one scene at a time and each one is its own rare find.
+  3. **Full repaint** only for the best one or two themes, using the existing scene as the reference so all the feature positions stay the same.
 
 ## 4. Build and test
 - **Source:** `src/*.js`, loaded in the order of `src/order.txt`. Each module is its own script, so top-level `const` names must be unique across all modules. Wrap functions with `fn = ((o) => function () { ... })(fn)`.
