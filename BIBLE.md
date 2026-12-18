@@ -189,6 +189,15 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Load speed round 3, retired recipes:** 2,868 of 4,869 recipes are retired leftovers still built at start-up. They can't simply be deleted: the level-layout maths still counts them (a test delete moved Marlin from 91 to 75 and changed 94 live recipes). Freeze every live level and XP first, then delete them and their source.
 - **Item cleanup:** about 115 items with a source but no use (old trophies, star pelts and statues, star planks and slabs, totems, Crystal Shard, Obsidian Coin, Dragonheart, "Sleepless Demon" drops) and about 2,200 never-obtainable item definitions. Needs Daniel's call per group.
 
+## 3c. Battery and CPU rules (v14.67)
+Measured idle cost went from ~115 ms of script per second (14 to 16% of a desktop core) to ~30 ms (about 5%). Keep it there:
+- **Nothing recomputes on a timer unless its inputs changed.** Heavy derived data (star XP, pace curves, loot tables) is cached against its inputs. Never scan all recipes inside a loop over recipes.
+- **No work while hidden.** The game loop returns immediately when the app is hidden; on return it catches up (0.1 s steps under 30 s, offline catch-up beyond).
+- **Full renders only when needed:** every tick for 3 s after input, then 2.5/s, then 1/s after 30 s idle. Counters and bars (liveUpdate) update every tick.
+- **No forced layout in render hooks** (no getComputedStyle/offsetHeight after every render; use ResizeObserver).
+- **Animations:** only transform and opacity, on real elements (not ::before/::after), and scenes pause their animations when scrolled off-screen. No backdrop-filter.
+- Check with `idle.js` (busy %, script ms/s, style/layout per second per view) and `tim.js` (cost of every repeating timer) before shipping anything that runs on a timer.
+
 ## 3b. Outstanding art
 Placeholders in the game until the pack lands. Make each its own folder in the next ChatGPT pack.
 - **Byproduct icons (v14.60):** Tree sap, Glowing sap, Dense sap, Bitter sap, Fish oil, Stone dust. Today they are tinted copies of the vial, beast oil and diamond dust icons.
