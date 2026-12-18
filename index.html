@@ -34,6 +34,16 @@
   <div id="feed" class="empty" data-act="openlog" aria-live="polite"></div>
   <div id="floaters"></div>
   <div id="modal" hidden></div>
+  <script>
+  // Open the game with ?fresh to wipe the stored copy of the game (service worker and its caches) and load it new.
+  // Your save is kept: it lives in localStorage, which this does not touch.
+  if (/[?&]fresh\b/.test(location.search)) {
+    Promise.all([
+      navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : 0,
+      window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }) : 0
+    ]).then(function () { location.replace(location.pathname); }, function () { location.replace(location.pathname); });
+  }
+  </script>
   <script defer src="app.js?v=14.77"></script>
 </body>
 </html>
