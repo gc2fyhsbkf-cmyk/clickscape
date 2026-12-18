@@ -15,11 +15,6 @@
 .jw-bar>small{flex:1 1 0!important;width:auto!important;min-width:0;display:block!important;font-size:.66rem;line-height:1.2;margin:0!important}
 .jw-bar>.btn{white-space:nowrap;display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px}
 .bank-grid>p.pad{grid-column:1/-1}
-.panel.eq-fold .gp>:not(.gp-belt){display:none!important}
-.panel.eq-fold .eq-strip{display:flex!important}
-.panel.eq-fold .eq-head{cursor:pointer}
-.panel.eq-fold .eq-head::after{content:' ▸';color:var(--muted)}
-.panel:not(.eq-fold) .eq-head::after{content:' ▾';color:var(--muted)}
 `;
   document.head.appendChild(s);
 }

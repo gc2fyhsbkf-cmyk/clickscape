@@ -39,9 +39,14 @@ const SK_METAL = {
           "$1$2 blessed$3",
         )));
       for (const [sk] of AC_SHEDS) {
+        // v14.76: the ring is the LOWER of your tool and the crew's (the icon shows the better one): Daniel's tool tier ring
         let id = null;
         try {
-          id = uxCrewTool(sk);
+          const c = uxCrewTool(sk),
+            m0 = uxMyTool(sk),
+            m = m0 && ITEMS[m0] ? m0 : null,
+            tr = (x) => (x ? ITEMS[x]?.tier || 0 : -1);
+          id = c && m ? (tr(m) >= tr(c) ? c : m) : c || m;
         } catch (e) {}
         if (!id) continue;
         const TM = ["bronze", "iron", "gold", "steel", "bluesteel", "ancientmetal", "volcanic", "shadow", "demonic", "goldsteel"];

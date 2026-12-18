@@ -354,5 +354,10 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
   - Caches are read at the innermost level, so the passes wrapped around a function still run.
 - **Keep this file in the repo root and in the zip.**
 
+### Worn equipment and tool rings (v14.77)
+- Worn equipment is always the style-tab layout: Melee / Archery / Spellcasting tabs, the doll, and armour, weapon and shield cards. The older 10-slot paper doll with the tiled floor is gone (v14.69 to v14.76 showed it when the heading was tapped, and v14.69 to v14.76 hid the tabs when folded: a mistake).
+- Skill-card tool badge (Daniel's tier ring, v14.57): the icon is the better of your tool and your crew's; the ring is the colour of the lower one. v14.77 fixes a later pass that coloured the ring by the crew's tool every time.
+- Known: on the first load after a level-table change, the Welcome back summary shows levels from the old numbers (e.g. "Fishing 97→99"); the real levels are right once it's closed.
+
 ### Network (v14.76)
 - Never bulk-request art (see v14.76).
