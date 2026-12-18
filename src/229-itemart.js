@@ -363,11 +363,7 @@ const iaWithout = (fn, self, args) => {
       const id = S?.equip?.head;
       return id && ITEM_ART[id]?.front ? iaWear(iaWithout(orig, this, arguments), "front") : orig.apply(this, arguments);
     })(dollSVG)),
-  setTimeout(() => {
-    for (const id in ITEM_ART) {
-      new Image().src = iaURL(id);
-    }
-  }, 2500));
+  0); // v14.75: no bulk preload of every item picture (1,400 requests a load got the site rate-limited); pictures load when shown
 try {
   ((UI.force = !0), render());
 } catch (e) {}

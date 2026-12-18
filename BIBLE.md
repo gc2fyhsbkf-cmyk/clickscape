@@ -353,3 +353,6 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
   - Nothing may depend on how far loading has got: no values read "live" while passes are still running (the XP curve anchors are fixed constants for this reason).
   - Caches are read at the innermost level, so the passes wrapped around a function still run.
 - **Keep this file in the repo root and in the zip.**
+
+### Network (v14.76)
+- Never bulk-request art (see v14.76).
