@@ -128,11 +128,22 @@ const VA_PLOTS = {
     "\n.va-scroll{overflow-x:auto;border-radius:12px;border:2px solid var(--edge-light);box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.5);margin-bottom:10px}\n.va-scene{position:relative;width:100%;min-width:760px;aspect-ratio:2/1;background-size:cover;background-position:center}\n.va-h{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center}\n.va-h img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));transition:transform .15s}.va-h:hover img{transform:scale(1.05)}\n.va-h:hover{z-index:3}.va-emo{font-size:clamp(28px,5vw,64px);filter:drop-shadow(0 4px 4px #000)}\n.va-lab{position:absolute;transform:translateX(-50%);z-index:20;cursor:pointer;font-family:inherit;background:rgba(12,14,20,.88);border:1px solid #c89a3a;border-radius:7px;padding:1px 8px;color:#f4e6c8;font-size:clamp(9px,1vw,12px);line-height:1.2;white-space:nowrap;display:flex;flex-direction:column;align-items:center}\n.va-lab b{font-family:Cinzel,Georgia,serif}.va-lab small{color:#ffd86a}\n.hx-pic{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}\n.hx-card.va-flash{animation:vaflash 1.2s ease-out}@keyframes vaflash{0%{box-shadow:0 0 0 3px #ffd86a}100%{box-shadow:none}}\n.fa{z-index:5!important}.fn.on{z-index:4}\n@media (max-width:999px),(orientation:portrait){\n #nav{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important}\n #nav>button{flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important}\n #nav>button small{font-size:.55rem!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:clip}\n #nav>button>span .gi-nv{width:22px!important;height:22px!important}\n #feed{bottom:calc(var(--navh,74px) + 8px + var(--safe-b,0px))!important;pointer-events:none}#feed>*{pointer-events:auto}\n}"),
     document.head.appendChild(s));
 }
+// v14.67: measured once per nav element and again only when it resizes (it used to force a layout after every render)
 const vaNavH = () => {
   const n = document.getElementById("nav");
-  n && "fixed" === getComputedStyle(n).position && document.documentElement.style.setProperty("--navh", n.offsetHeight + "px");
+  if (!n || (n === vaNavH.el && !vaNavH.dirty)) return;
+  ((vaNavH.el = n), (vaNavH.dirty = 0));
+  "fixed" === getComputedStyle(n).position && document.documentElement.style.setProperty("--navh", n.offsetHeight + "px");
+  try {
+    (vaNavH.ro ||= new ResizeObserver(() => {
+      const m = vaNavH.el;
+      m && "fixed" === getComputedStyle(m).position && document.documentElement.style.setProperty("--navh", m.offsetHeight + "px");
+    })),
+      vaNavH.ro.disconnect(),
+      vaNavH.ro.observe(n);
+  } catch (e) {}
 };
-(window.addEventListener("resize", vaNavH),
+(window.addEventListener("resize", () => ((vaNavH.dirty = 1), vaNavH())),
   setTimeout(vaNavH, 300),
   (render = ((o) =>
     function () {

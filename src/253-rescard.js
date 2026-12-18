@@ -20,7 +20,7 @@ VIEWS.skill = ((o) =>
       const xpEach = (() => {
           try {
             const sk = STATIONS[st].skill;
-            let x = cur.xp * (1 + (profPerks(profLvl(cur)).xp || 0));
+            let x = cur.xp * profXpMul(cur);
             return ("function" == typeof hrMult && (x *= hrMult(sk)), xpShow(sk, x));
           } catch (e) {
             return fmtD(cur.xp);

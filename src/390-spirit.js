@@ -70,7 +70,7 @@ function spShrine() {
     nBl = (STATION_ACTIONS.altar || []).filter(
       (x) => x && !x.retired && !x._lock && x.lvl <= (LV.prayer || 1) && "bless" === SM_TABS.altar.find((t) => t[3](x))?.[0],
     ).length;
-  return `<div class="panel sp-shrine">\n    <div class="sp-now">${a ? `<span class="sp-ic">${itemIcon(inp[0]?.[0] || out)}</span><div><small>At the shrine</small><b>${esc(fName(a))}</b><small>✨ ${fmt(Math.round(a.xp))} XP each · ${inp.map(([i, q]) => `${q} ${esc(ITEMS[i]?.name || i)}`).join(" + ")} · <span class="${can > 0 ? "cb-green" : "cb-red"}">${can > 0 ? `enough for ${fmt(can)}` : "none in the bank"}</span></small></div>` : '<span class="sp-ic"><span class="emo">🕯️</span></span><div><b>Nothing on the shrine</b><small>Pick an offering to start.</small></div>'}</div>\n    <div class="sp-btns"><button class="sp-btn" data-act="sp-open" data-id="offer"><span>🦴</span><b>Offerings</b><small>${nOff} ready · bones, ashes and gifts</small></button>\n    <button class="sp-btn" data-act="sp-open" data-id="bless"><span>💧</span><b>Consecrate</b><small>${nBl} ready · holy water and holy gear</small></button></div></div>`;
+  return `<div class="panel sp-shrine">\n    <div class="sp-now">${a ? `<span class="sp-ic">${itemIcon(inp[0]?.[0] || out)}</span><div><small>At the shrine</small><b>${esc(fName(a))}</b><small>✨ ${fmt(Math.round(a.xp))} XP each · ${inp.map(([i, q]) => `${q} ${esc(ITEMS[i]?.name || i)}`).join(" + ")} · <span class="${can > 0 ? "cb-green" : "cb-red"}">${can > 0 ? `enough for ${fmt(can)}` : "none in the bank"}</span></small></div>` : '<span class="sp-ic"><span class="emo">🕯️</span></span><div><b>Nothing on the shrine</b><small>Pick an offering to start.</small></div>'}</div>\n    <div class="sp-btns"><button class="sp-btn" data-act="spsh-open" data-id="offer"><span>🦴</span><b>Offerings</b><small>${nOff} ready · bones, ashes and gifts</small></button>\n    <button class="sp-btn" data-act="spsh-open" data-id="bless"><span>💧</span><b>Consecrate</b><small>${nBl} ready · holy water and holy gear</small></button></div></div>`;
 }
 ((VIEWS.skill = ((o) =>
   function () {
@@ -93,7 +93,7 @@ function spShrine() {
   window.addEventListener(
     "click",
     (e) => {
-      const b = e.target.closest?.('[data-act="sp-open"]');
+      const b = e.target.closest?.('[data-act="spsh-open"]');
       b && (e.stopImmediatePropagation(), (UI.smTab ||= {}), (UI.smTab.altar = b.dataset.id), openModal(roomList("altar")));
     },
     !0,

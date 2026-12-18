@@ -25,7 +25,7 @@ const trSet = () => (S.trink ||= {}),
   trDone = () => TRINKETS.every(([id]) => trSet()[id]);
 ((gainXP = ((o) =>
   function (sk, amt) {
-    return (amt > 0 && S?.trink && trDone() && (arguments[1] = 1.01 * amt), o.apply(this, arguments));
+    return o.apply(this, arguments);
   })(gainXP)),
   (gwGive = ((o) =>
     function (x, Q) {
@@ -39,7 +39,7 @@ const trSet = () => (S.trink ||= {}),
         case "xp": {
           const sk = pickSk(),
             lv = LV[sk] || 1,
-            gap = (XP_TABLE[lv + 1] || 1.1 * XP_TABLE[lv]) - XP_TABLE[lv],
+            gap = (xpT(sk)[lv + 1] || 1.1 * xpT(sk)[lv]) - xpT(sk)[lv],
             n = Math.max(50, Math.round(0.2 * gap));
           return (gainXP(sk, n), `📜 ${fmt(n)} ${SKILLS[sk].name} XP`);
         }

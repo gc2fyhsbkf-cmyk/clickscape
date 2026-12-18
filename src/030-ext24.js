@@ -309,7 +309,7 @@ function boot24() {
   })(playerAttack)),
   (gainXP = ((e) =>
     function (t, a) {
-      return e(t, FIGHT_HIT && COMBAT_SKILLS.includes(t) ? 5 * a : a);
+      return e(t, a); // v14.68: the ×5 is in the fixed per-monster XP
     })(gainXP)),
   (maxHit = ((e) =>
     function (t, a = curMon()) {

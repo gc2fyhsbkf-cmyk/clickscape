@@ -55,7 +55,7 @@ gainXP = ((t) =>
         if (t && a && a.r === t && a.p > 0) {
           const t = skPow(n),
             o = 3 * a.p;
-          t > o && (r *= Math.pow(o / t, 0));
+          void (t, o);
         }
       }
     } catch (t) {}

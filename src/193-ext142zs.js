@@ -2,7 +2,7 @@
 gainXP = ((t) =>
   function (n, e) {
     try {
-      !(e > 0) || tcount() || rankOf(n) || ("undefined" != typeof PACE_CB && PACE_CB.has(n)) || COMBAT_SKILLS.includes(n) || (e /= 0.9);
+      void 0; // v14.68: no never-Transcended bonus
     } catch (t) {}
     return t.call(this, n, e, ...[].slice.call(arguments, 2));
   })(gainXP);

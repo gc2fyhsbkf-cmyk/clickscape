@@ -40,13 +40,42 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - The Grand Exchange is the Trading Post.
 - **No em dashes in stories or flavour text.**
 
-### XP and progression
-- **One XP rule** (module `xprule`): XP per item = curve(level) × work. At ascension star ★k, XP pace is ×1.05^k on top of the ★0 pace with that star's tools. Upgrades (crew, sheds, village, house) make it faster on top of that.
-- **Never make XP depend on the player's own speed or variable starting conditions.** No targets that move with XP/s, no "time to 99" simulations that rescale XP. Pace comes from the maths, and you check it by checking the maths.
-- **No per-skill XP multipliers.** Every training action of every skill sits on the same curve. The only exceptions are listed in `xprule`: Farming plots, Thieving stalls, Dark Magic melting, combat, one-off house builds, binds and worked stages.
+### XP and progression (hard-coded since v14.68)
+- **The XP shown is the XP gained. Always.** No multiplier of any kind touches XP on its way in: no buffs, perks, rooms, allies, collections, upgrades, pace corrections or "first run" bonuses. Test `q47` checks this for every skill at ★0/3/12 with every old buff switched on (189 of 189 exact).
+- **Every number is a literal in `src/409-xpdata.js`:** XP and work per recipe (2,001 recipes), the level table, the combat level tables, the star scale per skill, Boss Hunter's per-level star scales, and combat XP per damage per monster. `src/410-xpfixed.js` locks each recipe's XP to its number; any code that tries to change it does nothing. Re-generate the data file only on purpose (`tools/gen_xpdata.js`), never at runtime.
+- **The XP curve** (XP per unit of work by level): anchors 1: 3.1875, 15: 5.44, 30: 9.1167, 46: 15.15, 60: 23.0562, 75: 31.7611, 90: 42.875, then +0.740927 per level above 90.
+- **Proficiency** raises XP per work by the curve: XP = recipe XP × curve(level + proficiency) / curve(level). Example: guppy (lv 1) at 80 proficiency = curve(81) = 36.2 per work, the same as a level-80 fish at 1 proficiency; that fish at 80 proficiency = curve(160) = 94.7.
+- **Stars:** XP needed per level at ★k = level table × `XPD_STAR[skill][k]` (literal). ★0 is 0.857 for skilling skills (it folds in today's pace, so nobody levelled slower). Combat skills use their own fixed tables. Saves were converted once (flag `xpfix68`): every skill keeps its level and progress.
+- **Combat:** XP per point of damage = `XPD_MON[monster]` (literal; 2.625 for a chicken), times the style share; Health gets × 1.33.
+- **Never make XP depend on the player's own speed or variable starting conditions.** No targets that move with XP/s, no "time to 99" maths that rescales XP. Pace comes from the fixed numbers, and you check it by checking the numbers.
+- **No per-skill XP multipliers.** If a skill paces wrong, fix its recipe numbers (XP, work, levels), never multiply.
+
+**Pace check (v14.68): time to 99 at ★k ÷ time at ★0**, from the fixed numbers (best recipe at each level, with that star's tools). The rule this was meant to follow is 1/1.05^k (★3 0.86, ★6 0.75, ★12 0.56, ★18 0.42). **It doesn't: star pace needs the star pass** (fix the star recipes' XP/work and the star scales so the table follows the rule).
+
+| Skill | ★0 | ★1 | ★2 | ★3 | ★6 | ★9 | ★12 | ★15 | ★18 |
+|---|---|---|---|---|---|---|---|---|---|
+| mining | 1.00 | 0.98 | 2.03 | 2.82 | 5.01 | 5.77 | 5.78 | 5.00 | 4.32 |
+| smithing | 1.00 | 1.19 | 1.81 | 2.59 | 4.06 | 4.17 | 0.35 | 0.30 | 0.26 |
+| darkmagic | 1.00 | 1.19 | 1.77 | 2.30 | 4.71 | 7.17 | 1.13 | 0.97 | 0.84 |
+| fishing | 1.00 | 1.19 | 2.82 | 4.08 | 6.79 | 7.40 | 7.31 | 6.32 | 5.46 |
+| farming | 1.00 | 1.25 | 1.74 | 2.27 | 4.75 | 7.29 | 1.16 | 1.00 | 0.86 |
+| cooking | 1.00 | 1.31 | 1.99 | 2.58 | 5.50 | 8.39 | 1.25 | 1.08 | 0.93 |
+| woodcutting | 1.00 | 1.17 | 2.29 | 3.19 | 5.63 | 6.32 | 6.25 | 5.40 | 4.66 |
+| fletching | 1.00 | 1.14 | 1.74 | 2.38 | 4.55 | 7.03 | 0.92 | 0.79 | 0.68 |
+| crafting | 1.00 | 1.24 | 1.60 | 2.25 | 5.51 | 8.67 | 1.11 | 0.96 | 0.83 |
+| construction | 1.00 | 1.34 | 2.15 | 2.81 | 5.44 | 7.91 | 1.23 | 1.06 | 0.92 |
+| spellcraft | 1.00 | 1.11 | 1.71 | 2.48 | 6.09 | 9.53 | 1.44 | 1.24 | 1.07 |
+| thieving | 1.00 | 1.18 | 1.82 | 2.25 | 4.85 | 7.30 | 1.15 | 0.99 | 0.86 |
+| brewing | 1.00 | 1.39 | 2.25 | 3.24 | 7.23 | 11.07 | 1.58 | 1.37 | 1.18 |
+| hunter | 1.00 | 1.40 | 2.26 | 3.38 | 8.52 | 10.45 | 1.31 | 1.12 | 0.97 |
+| prayer | 1.00 | 1.29 | 1.98 | 2.52 | 5.04 | 7.57 | 1.13 | 0.98 | 0.84 |
+
+### Resource card (v14.68)
+- Name; one line "Needs Lv X · N XP each · Master/Grandmaster" (the proficiency title, P50/P100; nothing before P50); proficiency with the next unlock written inside its bar; perks in a 3-column grid with item art. No stat boxes, no separate "next" line. 167px tall on mining (was 233).
+- Resources under the card: 2-column rows (icon, name, count), 28px each, no header.
 
 ### Game rules locked in
-- **Proficiency** grows faster on resources you out-level: ×1 at the resource's level, +1× per 15 levels above, up to ×5. XP per item still follows the one curve.
+- **Proficiency (core rule, Daniel's design):** proficiency raises a resource's **XP per work** (plus perks like a chance of an extra item), so a low-level resource worked up to high proficiency stays a real option when you're far above it. Example of the shape: at Fishing 80, guppies at 80/100 proficiency should give XP per work comparable to (slightly above) a level-80 fish at 1/100. Time put into the level-80 fish takes it past anything guppies can reach. Proficiency **gain** is faster on resources you out-level (×1 at the resource's level, +1× per 15 levels above, up to ×5); a resource at your own level gains at the standard rate. This is the one thing allowed to raise XP per work, and it follows a fixed formula (no dynamic correction).
 - **Training camp:**
   - Drilling yourself counts as two trainers.
   - One session per skill at a time, whether it's the crew or you.
@@ -70,7 +99,7 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Riddle Box mini-games** (WarioWare-style: one-word prompt, a few seconds of play, "GREAT!"): Forge strike, Bite!, Timber!, Lock picking, Herb sorting. Skill-themed, built from the game's own scenes and items. A miss only restarts the attempt; harder boxes tighten the window and need more hits. More can follow the same pattern (target to hit, never a high score).
 - **Item pages must be true:** every item that a recipe needs has a "Where to get it"; every material lists what uses it; nothing lists retired recipes, cut bosses or removed systems.
 - **Spellcraft makes scrolls and glyphs.** The old rune system is gone; never write runes or rune altars.
-- **Meals (planned, v14.68):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
+- **Meals (planned, v14.70):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
 
 ### Art
 - **Use the existing art, never emojis, for anything a player looks at often.**
@@ -145,6 +174,8 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - Armguards and tomes are crafted.
 - **The rule:** a tier's tools, weapons and all three armour styles open within a few levels of its anchor. No style or tool line should lag its anchor by more than about 3 levels.
 
+- **Before raising a "system" with Daniel, check this bible first.** If it's listed as removed or not his, don't mention it. If it has no screen a player can reach, it's dead code: list it for removal, don't describe it as a feature.
+
 ## 2. Removed: don't mention, don't develop
 - Firemaking. Its place is now Dark Magic: the Dark Animus circle, melting and boons.
 - Combat draughts (might, guard, aim, focus and battle potions), and the prayer potion.
@@ -167,6 +198,25 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - Guild investments
 - Riddle box "third age"-style loot: Firstborn gear, (t)/(g) trims, berets and similar. Riddle boxes themselves stay.
 
+### Not Daniel's systems: remove, never raise again (decided 18 Dec 2026)
+Code from earlier builds that Daniel never asked for, never saw, or doesn't use. Delete it and its XP effects; don't bring it up as a feature again.
+- **Faction reputation / Contracts.** Removed from the menus and no XP effect (v14.68).
+- **House rooms** (the "House" screen with gather/make/combat rooms). Removed from the menus (v14.68).
+- **The speedrun challenge's XP bonus.** Removed. (The Challenges screen itself stays: it's where the Home screen's Daily objectives card goes.)
+- **Past-life memory** (bonus XP after ascending until half your old level). Remove.
+- **Mentor specialists, codex sets, the Devourer ally.** No screen at all. Remove.
+- **XP multipliers of any kind.** XP per action is a fixed number and is exactly what the player gets. No bonus, buff, upgrade, perk, ally, room or collection may multiply XP. Upgrades make things faster (taps, crew, tools), never more XP per action.
+
+### Kept, but with no XP effect
+- **Camp beds** (Woodworking, e.g. the Elm camp bed): for the **Training camp**. Unchanged.
+- **Pelt "Bedroom" beds** on the Village screen: their only effect was +1% XP per bed, so the panel is hidden (v14.68).
+- **Prize wheel trinkets:** a fun collectable; the "+1% XP when complete" goes (completion reward to be something else, e.g. a title).
+- **A Bright Idea (wheel, was "Surge"):** +10% taps and crew speed for 20 minutes. No XP effect. Icon: lit bulb (art pack; old surge art until then).
+- **Research Notes:** read to pick a skill; proficiency gain ×2 in it for 30 minutes. From the prize wheel, daily objectives (1 in 5) and weekly objectives. Icon: art pack (ink placeholder).
+
+### Hidden "pace correction" multipliers (Claude's, removed in v14.68)
+starXp, PACE_K, xprWant, paceF / PACE.H / PACE.SKF, XPC_F per-level star curve, the per-skill PACE_TWEAK (Mining 1.0, others 1.2, combat 1.5), the never-Transcended ×1/0.9, and the combat XP conversions (×5, ×0.6, ÷2, monster-level log factor, per-minute conversion, level cap). They broke the XP rule. Replaced by hard-coded XP per action and per level.
+
 ## 3. Planned passes (not started)
 - **Bossing pass:**
   - Fill the gaps the v14.55 cuts left: raids, minigames and the Divine War boss slots, their gear and their collection log pages.
@@ -180,9 +230,9 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **XP play-test** of the one XP rule.
 - **Wheelbarrows idea (Farming):** a uses-based consumable. Parked until fairness and display are worked out.
 
-- **×10 health display (v14.67):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
-- **Meals (v14.68):** see the rule in section 1.
-- **Village requests + Research notes (v14.69):** villagers post small cross-skill orders. Research notes are one-skill items giving double proficiency gain for 30 min; from village requests, the wheel (rare) and the daily challenge pool.
+- **×10 health display (v14.69):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
+- **Meals (v14.70):** see the rule in section 1.
+- **Village requests (v14.71):** villagers post small cross-skill orders; rewards include Research Notes (built in v14.68).
 - **Village gating audit:** a table of every village upgrade and feature with a proposed skill-level or ascension-count gate, so the village keeps growing through AC1 to AC5. On hold until Daniel says go.
 - **Super rewards and scene themes:** see section 3b.
 
@@ -200,9 +250,10 @@ Measured idle cost went from ~115 ms of script per second (14 to 16% of a deskto
 
 ## 3b. Outstanding art
 Placeholders in the game until the pack lands. Make each its own folder in the next ChatGPT pack.
+- **A Bright Idea:** an illuminated light bulb (wheel tile). **Research Notes:** item icon.
 - **Byproduct icons (v14.60):** Tree sap, Glowing sap, Dense sap, Bitter sap, Fish oil, Stone dust. Today they are tinted copies of the vial, beast oil and diamond dust icons.
-- **Village requests (v14.69):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
-- **Meals (v14.68):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
+- **Village requests (v14.71):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
+- **Meals (v14.70):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
 - **Packs 21 and 22:** Raw Primordial Eel and the rest of pack 22 (Daniel doing these).
 - **Scene themes (super rewards):** see below.
 

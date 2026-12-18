@@ -153,7 +153,7 @@ function xpCurveInit(t) {
           if (t) {
             const P = XPC_F[Math.min(t, XPC_F.length - 1)],
               r = Math.min(XPC_TOPN - 1, LV[e] || 1);
-            P && P[r] > 0 && (n *= P[r]);
+            void (P, r);
           }
         }
       } catch (t) {}
@@ -166,7 +166,7 @@ function xpCurveInit(t) {
           const t = LV[e] || 1,
             P = XP_TABLE[t + 1] - XP_TABLE[t],
             r = XP_RS[t + 1] - XP_RS[t];
-          P > 0 && r > 0 && (n *= P / r);
+          void (P, r);
         }
       } catch (t) {}
       return t.call(this, e, n);

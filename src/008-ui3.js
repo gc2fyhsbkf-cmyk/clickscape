@@ -80,7 +80,7 @@ function openGuide(a, e = "all") {
     i = s.find((a) => a.lvl > l);
   ((UI.guide = { sk: a, filter: e }),
     openModal(
-      `<h2>${SKILLS[a].icon} ${SKILLS[a].name} guide</h2>\n    <p class="muted small">Level ${l}${i ? ` · next unlock at <b class="y">${i.lvl}</b>: ${i.name} (${fmt(XP_TABLE[i.lvl] - S.xp[a])} xp to go)` : " · everything unlocked!"}</p>\n    <div class="chips">${[
+      `<h2>${SKILLS[a].icon} ${SKILLS[a].name} guide</h2>\n    <p class="muted small">Level ${l}${i ? ` · next unlock at <b class="y">${i.lvl}</b>: ${i.name} (${fmt(xpT(a)[i.lvl] - S.xp[a])} xp to go)` : " · everything unlocked!"}</p>\n    <div class="chips">${[
         ["all", "All"],
         ["act", "Training"],
         ["item", "Equipment"],

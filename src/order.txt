@@ -405,4 +405,9 @@
 405-riddle.js
 406-puzzles.js
 407-games.js
+408-battery.js
+409-xpdata.js
+410-xpfixed.js
+411-v68.js
+412-rescard.js
 398-ext143.js

@@ -162,7 +162,7 @@ transcend2 = ((e) =>
 gainXP = ((e) =>
   function (s, n) {
     const a = chalN("speedrun");
-    return e.call(this, s, a ? n * (1 + 0.1 * a) : n);
+    return (void a, e.call(this, s, n));
   })(gainXP);
 {
   const e = ASC_PERKS.find((e) => "scrolls" === e.id);

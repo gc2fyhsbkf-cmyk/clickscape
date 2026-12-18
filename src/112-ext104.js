@@ -289,7 +289,7 @@ const starXp = (t) => {
 };
 ((gainXP = ((t) =>
   function (e, s) {
-    return S?.xp && e in S.xp ? t.call(this, e, s * starXp(e)) : t.apply(this, arguments);
+    return S?.xp && e in S.xp ? t.call(this, e, s) : t.apply(this, arguments);
   })(gainXP)),
   (levelUpToast = function (t, e) {
     const s = skReady(t);

@@ -13,12 +13,20 @@ function sxApply() {
     sOf = (a) => Math.max(a._s0 || 0, a._s || 0),
     lOf = (a) => (null != a._L && a._L < 9999 ? a._L : a.lvl),
     ref = {},
+    // v14.67: the reference pool per station is built once per run (was a scan of every recipe for every star recipe:
+    // ~0.5 s each run). Same order as before, so the results are identical.
+    POOL = {},
+    poolOf = (st) => {
+      if (POOL[st]) return POOL[st];
+      for (const b of Object.values(ACTIONS))
+        b && !b.retired && !isBW(b) && 0 === sOf(b) && b.xp > 0 && b.hp > 0 && !/^jw_/.test(b.id) && (POOL[b.st] ||= []).push(b);
+      for (const s of Object.keys(STATIONS)) POOL[s] ||= [];
+      return POOL[st] || [];
+    },
     refOf = (st, L) => {
       const k = st + "|" + L;
       if (ref[k]) return ref[k];
-      let pool = Object.values(ACTIONS).filter(
-          (b) => b && b.st === st && !b.retired && !isBW(b) && 0 === sOf(b) && b.xp > 0 && b.hp > 0 && !/^jw_/.test(b.id),
-        ),
+      let pool = poolOf(st).slice(),
         near = pool.filter((b) => Math.abs(lOf(b) - L) <= 6);
       near.length < 3 && (near = pool.sort((x, y) => Math.abs(lOf(x) - L) - Math.abs(lOf(y) - L)).slice(0, 5));
       const med = (f) => {
@@ -31,6 +39,9 @@ function sxApply() {
   for (const x of Object.values(ACTIONS)) if (x && !x.retired && !isBW(x)) for (const k in x.out || {}) RO[k] ||= x;
   const recipeOf = (id) => RO[id],
     fix = (a, k, v) => {
+      // v14.67: where the XP rule owns a recipe's XP (a live c(level) × hp getter) leave it: overwriting it here made
+      // star XP flip to a raw value every 5 s until the XP rule put the getter back.
+      if ("xp" === k && Object.getOwnPropertyDescriptor(a, "xp")?.get?._xpr) return;
       try {
         Object.defineProperty(a, k, { value: v, writable: !0, configurable: !0, enumerable: !0 });
       } catch (e) {

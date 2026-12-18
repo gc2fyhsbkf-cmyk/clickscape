@@ -68,10 +68,8 @@ const cbLevelOf = (sk, x) => {
     if (!(amt > 0)) return;
     const before = LV[sk];
     let e = amt;
-    try {
-      CBX_HIT && (e *= cbW(curMon()));
-    } catch (er) {}
-    ((e *= (M.xp || 1) * (M.cxp || 1)), (S.xp[sk] = Math.min(1e300, (S.xp[sk] || 0) + e)), (S.stats.xpRun += e), (S.lifetime.xp += e));
+    // v14.68: no multipliers here (XP per damage is fixed per monster at the hit)
+    ((S.xp[sk] = Math.min(1e300, (S.xp[sk] || 0) + e)), (S.stats.xpRun += e), (S.lifetime.xp += e));
     const L = cbLevelOf(sk, S.xp[sk]);
     L > LV[sk] && ((LV[sk] = L), recalc(), OFF || levelUpToast(sk, L));
     try {

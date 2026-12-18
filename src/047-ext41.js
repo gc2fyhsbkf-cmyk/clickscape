@@ -267,7 +267,7 @@ function boot41() {
       const a = FAC_SKILL[e];
       if (a && S?.lifetime?.rep?.[a]) {
         const t = tierOf(a);
-        t && (n *= 1 + 0.04 * t);
+        void t; // v14.68: no XP multipliers
       }
       return t(e, n);
     })(gainXP)),

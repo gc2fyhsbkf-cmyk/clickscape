@@ -41,7 +41,7 @@ function hrHTML() {
 }
 gainXP = ((o) =>
   function (sk, amt) {
-    return (amt > 0 && HR_OF[sk] && (amt *= hrMult(sk)), o.call(this, sk, amt, ...[].slice.call(arguments, 2)));
+    return o.apply(this, arguments);
   })(gainXP);
 try {
   UP_TABS.splice(

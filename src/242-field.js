@@ -321,7 +321,7 @@ function fieldStock(st) {
         bar = cur
           ? `<div class="fbar panel" data-tap="${st}">\n      <div class="fb-ico">${itemIcon(outId || cur.icon)}</div>\n      <div class="fb-info"><h2>${fName(cur)}</h2>${tier}<small>Lv ${cur.lvl} · ${(() => {
               try {
-                let x = cur.xp * (1 + (profPerks(profLvl(cur)).xp || 0));
+                let x = cur.xp * profXpMul(cur);
                 return ("function" == typeof hrMult && (x *= hrMult(sk)), xpShow(sk, x));
               } catch (e) {
                 return fmtD(cur.xp);

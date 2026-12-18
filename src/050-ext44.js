@@ -45,7 +45,7 @@ const CODEX_KILLS = [10, 100, 1e3, 1e4, 1e5],
 const COMBAT_XP_SKILLS = new Set(["attack", "strength", "defence", "ranged", "magic", "health", "prayer", "bosshunter"]);
 gainXP = ((e) =>
   function (t, s) {
-    return (COMBAT_XP_SKILLS.has(t) && S?.lifetime?.codexSets && (s *= 1 + 0.03 * S.lifetime.codexSets), e(t, s));
+    return e(t, s); // v14.68: no XP multipliers
   })(gainXP);
 const TROPHY = [
     [50, "🥉", "Bronze", 0.0025],

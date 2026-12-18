@@ -15,7 +15,7 @@ const PACE_H = 0.6;
 ((XPC.H = XPC.H.map((t, p) => (p <= 1 ? 0.6 * t : t))),
   (gainXP = ((t) =>
     function (p, c) {
-      return (CBX_HIT && PACE_CB.has(p) && "bosshunter" !== p && (c *= 0.6), t.call(this, p, c));
+      return t.call(this, p, c);
     })(gainXP)),
   (gearBoot = ((t) =>
     function () {

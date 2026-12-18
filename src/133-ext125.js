@@ -136,7 +136,7 @@ function paceApply() {
 }
 ((gainXP = ((e) =>
   function (t, n) {
-    return (S?.xp && t in S.xp && !PACE_CB.has(t) && !rankOf(t) && (n *= paceF(t, 0)), e.call(this, t, n));
+    return e.call(this, t, n); // v14.68: no pace multipliers
   })(gainXP)),
   (recalc4 = ((e) =>
     function () {

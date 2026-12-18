@@ -90,14 +90,16 @@ window.addEventListener(
 .thm-ov{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
 .thm-ov > i{position:absolute;display:block;pointer-events:none}
 .sfield .rm-spot{z-index:7}.sfield .crew-chip{z-index:8}
-.thm-xmas .thm-grade{inset:0;backdrop-filter:saturate(.72) hue-rotate(-6deg) brightness(1.05);-webkit-backdrop-filter:saturate(.72) hue-rotate(-6deg) brightness(1.05);background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,0) 55%,rgba(225,238,255,.55) 100%),linear-gradient(180deg,rgba(170,200,255,.16),rgba(255,255,255,.10));mix-blend-mode:screen}
+.thm-xmas .thm-grade{inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,0) 55%,rgba(225,238,255,.55) 100%),linear-gradient(180deg,rgba(170,200,255,.16),rgba(255,255,255,.10));mix-blend-mode:screen}
+.thm-xmas .thm-sf{will-change:transform}
+.thm-xmas.out .thm-grade::after,.sfield:not(.room) .thm-xmas .thm-grade::after{content:"";position:absolute;inset:0;background:rgba(150,170,200,.16);mix-blend-mode:color}
 .thm-xmas .thm-gar{left:0;right:0;top:-6px;height:50px;background:url(${u("garland")}) repeat-x 0 0/329px 50px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 .thm-xmas .thm-drift{left:0;right:0;bottom:-4px;height:32px;background:url(${u("drift")}) repeat-x 0 100%/395px 32px}
 .thm-xmas .thm-sf{inset:-256px -64px 0 -64px;background-repeat:repeat}
 .thm-xmas .thm-sf.far{background-image:url(${u("snow_far")});background-size:180px 180px;animation:thmFall 14s linear infinite;opacity:.8}
 .thm-xmas .thm-sf.near{background-image:url(${u("snow_near")});background-size:256px 256px;animation:thmFall2 9s linear infinite}
 .sfield.room .thm-xmas:not(.out) .thm-sf,.sfield.room .thm-xmas:not(.out) .thm-drift{display:none}
-.sfield.room .thm-xmas:not(.out) .thm-grade{backdrop-filter:none;-webkit-backdrop-filter:none;mix-blend-mode:soft-light;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,120,.28),rgba(255,170,90,0) 70%)}
+.sfield.room .thm-xmas:not(.out) .thm-grade{mix-blend-mode:soft-light;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,120,.28),rgba(255,170,90,0) 70%)}
 @keyframes thmFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,180px,0)}}
 @keyframes thmFall2{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,256px,0)}}
 @media (prefers-reduced-motion:reduce){.thm-ov .thm-sf{animation:none}}

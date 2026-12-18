@@ -40,7 +40,7 @@ const gwCoinBase = (Q) => {
   })(gwGive)),
   (gainXP = ((o) =>
     function (sk, amt) {
-      return (amt > 0 && S?.surge > Date.now() && (arguments[1] = 1.5 * amt), o.apply(this, arguments));
+      return o.apply(this, arguments);
     })(gainXP)));
 {
   const D = {

@@ -16,7 +16,7 @@ gainXP = ((o) =>
         if (m && cap < me) {
           const a = cbRate(cap),
             b = cbRate(me);
-          a > 0 && b > 0 && (amt *= a / b);
+          void (a, b);
         }
       }
     } catch (e) {}

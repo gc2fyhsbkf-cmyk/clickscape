@@ -316,12 +316,11 @@ const SKILL_XP_RATE = 1,
   frenzy = () => (now() < S.buffs.frenzy ? 2.5 : 1);
 function gainXP(t, e) {
   if (e <= 0) return;
-  ((e *= M.xp * (COMBAT_SKILLS.includes(t) ? M.cxp : 1)),
-    (e *= skillXpMult(t)),
-    (S.xp[t] = Math.min(1e300, S.xp[t] + e)),
+  // v14.68: XP gained is exactly the amount given. No multipliers of any kind.
+  ((S.xp[t] = Math.min(1e300, S.xp[t] + e)),
     (S.stats.xpRun += e),
     (S.lifetime.xp += e));
-  const a = levelOf(S.xp[t], MAX_LVL[t]);
+  const a = lvlOfSk(t, S.xp[t]);
   if (a > LV[t]) {
     LV[t];
     ((LV[t] = a), recalc(), OFF || levelUpToast(t, a));
@@ -775,8 +774,9 @@ function playerAttack(t, e = 1, a = 1, s) {
   if (((n.mhp -= d), d > 0)) {
     CBX_HIT = !0;
     try {
-      for (const [t, e] of STYLE_XP[n.style] || STYLE_XP.attack) gainXP(t, d * e);
-      gainXP("health", 1.33 * d);
+      const w = ("undefined" != typeof XPD_MON && XPD_MON[o.id]) || 0.525; // v14.68: fixed XP per damage for this monster
+      for (const [t, e] of STYLE_XP[n.style] || STYLE_XP.attack) gainXP(t, d * e * w);
+      gainXP("health", 1.33 * d * w);
     } finally {
       CBX_HIT = !1;
     }
@@ -822,7 +822,7 @@ function killMonster(t) {
     t.boss && track("boss", t.id, 1),
     s &&
       (track("task", t.id, 1),
-      gainXP("bosshunter", t.hp * (a ? 10 : 1) * M.sxp),
+      gainXP("bosshunter", t.hp * (a ? 10 : 1)),
       S.bosshunter.left--,
       S.bosshunter.left <= 0
         ? completeTask()
@@ -2106,6 +2106,7 @@ function liveUpdate() {
     }
   }
 }
+var HID_AT = 0;
 function boot() {
   (load(),
     ($("#nav").innerHTML = NAV.map(([t, e, a]) => `<button data-nav="${t}"><span>${e}</span><small>${a}</small></button>`).join("")),
@@ -2113,6 +2114,8 @@ function boot() {
     render());
   let t = performance.now();
   (setInterval(() => {
+    // v14.67: nothing runs while the app is hidden; on return the elapsed time is simulated (offline catch-up)
+    if (document.hidden) return;
     const e = performance.now(),
       a = (e - t) / 1e3;
     if (((t = e), a > 30)) simulateOffline();
@@ -2120,11 +2123,20 @@ function boot() {
     else tickCore(a);
     ((S.last = Date.now()),
       Date.now() >= S.nextEvent && spawnEvent(),
-      document.hidden || ("function" == typeof UI_IDLE && UI_IDLE() && ++UI_IDLE_N % 10) || (UI.modal || render(), liveUpdate()));
+      document.hidden || ("function" == typeof UI_IDLE && UI_IDLE() && ++UI_IDLE_N % 10) || (UI.modal || ("function" == typeof UI_RENDER_DUE && !UI_RENDER_DUE()) || render(), liveUpdate()));
   }, 100),
     setInterval(save, 15e3),
     document.addEventListener("visibilitychange", () => {
-      document.hidden ? save() : (simulateOffline(), (UI.force = !0), (t = performance.now()));
+      if (document.hidden) return ((HID_AT = Date.now()), save());
+      // v14.67: the loop pauses while hidden. Long absences go through offline catch-up; short ones are caught up by
+      // in the same 0.1 s steps the live game uses, so the result is the same as if it had stayed open.
+      const away = Math.max(0, (Date.now() - (HID_AT || Date.now())) / 1e3);
+      HID_AT = 0;
+      if (away >= 30) simulateOffline();
+      else for (let i = Math.round(10 * away); i > 0; i--) tickCore(0.1);
+      t = performance.now();
+      S.last = Date.now();
+      UI.force = !0;
     }),
     window.addEventListener("pagehide", save),
     window.addEventListener("beforeinstallprompt", (t) => {

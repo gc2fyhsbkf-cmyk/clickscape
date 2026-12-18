@@ -82,7 +82,7 @@ try {
 } catch (e) {}
 gainXP = ((o) =>
   function (sk, amt) {
-    return CBX_HIT && amt > 0 && CB_OWN.has("strength" === sk ? "attack" : sk) ? o.call(this, sk, amt / 2) : o.apply(this, arguments);
+    return o.apply(this, arguments); // v14.68: halving is in the fixed per-monster XP
   })(gainXP);
 {
   const f = (L) => (L < 12 ? 1 : L <= 40 ? 0.65 : L < 50 ? 0.65 + (0.35 * (L - 40)) / 10 : 1);

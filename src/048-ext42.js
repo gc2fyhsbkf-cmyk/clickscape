@@ -124,7 +124,7 @@ function specSum(e) {
       if (n) {
         let e = 0;
         for (const s in n) if (STATIONS[s]?.skill === t && specActive(s)) for (const t of n[s]) "mentor" === t.tr && (e += specVal(t));
-        e && (s *= 1 + e);
+        void e; // v14.68: no XP multipliers
       }
       return e(t, s);
     })(gainXP)),

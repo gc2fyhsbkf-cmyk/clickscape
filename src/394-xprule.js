@@ -71,8 +71,14 @@ function xprPace() {
     } catch (e) {
       continue;
     }
-    const tools = (AC_TIERS?.[sk] || []).map((t) => ({ m: t.mult || 1, s: (t._star ?? itemStar(t)) || 0, L: (t._req || {})[sk] || 1 })),
-      h0 = xprH(sk, 0, by[sk], tools);
+    const tools = (AC_TIERS?.[sk] || []).map((t) => ({ m: t.mult || 1, s: (t._star ?? itemStar(t)) || 0, L: (t._req || {})[sk] || 1 }));
+    // v14.67: same inputs, same curve: reuse it (this ran in full every 5 s)
+    const key = JSON.stringify([by[sk], tools, xpT(sk)[50], xpT(sk)[99]]);
+    if (XPR_MEMO[sk]?.k === key) {
+      XPR_MEMO[sk].h && (H[sk] = XPR_MEMO[sk].h.slice());
+      continue;
+    }
+    const h0 = xprH(sk, 0, by[sk], tools);
     if (h0 > 0) {
       H[sk] = [h0];
       for (let k = 1; k <= 18; k++) {
@@ -81,8 +87,15 @@ function xprPace() {
       }
     }
   }
+  for (const sk of Object.keys(by)) {
+    try {
+      const tools = (AC_TIERS?.[sk] || []).map((t) => ({ m: t.mult || 1, s: (t._star ?? itemStar(t)) || 0, L: (t._req || {})[sk] || 1 }));
+      XPR_MEMO[sk] = { k: JSON.stringify([by[sk], tools, xpT(sk)[50], xpT(sk)[99]]), h: H[sk] ? H[sk].slice() : null };
+    } catch (e) {}
+  }
   XPR.H = H;
 }
+var XPR_MEMO = {};
 let XPR_T = 0;
 const xprPaceSoon = () => {
     XPR_T ||
@@ -115,7 +128,7 @@ gainXP = ((o) =>
       if (k > 0 && x > 0 && S?.xp && sk in S.xp) {
         const w = xprWant(sk, k),
           old = starMult(k) * kOf(sk, k);
-        w > 0 && old > 0 && (x *= w / old);
+        void (w, old);
       }
     } catch (e) {}
     return o.apply(this, [sk, x, ...[].slice.call(arguments, 2)]);

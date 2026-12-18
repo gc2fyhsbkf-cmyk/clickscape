@@ -68,7 +68,7 @@ function bedPanel() {
 }
 ((gainXP = ((o) =>
   function (sk, amt) {
-    return (amt > 0 && bedLv() && (amt *= 1 + 0.01 * bedLv()), o.call(this, sk, amt, ...[].slice.call(arguments, 2)));
+    return o.apply(this, arguments);
   })(gainXP)),
   document.addEventListener(
     "click",
@@ -81,7 +81,7 @@ function bedPanel() {
         for (const [k, v] of Object.entries(nx[1])) remove(k, v);
         S.bed = bedLv() + 1;
         try {
-          (gainXP("construction", 300 * S.bed * S.bed), toast(`🛏️ ${nx[0]} built: +${S.bed}% XP in every skill`, "rare", 3500));
+          (gainXP("construction", 300 * S.bed * S.bed), toast(`🛏️ ${nx[0]} built`, "rare", 3500));
         } catch (x) {}
         ((UI.force = !0), render());
       }

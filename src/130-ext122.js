@@ -215,7 +215,7 @@ const spAll = () => SP_CACHE || (SP_CACHE = Object.fromEntries(SKILL_ORDER.map((
   (gainXP = ((e) =>
     function (s, n) {
       const t = spOf(s);
-      return e.call(this, s, t && 1 !== t.xp ? n * t.xp : n);
+      return (void t, e.call(this, s, n));
     })(gainXP)));
 const binom = (e, s) => {
   if (s <= 0 || e <= 0) return 0;

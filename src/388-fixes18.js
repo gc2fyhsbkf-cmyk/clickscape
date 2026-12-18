@@ -188,7 +188,7 @@ function paceBuild() {
           P = PACE_K?.[sk];
         if (k > 0 && P && P[k] > 0) {
           const cur = kOf(sk, k);
-          cur > 0 && (x *= P[k] / cur);
+          void cur;
         }
       } catch (e) {}
       return o.call(this, sk, x);

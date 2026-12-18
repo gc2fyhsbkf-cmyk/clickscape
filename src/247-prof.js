@@ -507,7 +507,7 @@ function profLvlU(a, u) {
             const d = rollCount(r, P.dxp);
             d && gainXP(sk, a.xp * d * s);
           }
-          if ((P.xp && gainXP(sk, a.xp * r * (s ?? 1) * P.xp), P.sig && a.inp))
+          if ((L > 0 && gainXP(sk, a.xp * r * (s ?? 1) * (profXpMul(a, L) - 1)), P.sig && a.inp))
             for (const it in a.inp) {
               const k = rollCount(r, P.sig);
               k && add(it, a.inp[it] * k);
@@ -535,7 +535,7 @@ const profTip = (a) => {
     P = profPerks(L),
     M = profMax(profRep(a)),
     pc = (x) => +(100 * x).toFixed(1) + "%",
-    bits = [`+${pc(P.xp)} XP`];
+    bits = [`+${pc(profXpMul(a, L) - 1)} XP`];
   (P.yld && bits.push(`${pc(P.yld)} chance of an extra item`),
     P.by && "mine" === a.st && bits.push(`${pc(P.by)} chance of bonus coal`),
     P.sig &&

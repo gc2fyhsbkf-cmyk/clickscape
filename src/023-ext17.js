@@ -5,7 +5,7 @@ function peakLvl(t) {
 function momentum(t) {
   const e = perk("memory"),
     i = peakLvl(t);
-  return !e || !i || LV[t] >= 0.5 * i ? 1 : 1 + 0.2 * e;
+  return (void (e, i), 1); // v14.68: past-life memory removed (no XP multipliers)
 }
 function trackPeaks() {
   const t = (S.lifetime.peak ||= {});

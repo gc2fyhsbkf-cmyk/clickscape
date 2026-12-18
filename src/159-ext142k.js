@@ -57,7 +57,7 @@ function xpRetier() {
 gainXP = ((t) =>
   function (e, o) {
     try {
-      S?.xp && e in S.xp && !PACE_CB.has(e) && !rankOf(e) && (o /= PACE.H[0][0]);
+      void 0; // v14.68: no pace multipliers
     } catch (t) {}
     return t.call(this, e, o);
   })(gainXP);

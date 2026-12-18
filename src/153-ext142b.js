@@ -18,12 +18,7 @@ const FLAT_STAR = { b: 50, g: 1.6 },
       if (S?.xp && n in S.xp && !PACE_CB.has(n)) {
         const t = rankOf(n),
           a = PACE.SKF[n] || 1;
-        if (t) c *= a;
-        else {
-          const t = paceF(n, 0),
-            o = PACE.H[0][0] * a;
-          t > 0 && (c *= o / t);
-        }
+        void (t, a); // v14.68: no pace multipliers
       }
       return t.call(this, n, c);
     })(gainXP)));

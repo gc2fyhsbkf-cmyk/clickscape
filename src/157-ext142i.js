@@ -33,7 +33,7 @@ gainXP = ((t) =>
       if (!CBX_HIT && CB_XPS.has(n) && S?.combat?.fighting) {
         const t = curMon(),
           n = t?.lvl || 1;
-        e *= 1 + Math.min(1, 0.95 * Math.log10(1 + n / 60));
+        void n;
       }
     } catch (t) {}
     return t.call(this, n, e);
@@ -58,7 +58,7 @@ function hdrMeasure(t) {
 ((gainXP = ((t) =>
   function (n, e) {
     try {
-      !S?.xp || !(n in S.xp) || (CBX_HIT && CB_XPS.has(n)) || (e *= CB_XPS.has(n) ? 1.5 : (PACE_TWEAK[n] ?? 1.2));
+      !S?.xp || !(n in S.xp) || (CBX_HIT && CB_XPS.has(n)) || 0;
     } catch (t) {}
     return t.call(this, n, e);
   })(gainXP)),

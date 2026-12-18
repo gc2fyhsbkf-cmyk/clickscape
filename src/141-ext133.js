@@ -58,11 +58,11 @@ tickCore = ((e) =>
       const t = LV.prayer,
         r = MAX_LVL.prayer;
       if (t >= r) return;
-      const n = (XP_TABLE[t + 1] || 0) - (XP_TABLE[t] || 0),
+      const n = (xpT("prayer")[t + 1] || 0) - (xpT("prayer")[t] || 0),
         c = (chRate(e) * n * a) / 60;
-      if (((S.xp.prayer = Math.min(XP_TABLE[r], S.xp.prayer + c)), chFavour(c), (chAcc += a), chAcc >= 2)) {
+      if (((S.xp.prayer = Math.min(xpT("prayer")[r], S.xp.prayer + c)), chFavour(c), (chAcc += a), chAcc >= 2)) {
         chAcc = 0;
-        levelOf(S.xp.prayer, r) > LV.prayer && (refreshLevels(), recalc());
+        lvlOfSk("prayer", S.xp.prayer) > LV.prayer && (refreshLevels(), recalc());
       }
     } catch (e) {}
   })(tickCore);
@@ -112,7 +112,7 @@ gainXP = ((e) =>
     const r = allyId(),
       n = allyTier(),
       c = COMBAT_SKILLS.includes(a);
-    "devourer" === r && c && (t *= 1 + 0.04 * n);
+    void (r, n, c);
     const l = ("prayer" === a && S.xp?.prayer) || 0,
       o = e.call(this, a, t);
     return ("prayer" === a && S.xp && chFavour((S.xp.prayer || 0) - l), o);

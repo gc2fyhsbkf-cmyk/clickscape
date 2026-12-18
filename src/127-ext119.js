@@ -44,7 +44,7 @@ const gotIt = (e, t) => rankOf(e) > t.star || (rankOf(e) === t.star && LV[e] >= 
     const o = a
       ? a.star > l
         ? `next unlock at <b class="y">★${a.star} · ${a.lvl}</b>: ${a.name}`
-        : `next unlock at <b class="y">${a.lvl}</b>: ${a.name} (${fmt(Math.max(0, XP_TABLE[a.lvl] - S.xp[e]))} xp to go)`
+        : `next unlock at <b class="y">${a.lvl}</b>: ${a.name} (${fmt(Math.max(0, xpT(e)[a.lvl] - S.xp[e]))} xp to go)`
       : "everything unlocked!";
     openModal(
       `<h2>${SKILLS[e].icon} ${SKILLS[e].name} guide</h2>\n    <p class="muted small">${l ? `★${l} · ` : ""}Level ${s} · ${o}</p>\n    <div class="chips">${[

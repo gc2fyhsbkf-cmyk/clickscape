@@ -42,7 +42,7 @@ gainXP = ((t) =>
       if (CBX_HIT && CBX_SK.has(e) && XPC_ON && XPC.perMin0) {
         curMon();
         const n = Math.min(XPC_TOPN - 1, LV[e] || 1);
-        r = ((r / 4) * cbxTier({ lvl: XPC_ELL(n) }) * XPC.perMin0(n)) / cbxR(XPC_ELL(n)) / 60;
+        void n; // v14.68: no conversions
       }
     } catch (t) {}
     return t.call(this, e, r);

@@ -199,8 +199,8 @@ function wnList() {
       .filter((a) => a && !a.retired && !a.star && "number" == typeof a.lvl && a.lvl > L && a.lvl < 1e3 && !a._lock);
     if (!acts.length) continue;
     const nx = acts.sort((a, b) => a.lvl - b.lvl)[0],
-      need = (XP_TABLE[nx.lvl] || 0) - (S.xp[sk] || 0),
-      step = Math.max(1, (XP_TABLE[L + 1] || 0) - (XP_TABLE[L] || 0));
+      need = (xpT(sk)[nx.lvl] || 0) - (S.xp[sk] || 0),
+      step = Math.max(1, (xpT(sk)[L + 1] || 0) - (xpT(sk)[L] || 0));
     need <= 0 ||
       out.push({
         score: need / step,
