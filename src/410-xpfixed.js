@@ -82,7 +82,19 @@ function xfConvert(oldT, newT, x) {
   return newT[L] + f * (newT[L + 1] - newT[L]);
 }
 function xfMigrate() {
-  if (!S?.xp || S.xpfix68) return xfTables(!0);
+  if (!S?.xp) return xfTables(!0);
+  if (S.xpfix68) {
+    // v14.73: the level tables became x0.8; keep every skill's level and progress
+    let k = 1;
+    S.xpfix73 || ((k *= 0.8), (S.xpfix73 = 1));
+    S.xpfix75 || ((k *= 0.363979), (S.xpfix75 = 1)); // v14.75: same factor as the tables
+    if (1 !== k) {
+      for (const sk of SKILL_ORDER) S.xp[sk] > 0 && (S.xp[sk] = Math.round(k * S.xp[sk]));
+      xfTables(!0);
+      return refreshLevels();
+    }
+    return xfTables(!0);
+  }
   const old = {};
   for (const sk of SKILL_ORDER) old[sk] = xpT(sk).slice();
   xfTables(!0);
@@ -90,7 +102,7 @@ function xfMigrate() {
     const x = S.xp[sk] || 0;
     x > 0 && (S.xp[sk] = Math.round(xfConvert(old[sk], xpT(sk), x)));
   }
-  S.xpfix68 = 1;
+  S.xpfix68 = S.xpfix73 = S.xpfix75 = 1;
   refreshLevels();
 }
 

@@ -27,7 +27,7 @@ function refillBag() {
   if (!a.id || a.n <= 0 || !ITEMS[a.id]) return !1;
   if ((a.n--, (t.hp = Math.min(maxHp(), t.hp + ITEMS[a.id].heal)), !OFF))
     try {
-      (floaterOn("#php", `+${ITEMS[a.id].heal} 🍖`, "good"), SFX.play("eat"));
+      (floaterOn("#php", `+${hpD(ITEMS[a.id].heal)} 🍖`, "good"), SFX.play("eat"));
     } catch (t) {}
   return !0;
 }),
@@ -76,7 +76,7 @@ function refillBag() {
     function () {
       const a = bag(),
         e = a.id || bagFood(),
-        o = `<div class="bag-line">🎒 <b>Food bag</b> ${e ? `${itemIcon(e)} <b class="y">${a.n}</b>/${bagCap()} ${ITEMS[e].name} <small class="muted">(heals ${ITEMS[e].heal} · refills between kills · ${fmt(have(e))} in the bank)</small>` : '<span class="r">empty: cook some fish</span>'}</div>`;
+        o = `<div class="bag-line">🎒 <b>Food bag</b> ${e ? `${itemIcon(e)} <b class="y">${a.n}</b>/${bagCap()} ${ITEMS[e].name} <small class="muted">(heals ${hpD(ITEMS[e].heal)} · refills between kills · ${fmt(have(e))} in the bank)</small>` : '<span class="r">empty: cook some fish</span>'}</div>`;
       return t().replace(/(<div class="fight-btns">)/, o + "$1");
     })(viewCombat)),
   (VIEWS.combat = ((t) =>

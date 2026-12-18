@@ -74,6 +74,61 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - Name; one line "Needs Lv X · N XP each · Master/Grandmaster" (the proficiency title, P50/P100; nothing before P50); proficiency with the next unlock written inside its bar; perks in a 3-column grid with item art. No stat boxes, no separate "next" line. 167px tall on mining (was 233).
 - Resources under the card: 2-column rows (icon, name, count), 28px each, no header.
 
+### XP stays fixed for built things too (v14.71)
+- Housing builds, tool sheds and training camp yards used to set their XP from your current Carpentry level. Since v14.71 each one's XP comes from its own level and star only, so it never changes with your level.
+
+### Skill features (v14.72)
+- 15 features, each speeds one skill and is built with another skill's items. Levels 1 to 5 (first realm, skill Lv 1/15/30/43/60): +4% each. Then 2 levels per star, ★1 to ★17, opened at that star's Lv 30 and Lv 60 of the feature's skill: +2% each. 39 levels, +88% at max.
+- Costs: levels 1 to 5 as before, but always from the first-realm XP table (they no longer grow when you ascend). Star levels use level 5's item (and the best item up to Lv 75 for the Lv 60 step) at (1 + star) × level 5's amount: ★1 2×, ★17 18×.
+
+### Meals (v14.73)
+| Meal | Base | Cooking Lv | Work | Food that goes in | Heals |
+|---|---|---|---|---|---|
+| Fish / Meat / Veg Sandwich | Bread | 20 | 50 | 400 healing | 320 |
+| Fish / Meat / Veg Pie | Pastry (Lv 40, 2 grain) | 45 | 70 | 1,200 | 960 |
+| Fish / Meat / Veg Stew | Stock (Lv 65, veg basket + vial of water) | 70 | 90 | 3,000 | 2,400 |
+- Food goes in lowest-heal first, mixing kinds of the same group (fish: every cooked fish; meat: chicken, meat, bird; veg: raw veg and the veg soups and stews). XP is the curve at the meal's level × work, fixed.
+
+### Level tables (v14.75)
+- **Every level table is scaled by one factor, never reshaped** (Daniel: cutting the top makes it plateau; the curve must feel the same, only smaller). v14.75: ×0.363979, so level 99 at ★0 = 1.7M XP (was 4.67M). Saves keep level and progress (flag `xpfix75`). On Daniel's save the crew-only hours to 99 became: Smithing 16.6, Woodcutting 15.7, Fletching 25.2, Construction 30.7, Mining 46.7, Cooking 45.8 (from 45 to 128 before).
+- Combat tables are scaled the same way but are still far larger (Attack 99 needs about 9.3M from Lv 47): combat XP needs its own look, with the training camp.
+- v14.73: every level table (skills and combat) was ×0.8 of v14.68: 25% faster to every level, everywhere, as a literal change in `409-xpdata.js`. Saves keep their level and progress (flag `xpfix73`). Estimated hours to 99 at ★0 with 10 workers and the tier tools (best recipe, no material gathering): farming 5.8, most skills 9.6 to 12.6 (median 10.7). Daniel's real save will be the real test.
+
+### Health display (v14.69)
+- Health, damage, max hit, heals, damage per second and damage taken show ×10 (display only; `hpD()` in `005-game.js`). A Salmon reads "Heals 90", a level-10 Health player has 100 HP. Never show the raw number to the player.
+
+### Compact screens (v14.68 to v14.69)
+- Text-heavy panels get trimmed rather than stacked: one-line summaries, icons with numbers, chips in a row. Missing materials on a crafting card are one row of chips ("Get Copper Ore › Mining"). The tool belt is small tiles with no "empty" label. The jewellery note is one line.
+
+### No XP bonus text (v14.73)
+- Text that promised XP from pets, collection log pages, achievements, the bestiary, the wardrobe, mastery medals, prestige stars, set bonuses and the beginner boost was rewritten to the effects that still exist (speed, damage, luck, sell prices). Still to decide: catch-and-release fishing (+25% XP was its only point), the Genie (+10% XP for 10 min), the "Quick study" upgrade and the "Grand Tome": each did only XP.
+
+### Perpetual goals (v14.74)
+- The board (3 goals) is no longer a random draw. Every candidate gets a priority = its tier + how far behind it is, and the board takes the highest, mixing kinds and skills:
+  | Goal | Tier | Behind by |
+  |---|---|---|
+  | Equip a better tool | 5 | levels under the best tool you can use |
+  | Tool shed tier | 4 | tiers your level already allows (any tier, not just the first two) |
+  | Village house level | 3.6 | levels under your best house while its skills are within 15 levels of that house's; never built while its skills average 15+ |
+  | Skill level | 3.2 | 10s of levels under the median skilling level (only when 10+ under) |
+  | Feature level | 2.6 | levels its skill already allows (small weight per level) |
+  | Gear, kills, gathering, village request | 1 to 2 | filler |
+  Priority = tier + 1.5 per step behind (features 0.4). A low tier that is far behind still comes first: a skill 40 levels under the rest (3.2 + 6) beats a shed one tier behind (4 + 1.5).
+- On Daniel's save (18 Dec) the board reads: build the Farmstead (never built, its skills average 45), reach Dark Magic 40 (18 under the median), build the Hammer Rack (gold tier is due at Smithing 81).
+
+### Engagement audit (Daniel's save, 18 Dec, 9.9 days, 13.8M XP)
+- Used: every skilling crew, tool sheds (all at iron), houses (5 of 8, level 1 to 2), features (6 built), daily objectives, perpetual goals, rival weekly, clue scrolls, two adventure books, bird houses, commissions, prize wheel (trinket set done), Rogue costume, two rings, Dark Magic transmuting.
+- Barely: combat (1,049 kills, Moss Giant at most, bronze/iron gear, Magic 16), Farming (crew only, no plots), Carpentry builds (no workbench crew), smelting (no furnace crew).
+- Never: Boss Hunter, garrison, linked buildings, quests, raids, bosses, delves, crypt, expeditions, voyages, kitchens, shops, guild, well, academy grounds, ascension (so relics and boons, which come with ascending, never showed).
+- Corrections (Daniel): Farming is used through its crews (the manual plots are a separate, unused system); training camp yards are built (attack, defence, ranged) but their XP needs work; the museum takes dig-site artefact sets and is empty in the save; pets are under More → Goals & collections, none owned.
+- Daniel's calls (18 Dec): garrison off for now (v14.75: no raids, panel hidden, code kept); Boss Hunter needs a pass; expeditions and the like are mostly not of interest; training camp XP needs work.
+
+### Items (v14.74)
+- Deleted: the old Herbalist's Rest herbs and their seeds, the old draughts, glyphstones, the cut wind/water/lightning scrolls and every item only a retired recipe made (377 items). Items a save holds are sold for their value.
+- Retired recipes (974, `tools/del_acts_v74.json`) are deleted 11 s after load (v14.75). Item prices are worked out at load from the recipes ("prices from effort", `econRevalue`), so deleting earlier moved them; after load nothing live changes (checked against v14.73: 0 recipe, item, monster or tap changes). Tap power never came from the recipe list: it is your tool's tier against the tier of the recipe you're on; a fresh save's Brewing station pointed at a retired recipe, and now moves to the best live one. To do: freeze item prices as literals like XP.
+- Camp beds already use pelts (badger, boar, wolf) and village house Bedrooms use camp beds. Fox (Trapping 58), otter (68) and bear (90) pelts and all star pelts have no use; the anchor rule puts fox and otter between iron (46) and gold (84), so they need a home outside armour.
+- Sleepless Demons (Goblin 28, Hobgoblin 60, Knight 126, Dragon 135) are live monsters in the Badlands; their Ether and the Ancient Emblem/Totem/Statuette/Relic drops do nothing.
+
 ### Game rules locked in
 - **Proficiency (core rule, Daniel's design):** proficiency raises a resource's **XP per work** (plus perks like a chance of an extra item), so a low-level resource worked up to high proficiency stays a real option when you're far above it. Example of the shape: at Fishing 80, guppies at 80/100 proficiency should give XP per work comparable to (slightly above) a level-80 fish at 1/100. Time put into the level-80 fish takes it past anything guppies can reach. Proficiency **gain** is faster on resources you out-level (×1 at the resource's level, +1× per 15 levels above, up to ×5); a resource at your own level gains at the standard rate. This is the one thing allowed to raise XP per work, and it follows a fixed formula (no dynamic correction).
 - **Training camp:**
@@ -99,7 +154,7 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Riddle Box mini-games** (WarioWare-style: one-word prompt, a few seconds of play, "GREAT!"): Forge strike, Bite!, Timber!, Lock picking, Herb sorting. Skill-themed, built from the game's own scenes and items. A miss only restarts the attempt; harder boxes tighten the window and need more hits. More can follow the same pattern (target to hit, never a high score).
 - **Item pages must be true:** every item that a recipe needs has a "Where to get it"; every material lists what uses it; nothing lists retired recipes, cut bosses or removed systems.
 - **Spellcraft makes scrolls and glyphs.** The old rune system is gone; never write runes or rune altars.
-- **Meals (planned, v14.70):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
+- **Meals (built v14.73):** a meal is a structural base (bread, pastry, bowl) plus an amount of heal from a food group (fish, meat, veg), filled from your lowest-heal food first. It heals less than went in but more per food-bag slot than any single food. The bag holds 20 of one food (+2 per larder level).
 
 ### Art
 - **Use the existing art, never emojis, for anything a player looks at often.**
@@ -200,17 +255,17 @@ Read this before every change. These are the game's fixed rules: if a change wou
 
 ### Not Daniel's systems: remove, never raise again (decided 18 Dec 2026)
 Code from earlier builds that Daniel never asked for, never saw, or doesn't use. Delete it and its XP effects; don't bring it up as a feature again.
-- **Faction reputation / Contracts.** Removed from the menus and no XP effect (v14.68).
-- **House rooms** (the "House" screen with gather/make/combat rooms). Removed from the menus (v14.68).
+- **Faction reputation / Contracts.** Code deleted in v14.69 (`047-ext41.js` is a stub that keeps the boot chain). Its 5 faction wardrobe items no longer exist.
+- **House rooms** (the "House" screen with gather/make/combat rooms). Code deleted in v14.69.
 - **The speedrun challenge's XP bonus.** Removed. (The Challenges screen itself stays: it's where the Home screen's Daily objectives card goes.)
 - **Past-life memory** (bonus XP after ascending until half your old level). Remove.
-- **Mentor specialists, codex sets, the Devourer ally.** No screen at all. Remove.
+- **Mentor specialists, codex sets, the Devourer ally.** No screen and no XP effect since v14.68. The code is left in place because it shares modules with live features (crew specialists, Collections, gamebook codex); it's about 1% of the code, so deleting it gains no load time. Delete it only when those modules are touched for another reason.
 - **XP multipliers of any kind.** XP per action is a fixed number and is exactly what the player gets. No bonus, buff, upgrade, perk, ally, room or collection may multiply XP. Upgrades make things faster (taps, crew, tools), never more XP per action.
 
 ### Kept, but with no XP effect
 - **Camp beds** (Woodworking, e.g. the Elm camp bed): for the **Training camp**. Unchanged.
 - **Pelt "Bedroom" beds** on the Village screen: their only effect was +1% XP per bed, so the panel is hidden (v14.68).
-- **Prize wheel trinkets:** a fun collectable; the "+1% XP when complete" goes (completion reward to be something else, e.g. a title).
+- **Prize wheel trinkets:** a fun collectable. Completing the set gives +5% coins from everything (v14.73).
 - **A Bright Idea (wheel, was "Surge"):** +10% taps and crew speed for 20 minutes. No XP effect. Icon: lit bulb (art pack; old surge art until then).
 - **Research Notes:** read to pick a skill; proficiency gain ×2 in it for 30 minutes. From the prize wheel, daily objectives (1 in 5) and weekly objectives. Icon: art pack (ink placeholder).
 
@@ -230,13 +285,31 @@ starXp, PACE_K, xprWant, paceF / PACE.H / PACE.SKF, XPC_F per-level star curve, 
 - **XP play-test** of the one XP rule.
 - **Wheelbarrows idea (Farming):** a uses-based consumable. Parked until fairness and display are worked out.
 
-- **×10 health display (v14.69):** show health, damage and heals ×10 everywhere (display only, the maths stays), so a salmon reads 90 and food can sit anywhere between, e.g. 92 or 95.
 - **Meals (v14.70):** see the rule in section 1.
-- **Village requests (v14.71):** villagers post small cross-skill orders; rewards include Research Notes (built in v14.68).
-- **Village gating audit:** a table of every village upgrade and feature with a proposed skill-level or ascension-count gate, so the village keeps growing through AC1 to AC5. On hold until Daniel says go.
+- **Village gating (queued, table below waiting for Daniel):** gate village upgrades and features by level (skill levels, total level, ascension count). The rule, loosely: leave plenty of headroom so the village keeps growing for ascended players, and new upgrades and features can slot in above today's top.
+
+  | Village part | Today | Headroom today | Proposed |
+  |---|---|---|---|
+  | Houses (8, worker cap per station) | levels 0 to 54: 3, 5, 8, 12 workers (v14.75; was 3, 5, 7, 10), then each star adds 3 levels (★s: 10s+3, 10s+6, 10s+10), so ★17 tops out at 180 per station | to ★17 | keep (approved) |
+  | Skill features (15, e.g. Mine Cart Rails, Fish Barrel) | **built v14.72:** 5 levels in the first realm (+4% speed each), then 2 per star ★1 to ★17 at that star's Lv 30 and Lv 60 (+2% each); 39 levels, +88% at max | to ★17 | done |
+  | Linked buildings (Foundry, Bowyer's Hall, Smokehouse, Fish Market) | open when both features are level 3; 3 levels; coins and materials | stops at level 3 | **paused (Daniel not sold yet)** |
+  | Garrison | no gate, unlimited levels (coins, planks, bars); raids stop growing after 20 raids | unlimited but nothing to aim at | **paused** |
+  | Training camp yards (4) | 3 levels per metal tier, needs the matching Carpentry star | to the top metal | keep (approved: tiers carry it) |
+  | Tool sheds, shops, rooms | follow tool tier and Carpentry star | to ★17 | keep (approved) |
+  | Village requests (new) | follow your skill levels | grows with levels | keep |
+
+- **Village requests (built v14.71):** three requests at a time on the Village screen (under "Around the village"). Each comes from a villager of one house and asks for one item from each of that house's skills (from the better half of what you can make). Amounts: 25 if the recipe is below Lv 30, 15 below Lv 60, else 10. Reward: coins = 2 × the items' value; 1 in 4 also pay Research Notes. **Big orders (v14.72):** 1 in 10 requests asks for 4 × the amount (e.g. 100 bars), pays 3 × value and always Research Notes. A filled slot gets a new request after 20 minutes; Swap costs nothing but leaves the slot empty for 1 hour (the next villager comes along then). No XP.
 - **Super rewards and scene themes:** see section 3b.
 
 - **Load speed round 3, retired recipes:** 2,868 of 4,869 recipes are retired leftovers still built at start-up. They can't simply be deleted: the level-layout maths still counts them (a test delete moved Marlin from 91 to 75 and changed 94 live recipes). Freeze every live level and XP first, then delete them and their source.
+- **Item cleanup (table v14.73, for Daniel):** items you can get whose only use is melting for Dark Animus:
+  - Star pelts (Dawnstag to Firstbeast, 9) and star statues (Carpentry 150 to 500, 9): they were for the pelt Bedroom beds, hidden in v14.68 because their only effect was XP. Proposal: pelts build the house Bedrooms (night teams), statues go in the Museum.
+  - Old herbs sold by Herbalist's Rest (Ghostsage, Halowort, Briarrose, Embercress, Frostmint, Mendleaf, Sunfennel, Dozebloom, Ironroot, Scalethorn, Rockroot, Fangbane, Duskbell, Salamander Eye): left from the old herb system. Proposal: take them out of the caravan.
+  - Boss trophies (Wyrm King heads, Hive Queen head, Rimewyrm head, Hydra's Claw, Serpenta's Scales, Dragonheart, Mole Skin, the 4 jars): proposal: Museum exhibits.
+  - Sleepless Demon drops (Ether, Ancient Emblem, Totem, Statuette, Relic), Obsidian Coin, Crystal Shard, Fire Orb, Battlestaff, Burrbark, Frostberries, Profane Wine, Crushed Nest, Moonlight Moth, Riddle Key: proposal: cut, or Daniel names a use.
+  - Planks and slabs nothing uses (Ironwood, Magic, Elder, Ancient Mystical, Ascended planks; Granite slab): proposal: use them in house and shed builds.
+  - Fox, Otter, Bear hide and lined cloth (6) and Sapphire/Emerald dust: intermediates with no recipe after them. Proposal: cut.
+  - About 850 more item definitions can't be got at all (old draughts `dmp_*`, glyphstones, old furniture, mending brews, wind/water/lightning scrolls): delete with the retired recipes.
 - **Item cleanup:** about 115 items with a source but no use (old trophies, star pelts and statues, star planks and slabs, totems, Crystal Shard, Obsidian Coin, Dragonheart, "Sleepless Demon" drops) and about 2,200 never-obtainable item definitions. Needs Daniel's call per group.
 
 ## 3c. Battery and CPU rules (v14.67)
@@ -250,17 +323,17 @@ Measured idle cost went from ~115 ms of script per second (14 to 16% of a deskto
 
 ## 3b. Outstanding art
 Placeholders in the game until the pack lands. Make each its own folder in the next ChatGPT pack.
-- **A Bright Idea:** an illuminated light bulb (wheel tile). **Research Notes:** item icon.
-- **Byproduct icons (v14.60):** Tree sap, Glowing sap, Dense sap, Bitter sap, Fish oil, Stone dust. Today they are tinted copies of the vial, beast oil and diamond dust icons.
-- **Village requests (v14.71):** a request board feature for the village scene, a request card frame, and a Research notes icon (one base icon, tinted per skill, or 20 small variants).
-- **Meals (v14.70):** one icon per meal (fish sandwich, meat pie, stew and so on). The bases (bread, pastry) already exist.
+- **Pack 24 (sent 18 Dec):** in since v14.70: A Bright Idea bulb (`sp_bright`), Research Notes, the four saps, Fish Oil. Still to come: Stone Dust, nine meals.
+- **Pack 25 (sent 18 Dec):** Party, Demonic and Ancient scene themes (top strip, bottom strip, particles each).
+- **Byproduct icons (v14.60):** Stone dust is still a tinted copy of the diamond dust icon (saps and fish oil done in v14.70).
+- **Meals:** nine icons (fish/meat/veg × sandwich/pie/stew), asked for in pack 24. Built in v14.73 on the bread, apple pie and vegetable stew pictures until they arrive.
 - **Packs 21 and 22:** Raw Primordial Eel and the rest of pack 22 (Daniel doing these).
 - **Scene themes (super rewards):** see below.
 
 **Super rewards and scene themes (idea, not started).** Very rare rewards that change how the game looks rather than its numbers:
 - Sources: wheel jackpot, very rare skilling drops, seasonal events; possibly sold in the store version later.
 - Seasonal themes: Christmas, Halloween. All-year themes: cyberpunk, steampunk, demonic, party, messy, ancient ruins.
-- **Built (v14.61, test):** the overlay system in `402-themes.js`. Every `.sfield` scene gets a theme layer: colour grade, falling snow (two depths), garland along the top, snow drift along the bottom. Indoor rooms get the garland and a warm glow only (no snow indoors). Hotspots stay above the overlay and it never takes taps. Settings → Scene theme (Off / Christmas). The test build has Christmas on by default; later themes are earned rewards. Art in `art/thm/<theme>/`; the Christmas pieces are pack 23 (in since v14.62). Indoor rooms get garland and glow only; outdoor rooms (Farming, Trapping, Thieving, Agility) get the full snow set.
+- **Built (v14.61, test):** the overlay system in `402-themes.js`. Every `.sfield` scene gets a theme layer: colour grade, falling snow (two depths), garland along the top, snow drift along the bottom. Indoor rooms get the garland and a warm glow only (no snow indoors). Hotspots stay above the overlay and it never takes taps. Settings → Scene theme (Off / Christmas). The test build has Christmas on by default; later themes are earned rewards. Art in `art/thm/<theme>/`; the Christmas pieces are pack 23 (in since v14.62). Indoor rooms get garland and glow only; outdoor rooms (Farming, Trapping, Thieving, Agility) get the full snow set. Since v14.69 the Wild Combat scene gets it too (outdoor). Home, Village and Bank have no scene picture, so nothing to dress.
 - The cost problem: one full theme is about 20 skill scenes plus the tool sheds and upgrade features in each. Ways to make it cheaper, in order of preference:
   1. **Overlay themes:** keep the base scene and add a theme layer (snow, pumpkins, bunting, neon trim, cobwebs) plus a colour grade. One overlay sheet per theme works across every scene. Cheapest, and it keeps every hotspot and upgrade layer lined up.
   2. **Theme one scene at a time:** each theme is a set of per-skill scene rewards (for example "Steampunk Forge"), so art ships one scene at a time and each one is its own rare find.

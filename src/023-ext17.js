@@ -224,7 +224,7 @@ function boot17() {
     function () {
       const e = t();
       return beginnerOn()
-        ? `<div class="panel glow small">🌱 <b>Beginner boost</b>: double production and +50% XP for your first 2 hours (${fmtTime(Math.max(0, 72e5 - (S.lifetime.played || 0)) / 1e3)} left).</div>` +
+        ? `<div class="panel glow small">🌱 <b>Beginner boost</b>: double production for your first 2 hours (${fmtTime(Math.max(0, 72e5 - (S.lifetime.played || 0)) / 1e3)} left).</div>` +
             e
         : e;
     })(viewSkills)),

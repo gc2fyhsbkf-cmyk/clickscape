@@ -46,7 +46,7 @@ item("research_notes", "Research Notes", 500, {
   desc: "Notes from a fellow worker. Read them to choose a skill: for 30 minutes, everything you do in it gains proficiency twice as fast.",
 });
 ITEMS.research_notes.blurb = ITEMS.research_notes.desc;
-ITEM_ART.research_notes = { v: 1, as: "ink" }; // placeholder until the art pack (BIBLE §3b)
+ITEM_ART.research_notes = { v: 1 };
 const rnOn = (sk) => (S.rnotes?.[sk] || 0) > Date.now();
 profCarry = ((o) =>
   function (a) {

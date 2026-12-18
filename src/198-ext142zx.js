@@ -169,8 +169,8 @@ function arenaPaint() {
       a && (a.textContent = n);
     }
   };
-  (set("a-mhp", t.mmax ? (t.mhp / t.mmax) * 100 : 0, `${fmt(Math.max(0, Math.round(t.mhp)))} / ${fmt(t.mmax || a.hp)}`),
-    set("a-php", (t.hp / maxHp()) * 100, `${fmt(Math.max(0, Math.round(t.hp)))} / ${fmt(maxHp())}`));
+  (set("a-mhp", t.mmax ? (t.mhp / t.mmax) * 100 : 0, `${hpD(Math.max(0, t.mhp))} / ${hpD(t.mmax || a.hp)}`),
+    set("a-php", (t.hp / maxHp()) * 100, `${hpD(Math.max(0, t.hp))} / ${hpD(maxHp())}`));
   const n = document.getElementById("a-warn");
   if (n) {
     const t = !!ARENA.warn && !ARENA.dodged;

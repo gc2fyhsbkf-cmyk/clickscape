@@ -339,7 +339,7 @@ hw.shop.push(["witch_hat", 120], ["jack_lantern", 100], ["ghostly_robe", 150], [
 const SEASON_GOODS = [
     ["trick_bag", 12, "🎁 Trick-or-treat bag", "Coins, candy, lamps, clues, gems… and a small chance of rare cosmetics"],
     ["xp_lamp", 40, "🃏 Chance Card", "XP in a skill of your choice"],
-    ["pumpkin_pie", 1, "🥧 Pumpkin pie ×3", "Heals 26 each"],
+    ["pumpkin_pie", 1, "🥧 Pumpkin pie ×3", "Heals 260 each"],
     ["mystery_box", 20, "🎁 Mystery box", "A random reward box"],
   ],
   SEASON_BOOSTS = [

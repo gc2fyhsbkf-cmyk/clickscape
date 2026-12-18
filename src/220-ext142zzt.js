@@ -64,7 +64,7 @@ function itemBlurb(e) {
     }
     if ("tool" === e.cat && BL_TOOL[e.slot])
       return `A ${e.slot} for ${BL_TOOL[e.slot][0]}. ${BL_TOOL[e.slot][1]}; better grades come from the Workshop's suppliers and from monsters.`;
-    if (e.heal) return `Food: heals ${e.heal}. Put it in your food bag for fights; your crews eat it too.`;
+    if (e.heal) return `Food: heals ${hpD(e.heal)}. Put it in your food bag for fights; your crews eat it too.`;
     if ("potion" === e.kind || ("herb" === e.cat && /potion|brew|tonic|elixir/.test(t)))
       return "A potion brewed in Herbalism. Put it on your potion belt and it's drunk when it's needed.";
     if (/^raw_/.test(t)) return "Fresh from the water. Cook it on the Range to make it edible.";

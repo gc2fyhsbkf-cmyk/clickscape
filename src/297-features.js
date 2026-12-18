@@ -1,6 +1,6 @@
 const FH_LV = [1, 15, 30, 43, 60],
   FH_NEXT = [15, 30, 43, 60, 75],
-  FH_MAX = 5,
+  FH_MAX = 39, // v14.72: 5 levels in the first realm, then 2 per star (★1 to ★17)
   FH_STEP = 0.04,
   FH_SHARE = [0.5, 0.25, 0.12, 0.08, 0.05],
   FH_DEF = [
@@ -29,10 +29,22 @@ const FH_LV = [1, 15, 30, 43, 60],
     return 5 * Math.ceil(n / (5 * p)) * p;
   },
   fhBandXp = (sk, k) => {
-    const T = xpT(sk);
+    const T = xfTableFor(sk, 0); // v14.72: always the first-realm table, so costs never move with your star
     return (T[FH_NEXT[k]] || 0) - (T[FH_LV[k]] || 0);
   },
-  fhOk = (a) => a && !a.retired && !a._lock && !((a._s || 0) > 0);
+  fhOk = (a) => a && !a.retired && !a._lock && !((a._s || 0) > 0),
+  fhStar = (k) => (k < 5 ? 0 : 1 + ((k - 5) >> 1)), // which star a level belongs to
+  fhGateLv = (k) => (k < 5 ? 0 : (k - 5) & 1 ? 60 : 30), // star levels open at that star's Lv 30 and Lv 60
+  fhPct = (n) => 4 * Math.min(n, 5) + 2 * Math.max(0, n - 5), // +4% per first-realm level, +2% per star level
+  fhOpen = (id, k) => {
+    if (k < 5) return !0;
+    const sk = FH_DEF.find((x) => x[0] === id)?.[3];
+    return rankOf(sk) >= fhStar(k) && (LV[sk] || 1) >= fhGateLv(k);
+  },
+  fhGateTxt = (id, k) => {
+    const sk = FH_DEF.find((x) => x[0] === id)?.[3];
+    return `Needs ${SKILLS[sk]?.name} ★${fhStar(k)} Lv ${fhGateLv(k)}`;
+  };
 let FH_PLAN = null;
 function fhPlan() {
   if (FH_PLAN) return FH_PLAN;
@@ -86,28 +98,59 @@ function fhPlan() {
       }
       (t && (t.qty = fhNice(need / Math.max(0.01, t.xpEach))), tiers.push(t));
     }
+    // star levels: the first-realm top item (level 5's) and the best item up to Lv 75, in fixed growing amounts
+    const t4 = tiers[4];
+    let t75 = null;
+    if (t4 && "item" === t4.kind) {
+      for (const st of how.sts || [])
+        for (const a of STATION_ACTIONS[st] || []) {
+          if (!fhOk(a) || fhALvl(a) > 75 || fhALvl(a) <= t4.lvl) continue;
+          let item, per;
+          if (a.spot) ((item = a.spot[0][0]), (per = a.xp));
+          else {
+            const o = Object.entries(a.out || {});
+            if (1 !== o.length) continue;
+            ((item = o[0][0]), (per = a.xp / o[0][1]));
+          }
+          const it = ITEMS[item];
+          if (!it || it.slot || "tool" === it.cat || "gear" === it.cat || (how.re && !how.re.test(item)) || (how.no && how.no.test(item)) || item === t4.item) continue;
+          (!t75 || fhALvl(a) > t75.lvl) && (t75 = { kind: "item", item: item, lvl: fhALvl(a), xpEach: per, aid: a.id, st: st });
+        }
+    }
+    for (let k = 5; k < FH_MAX; k++) {
+      const j = fhStar(k),
+        h = (k - 5) & 1,
+        b = h && t75 ? t75 : t4;
+      if (!t4 || !b) {
+        tiers.push(null);
+        continue;
+      }
+      const base = h && t75 ? fhNice((t4.qty * t4.xpEach) / Math.max(0.01, t75.xpEach)) : t4.qty;
+      tiers.push({ ...b, qty: fhNice(base * (1 + j)) }); // ★1: 2x level 5's amount, ★2: 3x ... ★17: 18x
+    }
     FH_PLAN[id] = tiers;
   }
   return FH_PLAN;
 }
-const fhHave = (t, k) => ("alch" === t.kind ? Math.floor(S.alch?.pts || 0) : "theft" === t.kind ? FH().theft[k] || 0 : have(t.item)),
+const fhHave = (t, k) => ("alch" === t.kind ? Math.floor(S.alch?.pts || 0) : "theft" === t.kind ? FH().theft[Math.min(k, 4)] || 0 : have(t.item)),
   fhLabel = (t) =>
     "alch" === t.kind ? "Dark Animus" : "theft" === t.kind ? `Thefts (Thieving Lv ${t.lvl}+)` : ITEMS[t.item]?.name || t.item,
   fhIcon = (t) =>
     "theft" === t.kind ? '<span class="emo">🫳</span>' : "alch" === t.kind ? '<span class="emo">🟣</span>' : itemIcon(t.item);
 function fhBuild(id) {
   const k = fhLvl(id);
-  if (k >= 5) return;
+  if (k >= FH_MAX) return;
+  if (!fhOpen(id, k)) return toast(fhGateTxt(id, k), "warn", 3e3);
   const d = FH_DEF.find((x) => x[0] === id),
     t = fhPlan()[id][k];
   if (!t) return;
   const h = fhHave(t, k);
   if (h < t.qty) return toast(`${d[1]} Still need <b>${fmt(t.qty - h)}</b> ${fhLabel(t)}.`, "warn", 3500);
-  ("alch" === t.kind ? (S.alch.pts -= t.qty) : "theft" === t.kind ? (FH().theft[k] -= t.qty) : remove(t.item, t.qty),
+  ("alch" === t.kind ? (S.alch.pts -= t.qty) : "theft" === t.kind ? (FH().theft[Math.min(k, 4)] -= t.qty) : remove(t.item, t.qty),
     "bones" === t.kind && gainXP("prayer", t.xpEach * t.qty),
     (FH().lv[id] = k + 1),
-    "feat" === S.track?.k && S.track.id === id && k + 1 >= 5 && (S.track = null),
-    toast(`${d[1]} <b>${d[2]}</b> level ${k + 1}: ${SKILLS[d[3]].name} +${Math.round(4 * (k + 1))}% speed`, "rare", 3500));
+    "feat" === S.track?.k && S.track.id === id && k + 1 >= FH_MAX && (S.track = null),
+    toast(`${d[1]} <b>${d[2]}</b> level ${k + 1}: ${SKILLS[d[3]].name} +${fhPct(k + 1)}% speed`, "rare", 3500));
   try {
     recalc();
   } catch (e) {}
@@ -134,7 +177,7 @@ function fhBuild(id) {
           const n = fhLvl(id);
           if (n)
             for (const st of SKILL_STATIONS[sk] || []) {
-              const m = 1 + 0.04 * n;
+              const m = 1 + fhPct(n) / 100;
               (void 0 !== M.rate[st] && (M.rate[st] *= m), void 0 !== M.tap[st] && (M.tap[st] *= m));
             }
         }
@@ -179,7 +222,7 @@ function trkNeeds() {
   if ("feat" === T.k) {
     const d = FH_DEF.find((x) => x[0] === T.id),
       k = fhLvl(T.id);
-    if (!d || k >= 5) return null;
+    if (!d || k >= FH_MAX) return null;
     const t = fhPlan()[T.id][k];
     return {
       title: `${d[1]} ${d[2]} → Lv ${k + 1}`,
@@ -316,21 +359,22 @@ function trkOpen() {
 }
 function fhCard([id, icon, name, sk, sup]) {
   const k = fhLvl(id),
-    mx = k >= 5,
+    mx = k >= FH_MAX,
     t = mx ? null : fhPlan()[id][k],
     tracked = "feat" === S.track?.k && S.track.id === id;
-  let body = `<p class="muted small">Fully built · ${SKILLS[sk].name} +${Math.round(4 * k)}% speed</p>`;
+  let body = `<p class="muted small">Fully built · ${SKILLS[sk].name} +${fhPct(k)}% speed</p>`;
   if (!mx && t) {
     const h = fhHave(t, k),
       ok = h >= t.qty,
       s = fhSrcFor(t);
     body = `<div class="hx-needs"><button class="hx-need fh-need ${ok ? "ok" : ""}" data-act="fh-src" data-id="${id}">${fhIcon(t)}<b>${stk(h, t.qty)}/${fmt(t.qty)}</b><small>${fhLabel(t)} · ${fhSrcText(s)} ›</small></button></div>\n      <div class="fh-btns"><button class="btn ${ok ? "vg-ok" : "vg-no"}" data-act="fh-build" data-id="${id}">🔨 Build Lv ${k + 1}</button><button class="btn ghost ${tracked ? "on" : ""}" data-act="fh-track" data-id="${id}">${tracked ? "📍 Tracking" : "📍 Track"}</button></div>`;
   }
-  return `<div class="fh-card" data-fh="${id}"><div class="fh-head"><span class="fh-ic">${icon}</span><div><b>${name}</b> <span class="muted">${k}/5</span><small><i class="gi gi-sk-${sk}"></i> ${SKILLS[sk].name} +${Math.round(4 * k)}%${mx ? "" : ` → +${Math.round(4 * (k + 1))}%`} speed · built with <i class="gi gi-sk-${sup}"></i> ${SKILLS[sup].name}</small></div></div>${body}</div>`;
+  !mx && !fhOpen(id, k) && (body = `<p class="muted small">🔒 ${fhGateTxt(id, k)}</p>`);
+  return `<div class="fh-card" data-fh="${id}"><div class="fh-head"><span class="fh-ic">${icon}</span><div><b>${name}</b> <span class="muted">${k}/${FH_MAX}</span><small><i class="gi gi-sk-${sk}"></i> ${SKILLS[sk].name} +${fhPct(k)}%${mx ? "" : ` → +${fhPct(k + 1)}%`} speed · built with <i class="gi gi-sk-${sup}"></i> ${SKILLS[sup].name}</small></div></div>${body}</div>`;
 }
 function fhRow([id, icon, name, sk, sup]) {
   const k = fhLvl(id),
-    mx = k >= 5,
+    mx = k >= FH_MAX,
     t = mx ? null : fhPlan()[id][k],
     tracked = "feat" === S.track?.k && S.track.id === id;
   let need = "";
@@ -340,7 +384,8 @@ function fhRow([id, icon, name, sk, sup]) {
       src = fhSrcFor(t);
     need = `<div class="hx-needs"><button class="hx-need fh-need ${ok ? "ok" : ""}" data-act="fh-src" data-id="${id}">${fhIcon(t)}<b>${stk(h, t.qty)}/${fmt(t.qty)}</b><small>${fhLabel(t)} · ${fhSrcText(src)} ›</small></button></div>\n      <div class="fh-btns"><button class="btn small ${ok ? "vg-ok" : "vg-no"}" data-act="fh-build" data-id="${id}">🔨 Build</button><button class="btn small ghost ${tracked ? "on" : ""}" data-act="fh-track" data-id="${id}">${tracked ? "📍 Tracking" : "📍 Track"}</button></div>`;
   }
-  return `<div class="ac-row fh-row" data-fh="${id}"><div class="ac-h"><b>${icon} ${name}</b> <small>${mx ? "max" : `level ${k}/5`}</small><small class="ac-eff">${SKILLS[sk].name} +${Math.round(4 * k)}% speed${mx ? "" : ` → +${Math.round(4 * (k + 1))}%`} · built with ${SKILLS[sup].name}</small></div>${need}</div>`;
+  !mx && !fhOpen(id, k) && (need = `<p class="muted small">🔒 ${fhGateTxt(id, k)}</p>`);
+  return `<div class="ac-row fh-row" data-fh="${id}"><div class="ac-h"><b>${icon} ${name}</b> <small>${mx ? "max" : `level ${k}/${FH_MAX}`}</small><small class="ac-eff">${SKILLS[sk].name} +${fhPct(k)}% speed${mx ? "" : ` → +${fhPct(k + 1)}%`} · built with ${SKILLS[sup].name}</small></div>${need}</div>`;
 }
 (setInterval(() => {
   try {

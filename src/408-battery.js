@@ -33,7 +33,7 @@ wnList = ((o) => {
           { rootMargin: "40px" },
         )
       : null;
-  const SEL = ".sfield, .ar-scene, .bz, .rbg";
+  const SEL = ".sfield, .ar-scene, .bz, .rbg, .b-scene";
   const watch = () => {
     if (!io) return;
     document.querySelectorAll(SEL).forEach((el) => {

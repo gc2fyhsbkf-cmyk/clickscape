@@ -142,7 +142,7 @@ function petModal(e) {
     t = e.filter((e) => S.pets[e]).length,
     a = follower(),
     s = Math.round((t / e.length) * 100),
-    o = `<div class="panel pets-sum"><div class="ps-top"><div><b class="ps-n">${t}</b><span class="muted"> / ${e.length} pets found</span></div><div class="ps-bonus">+${t}% XP · +${t}% luck</div></div>\n    <div class="hh-bar"><i style="width:${s}%"></i></div>\n    <div class="ps-cats">${PET_CAT.map(
+    o = `<div class="panel pets-sum"><div class="ps-top"><div><b class="ps-n">${t}</b><span class="muted"> / ${e.length} pets found</span></div><div class="ps-bonus">+${t}% luck</div></div>\n    <div class="hh-bar"><i style="width:${s}%"></i></div>\n    <div class="ps-cats">${PET_CAT.map(
       ([t, a]) => {
         const s = e.filter((e) => petCat(e) === t);
         return s.length ? `<span>${a.split(" ")[0]} <b>${s.filter((e) => S.pets[e]).length}</b>/${s.length}</span>` : "";
@@ -174,7 +174,7 @@ function petModal(e) {
       o +
       n +
       r +
-      '<details class="panel small pets-how"><summary>How pets work</summary><p>🐾 Each pet you own gives <b>+1% XP and +1% rare-drop luck</b>, kept forever. Skilling pets speed up their skill; combat pets add max hit.</p><p>📈 Pets level up while they\'re with you (3× faster when their station is busy): +1.5% to their station per level, up to level 10. At level 10 a pet can <b>evolve</b>: Grown doubles the level bonus, Elder makes it ×3.5.</p><p>⭐ Your <b>follower</b> gets +10% to its bonus, plus 2% per follower level (up to 20).</p><p>🔎 Skilling pets turn up about once per ~100 hours a station spends working; boss pets are rare drops.</p></details>',
+      '<details class="panel small pets-how"><summary>How pets work</summary><p>🐾 Each pet you own gives <b>+1% rare-drop luck</b>, kept forever. Skilling pets speed up their skill; combat pets add max hit.</p><p>📈 Pets level up while they\'re with you (3× faster when their station is busy): +1.5% to their station per level, up to level 10. At level 10 a pet can <b>evolve</b>: Grown doubles the level bonus, Elder makes it ×3.5.</p><p>⭐ Your <b>follower</b> gets +10% to its bonus, plus 2% per follower level (up to 20).</p><p>🔎 Skilling pets turn up about once per ~100 hours a station spends working; boss pets are rare drops.</p></details>',
   );
 }),
   document.addEventListener(

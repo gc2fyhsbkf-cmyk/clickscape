@@ -475,7 +475,7 @@ function prestige(e) {
         (S.xp[e] = "health" === e ? xpT("health")[10] : 0),
         refreshLevels(),
         recalc(),
-        toast(`⭐ ${SKILLS[e].name} prestiged! ${"⭐".repeat(prest(e))} · +${5 * prest(e)}% XP & speed forever.`, "pet", 6e3),
+        toast(`⭐ ${SKILLS[e].name} prestiged! ${"⭐".repeat(prest(e))} · +${5 * prest(e)}% speed forever.`, "pet", 6e3),
         SFX.play("pet"),
         void burst());
 }
@@ -498,7 +498,7 @@ function prestige(e) {
         i = LV[a] >= MAX_LVL[a];
       return (
         t +
-        `<div class="prestige-row">${r ? `<span class="y">${"⭐".repeat(r)}</span> <small>+${5 * r}% XP & speed</small>` : '<small class="muted">Prestige at the level cap for a permanent star</small>'}${i && r < 5 ? ` <button class="btn small" data-act="prestige" data-id="${a}">⭐ Prestige</button>` : ""}</div>`
+        `<div class="prestige-row">${r ? `<span class="y">${"⭐".repeat(r)}</span> <small>+${5 * r}% speed</small>` : '<small class="muted">Prestige at the level cap for a permanent star</small>'}${i && r < 5 ? ` <button class="btn small" data-act="prestige" data-id="${a}">⭐ Prestige</button>` : ""}</div>`
       );
     })(skillHead)));
 const relicLvl = (e) => Math.min(3, 1 + Math.floor((S.lifetime.relicUse?.[e] || 0) / 3));
@@ -734,7 +734,7 @@ for (const e of Object.keys(ITEMS)) {
         case "prestige":
           return (
             openModal(
-              `<h2>⭐ Prestige ${SKILLS[t.id].name}?</h2><p>${SKILLS[t.id].name} goes back to level 1, and you gain a permanent star: +5% XP and speed in it, forever (even through Transcendence).</p><button class="btn big danger" data-act="prestige-yes" data-id="${t.id}">Prestige</button><button class="btn" data-act="close">Not yet</button>`,
+              `<h2>⭐ Prestige ${SKILLS[t.id].name}?</h2><p>${SKILLS[t.id].name} goes back to level 1, and you gain a permanent star: +5% speed in it, forever (even through Transcendence).</p><button class="btn big danger" data-act="prestige-yes" data-id="${t.id}">Prestige</button><button class="btn" data-act="close">Not yet</button>`,
             ),
             void e.stopImmediatePropagation()
           );

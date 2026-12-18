@@ -182,7 +182,7 @@ const HX_HOUSES = [
   ],
   HX_ST = {};
 for (const h of HX_HOUSES) for (const st of h[3]) HX_ST[st] = h[0];
-const HX_CAP = [3, 5, 7, 10],
+const HX_CAP = [3, 5, 8, 12], // v14.75: was 3, 5, 7, 10
   HX_SLOW = 1;
 for (let s = 1; s <= 17; s++) HX_CAP.push(10 * s + 3, 10 * s + 6, 10 * s + 10);
 const HX_MAX = HX_CAP.length - 1,
@@ -345,8 +345,11 @@ function hxSync() {
     }
     ((a.retired = !open), (a._lock = !1), open || (a.lvl = 9999));
     try {
-      const sk = STATIONS[a.st].skill;
-      a.xp = Math.max(1, Math.round(spLine(rankOf(sk), Math.max(1, Math.min(LV[sk] || 1, 99))) * a.hp * 10) / 10);
+      // v14.71: XP fixed per recipe (its own star and level), never the player's level or rank
+      const bld = "build" === a.hx,
+        sx = bld ? hxStar(a.hxL) : a.hxS || 0,
+        lx = Math.max(1, Math.min(hxNeeds(bld ? a.hxL : 3 + 3 * sx).plankLv, 99)); // a trophy uses the level of the house step it finishes
+      a.xp = Math.max(1, Math.round(spLine(sx, lx) * a.hp * 10) / 10);
     } catch (e) {}
   }
   for (const st in S.target || {}) {
@@ -379,7 +382,7 @@ function hxSide(a) {
   const open = rk >= s;
   ((a.retired = !1), (a._lock = !open), (a.lvl = open ? a._L : 9999));
   try {
-    open && (a.xp = Math.max(1, Math.round(spLine(rk, Math.min(a._L, 99)) * a.hp * 10) / 10));
+    open && (a.xp = Math.max(1, Math.round(spLine(s, Math.min(a._L, 99)) * a.hp * 10) / 10));
   } catch (e) {}
   for (const v of VARS?.[a.id] || []) ACTIONS[v] && (ACTIONS[v].retired = !0);
 }

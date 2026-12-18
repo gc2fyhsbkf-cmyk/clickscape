@@ -147,7 +147,7 @@ function monRow(s, e) {
     o = lifeKills(s.id),
     i = monReqs(s).filter((s) => !/^Combat /.test(s) || a),
     r = a ? String(a).replace(/^🗺️ /, "") : "";
-  return `<button class="act-row mrow ${t ? "on" : ""} ${a ? "locked" : ""}" data-act="mon-pick" data-id="${s.id}">\n    <span class="ar-icon emo-big" style="${monFilter(s)}">${s.icon}</span>\n    <span class="ar-main"><b>${s.name}${s.boss ? " 👑" : ""}${n ? ' <span class="pill">TASK</span>' : ""}${e ? ' <span class="pill champ">CHAMPION</span>' : ""}</b>\n      <small><span class="cb-${lvlCol(s)}">Lv ${fmt(s.lvl)}</span> · ${fmt(s.hp)} HP${o ? ` · ${fmt(o)} kills` : ""}${t && S.combat.fighting ? ' · <span class="y">fighting</span>' : ""}</small>\n      ${a ? `<small class="reqs bad">🔒 ${r}</small>` : i.length ? `<small class="reqs">${i.join(" · ")}</small>` : ""}</span>\n    <span class="info-btn" data-act="moninfo" data-id="${s.id}">📋</span></button>`;
+  return `<button class="act-row mrow ${t ? "on" : ""} ${a ? "locked" : ""}" data-act="mon-pick" data-id="${s.id}">\n    <span class="ar-icon emo-big" style="${monFilter(s)}">${s.icon}</span>\n    <span class="ar-main"><b>${s.name}${s.boss ? " 👑" : ""}${n ? ' <span class="pill">TASK</span>' : ""}${e ? ' <span class="pill champ">CHAMPION</span>' : ""}</b>\n      <small><span class="cb-${lvlCol(s)}">Lv ${fmt(s.lvl)}</span> · ${hpD(s.hp)} HP${o ? ` · ${fmt(o)} kills` : ""}${t && S.combat.fighting ? ' · <span class="y">fighting</span>' : ""}</small>\n      ${a ? `<small class="reqs bad">🔒 ${r}</small>` : i.length ? `<small class="reqs">${i.join(" · ")}</small>` : ""}</span>\n    <span class="info-btn" data-act="moninfo" data-id="${s.id}">📋</span></button>`;
 }
 function bossTile(s) {
   const e = canFight(s),

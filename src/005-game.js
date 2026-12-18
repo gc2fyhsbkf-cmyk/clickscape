@@ -873,7 +873,7 @@ function autoEat() {
     !!e &&
     (remove(e, 1),
     (t.hp = Math.min(maxHp(), t.hp + ITEMS[e].heal)),
-    OFF || (floaterOn("#php", `+${ITEMS[e].heal} 🍖`, "good"), SFX.play("eat")),
+    OFF || (floaterOn("#php", `+${hpD(ITEMS[e].heal)} 🍖`, "good"), SFX.play("eat")),
     !0)
   );
 }
@@ -1394,7 +1394,7 @@ function viewSkill() {
   if (COMBAT_SKILLS.includes(t))
     return (
       skillHead(t) +
-      `<div class="panel"><p>${SKILLS[t].name} is trained by fighting monsters in the <b>Combat</b> tab.</p>\n      <p class="muted">${"bosshunter" === t ? "Get a task from a Slayer master in Combat → 💀 Slayer. Only kills on your task give Slayer XP, and many monsters need a Slayer level before you can damage them." : "health" === t ? "You gain Hitpoints XP from every hit you land. Each level is +1 max HP." : `Pick the <b>${{ attack: "Accurate", strength: "Aggressive", defence: "Defensive" }[t]}</b> combat style to train ${SKILLS[t].name}.`}</p>\n      <button class="btn big" data-act="gocombat" data-id="${"bosshunter" === t ? "bosshunter" : ""}">Go fight ⚔️</button></div>`
+      `<div class="panel"><p>${SKILLS[t].name} is trained by fighting monsters in the <b>Combat</b> tab.</p>\n      <p class="muted">${"bosshunter" === t ? "Get a task from a Slayer master in Combat → 💀 Slayer. Only kills on your task give Slayer XP, and many monsters need a Slayer level before you can damage them." : "health" === t ? "You gain Hitpoints XP from every hit you land. Each level is +10 max HP." : `Pick the <b>${{ attack: "Accurate", strength: "Aggressive", defence: "Defensive" }[t]}</b> combat style to train ${SKILLS[t].name}.`}</p>\n      <button class="btn big" data-act="gocombat" data-id="${"bosshunter" === t ? "bosshunter" : ""}">Go fight ⚔️</button></div>`
     );
   const e = SKILL_STATIONS[t],
     a = e.includes(UI.station[t]) ? UI.station[t] : e[0];
@@ -1502,7 +1502,7 @@ function viewCombat() {
           n = canFight(e),
           o = monReqs(e),
           i = onTask(e);
-        return `<button class="act-row ${e.id === t.mon ? "on" : ""} ${n ? "locked" : ""}" data-act="mon" data-id="${e.id}">\n      <span class="ar-icon emo-big" style="${monFilter(e)}">${e.icon}</span>\n      <span class="ar-main"><b>${e.name}${e.boss ? " 👑" : ""}${i ? ' <span class="pill">TASK</span>' : ""}</b><small><span class="cb-${s}">level-${e.lvl}</span> · ${e.hp} HP · max hit ${enemyMaxHit(e)}</small>\n        ${o.length ? `<small class="reqs ${n ? "bad" : ""}">${n ? "🔒 " : ""}${o.join(" · ")}</small>` : ""}</span>\n      <span class="ar-have small">${e.drops
+        return `<button class="act-row ${e.id === t.mon ? "on" : ""} ${n ? "locked" : ""}" data-act="mon" data-id="${e.id}">\n      <span class="ar-icon emo-big" style="${monFilter(e)}">${e.icon}</span>\n      <span class="ar-main"><b>${e.name}${e.boss ? " 👑" : ""}${i ? ' <span class="pill">TASK</span>' : ""}</b><small><span class="cb-${s}">level-${e.lvl}</span> · ${hpD(e.hp)} HP · max hit ${hpD(enemyMaxHit(e))}</small>\n        ${o.length ? `<small class="reqs ${n ? "bad" : ""}">${n ? "🔒 " : ""}${o.join(" · ")}</small>` : ""}</span>\n      <span class="ar-have small">${e.drops
           .filter((t) => t[1] <= 0.02 && !t[0].startsWith("pet"))
           .slice(-3)
           .map((t) => itemIcon(t[0]))
@@ -1534,7 +1534,7 @@ function viewCombat() {
     d = (t.fighting && t.sup ? "Superior " : "") + e.name;
   return (
     taskBar() +
-    `<div class="arena panel ${t.fighting && t.sup ? "superior" : ""}">\n      <div class="fighter" id="php"><div class="f-name">You <small>(level-${combatLevel()})</small></div>\n        <div class="hpbar"><i data-live="php"></i><span data-live="phptext"></span></div><div class="splats" id="psplat"></div>\n        <div class="f-stats">Max hit <b>${maxHit(!1, e)}</b> · Accuracy <b>${Math.round(100 * hitChance(e))}%</b> · Dodge <b>${Math.round(100 * (1 - enemyHitChance(e)))}%</b>${i ? ` · 🙏 −${Math.round(100 * i)}% dmg` : ""}</div>\n        ${c ? `<div class="spec-row"><div class="specbar"><i data-live="spec"></i><span data-live="spectext"></span></div><button class="btn small" data-act="spec" data-live="specbtn">${c.name} (${c.cost}%)</button></div>` : ""}</div>\n      <div class="mstage ${t.fighting && t.mhp <= 0 ? "dead" : ""}" id="mstage" data-tap="combat">\n        <div class="mon" style="${monFilter(e)}">${e.icon}</div><div class="splats" id="msplat"></div>\n        <div class="f-name">${d} <small>(level-${e.lvl})</small></div>\n        <div class="hpbar enemy"><i data-live="mhp"></i><span data-live="mhptext"></span></div>\n        <div class="muted small">${t.fighting ? `Tap to strike! Auto-attack every ${fmtD(M.aspd * M.wspd)}s` : "Tap to attack"}${e.dragon && !M.dragonward ? ' · <span class="cb-red">no anti-dragon shield: dragonfire ×3!</span>' : ""}</div>\n      </div>\n      <div class="fight-btns"><button class="btn big ${t.fighting ? "danger" : ""}" data-act="fight">${t.fighting ? "Retreat" : "Fight!"}</button></div>\n    </div>\n    <div class="tabs">${AREAS.map(([t, e]) => `<button class="tab ${a === t ? "on" : ""}" data-act="area" data-id="${t}">${e}</button>`).join("")}</div>\n    ${r}\n    <div class="list">${l}</div>\n    <div class="panel"><h3>Combat style</h3><div class="chips">${[
+    `<div class="arena panel ${t.fighting && t.sup ? "superior" : ""}">\n      <div class="fighter" id="php"><div class="f-name">You <small>(level-${combatLevel()})</small></div>\n        <div class="hpbar"><i data-live="php"></i><span data-live="phptext"></span></div><div class="splats" id="psplat"></div>\n        <div class="f-stats">Max hit <b>${hpD(maxHit(!1, e))}</b> · Accuracy <b>${Math.round(100 * hitChance(e))}%</b> · Dodge <b>${Math.round(100 * (1 - enemyHitChance(e)))}%</b>${i ? ` · 🙏 −${Math.round(100 * i)}% dmg` : ""}</div>\n        ${c ? `<div class="spec-row"><div class="specbar"><i data-live="spec"></i><span data-live="spectext"></span></div><button class="btn small" data-act="spec" data-live="specbtn">${c.name} (${c.cost}%)</button></div>` : ""}</div>\n      <div class="mstage ${t.fighting && t.mhp <= 0 ? "dead" : ""}" id="mstage" data-tap="combat">\n        <div class="mon" style="${monFilter(e)}">${e.icon}</div><div class="splats" id="msplat"></div>\n        <div class="f-name">${d} <small>(level-${e.lvl})</small></div>\n        <div class="hpbar enemy"><i data-live="mhp"></i><span data-live="mhptext"></span></div>\n        <div class="muted small">${t.fighting ? `Tap to strike! Auto-attack every ${fmtD(M.aspd * M.wspd)}s` : "Tap to attack"}${e.dragon && !M.dragonward ? ' · <span class="cb-red">no anti-dragon shield: dragonfire ×3!</span>' : ""}</div>\n      </div>\n      <div class="fight-btns"><button class="btn big ${t.fighting ? "danger" : ""}" data-act="fight">${t.fighting ? "Retreat" : "Fight!"}</button></div>\n    </div>\n    <div class="tabs">${AREAS.map(([t, e]) => `<button class="tab ${a === t ? "on" : ""}" data-act="area" data-id="${t}">${e}</button>`).join("")}</div>\n    ${r}\n    <div class="list">${l}</div>\n    <div class="panel"><h3>Combat style</h3><div class="chips">${[
       ["attack", "Accurate", "⚔️"],
       ["strength", "Aggressive", "💪"],
       ["defence", "Defensive", "🛡️"],
@@ -1542,7 +1542,7 @@ function viewCombat() {
       .map(([e, a, s]) => `<button class="chip ${t.style === e ? "on" : ""}" data-act="style" data-id="${e}">${s} ${a}</button>`)
       .join(
         "",
-      )}</div>\n      <p class="small">🙏 Prayer: <b>${o.n}</b>${o.a > 1 ? ` (+${Math.round(100 * (o.a - 1))}% atk, +${Math.round(100 * (o.s - 1))}% str, +${Math.round(100 * (o.d - 1))}% def)` : ""}${LV.prayer >= 43 ? " · Protect from Melee" : ' · <span class="muted">Protect from Melee at 43</span>'}</p>\n      <h3>Auto-eat food <small class="muted">(eats below 50% HP)</small></h3>\n      <div class="chips">${s.length ? s.map((e) => `<button class="chip ${t.food === e ? "on" : ""}" data-act="food" data-id="${e}">${itemIcon(e)} ${ITEMS[e].name} <small>+${ITEMS[e].heal} · <span data-count="${e}">${fmt(have(e))}</span></small></button>`).join("") : '<span class="muted">No food! Cook fish or buy some in the Shop.</span>'}</div>\n      <div class="gear-sum">Gear: ⚔️ +${M.gear.atk} · 💪 +${M.gear.str} · 🛡️ +${M.gear.def} <button class="btn small" data-nav="bank">Equipment</button></div></div>\n    <div class="panel"><h3>Loot</h3><div id="lootlog" class="lootlog"></div></div>`
+      )}</div>\n      <p class="small">🙏 Prayer: <b>${o.n}</b>${o.a > 1 ? ` (+${Math.round(100 * (o.a - 1))}% atk, +${Math.round(100 * (o.s - 1))}% str, +${Math.round(100 * (o.d - 1))}% def)` : ""}${LV.prayer >= 43 ? " · Protect from Melee" : ' · <span class="muted">Protect from Melee at 43</span>'}</p>\n      <h3>Auto-eat food <small class="muted">(eats below 50% HP)</small></h3>\n      <div class="chips">${s.length ? s.map((e) => `<button class="chip ${t.food === e ? "on" : ""}" data-act="food" data-id="${e}">${itemIcon(e)} ${ITEMS[e].name} <small>+${hpD(ITEMS[e].heal)} · <span data-count="${e}">${fmt(have(e))}</span></small></button>`).join("") : '<span class="muted">No food! Cook fish or buy some in the Shop.</span>'}</div>\n      <div class="gear-sum">Gear: ⚔️ +${M.gear.atk} · 💪 +${M.gear.str} · 🛡️ +${M.gear.def} <button class="btn small" data-nav="bank">Equipment</button></div></div>\n    <div class="panel"><h3>Loot</h3><div id="lootlog" class="lootlog"></div></div>`
   );
 }
 function openSlayerShop() {
@@ -1566,12 +1566,16 @@ function monFilter(t) {
     e.length ? `filter:${e.join(" ")}` : ""
   );
 }
+// v14.69: health, damage and heals show ×10 (display only; the maths is unchanged)
+function hpD(x) {
+  return fmt(Math.round(10 * (+x || 0)));
+}
 function splat(t, e) {
   const a = $("m" === t ? "#msplat" : "#psplat");
   if (!a) return;
   const s = document.createElement("div");
   ((s.className = "splat " + (e > 0 ? "hit" : "miss")),
-    (s.textContent = e),
+    (s.textContent = e > 0 ? hpD(e) : e),
     (s.style.left = 35 + 30 * rnd() + "%"),
     (s.style.top = 20 + 40 * rnd() + "%"),
     a.appendChild(s),
@@ -1702,7 +1706,7 @@ function itemDesc(t) {
     t.bonus && e.push(t.bonus.desc),
     t.mult && e.push(`Tool power ×${t.mult}`),
     t.req && e.push(`Requires ${reqText(t.req)}`),
-    t.heal && e.push(`Heals ${t.heal}`),
+    t.heal && e.push(`Heals ${hpD(t.heal)}`),
     "arch" === t.cat &&
       "artifact" === t.kind &&
       e.push("Donate at the Museum (Archaeology) for a permanent bonus, or sell to a collector."),
@@ -1756,7 +1760,7 @@ function viewShop() {
           )}</small></span>\n        <span class="shop-btns"><button class="btn ${s ? "" : "disabled"}" data-act="buy" data-id="${t}" data-q="1" data-afford="${e}">🪙${fmt(e)}</button></span></div>`;
       }
       const n = CROP_BY_ID[t.replace("_seed", "")],
-        o = a.req ? `Req ${reqText(a.req)}` : n ? `Farming ${n.lvl}` : a.heal ? `Heals ${a.heal}` : "",
+        o = a.req ? `Req ${reqText(a.req)}` : n ? `Farming ${n.lvl}` : a.heal ? `Heals ${hpD(a.heal)}` : "",
         i = a.slot ? (a.mult ? ` · ×${a.mult}` : ` · ⚔️${a.atk} 💪${a.str} 🛡️${a.def}`) : "";
       return `<div class="act-row static"><span class="ar-icon">${itemIcon(t)}</span>\n      <span class="ar-main"><b>${a.name}</b><small>${o}${i} · own <span data-count="${t}">${fmt(have(t))}</span></small></span>\n      <span class="shop-btns"><button class="btn" data-act="buy" data-id="${t}" data-q="1" data-afford="${e}">🪙${fmt(e)}</button>\n      ${s ? `<button class="btn" data-act="buy" data-id="${t}" data-q="10" data-afford="${10 * e}">×10</button>` : ""}</span></div>`;
     })
@@ -2084,11 +2088,11 @@ function liveUpdate() {
     (s.live.forEach((a) => {
       const s = a.dataset.live;
       ("php" === s && (a.style.width = clamp((t.hp / maxHp()) * 100, 0, 100) + "%"),
-        "phptext" === s && setT(a, `${Math.max(0, t.hp)} / ${maxHp()}`));
+        "phptext" === s && setT(a, `${hpD(Math.max(0, t.hp))} / ${hpD(maxHp())}`));
       const n = t.fighting && t.mmax ? t.mmax : e.hp;
       if (
         ("mhp" === s && (a.style.width = clamp(((t.fighting ? t.mhp : n) / n) * 100, 0, 100) + "%"),
-        "mhptext" === s && setT(a, `${t.fighting ? Math.max(0, t.mhp) : n} / ${n}`),
+        "mhptext" === s && setT(a, `${hpD(t.fighting ? Math.max(0, t.mhp) : n)} / ${hpD(n)}`),
         "spec" === s && (a.style.width = t.spec + "%"),
         "spectext" === s && setT(a, `Special ${Math.floor(t.spec)}%`),
         "specbtn" === s)

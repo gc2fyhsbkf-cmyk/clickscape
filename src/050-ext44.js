@@ -247,7 +247,7 @@ function viewCollections() {
   } else {
     const e = M.clogPages || 0,
       t = S.lifetime.logMs || {};
-    s = `<div class="panel small">Every finished collection log page gives +1% XP and +1% damage forever. Milestones add one-off rewards. Pages done: <b class="y">${e}</b>.</div>\n      <div class="list">${LOG_MS.map(([e], s) => `<div class="trib ${t[e] ? "ok" : ""}">${t[e] ? "✅" : "⬜"} <b>${e} pages</b> <small class="muted">${["3 mystery boxes", "3 Chance Cards + 2 hard clues", "Collector's cape (👑 wardrobe)", "3 elite clues + 10 mystery boxes", "3 master clues"][s]}</small></div>`).join("")}</div>\n      <button class="btn big" data-act="hub" data-id="clog">📕 Open the collection log</button>`;
+    s = `<div class="panel small">Every finished collection log page gives +1% damage forever. Milestones add one-off rewards. Pages done: <b class="y">${e}</b>.</div>\n      <div class="list">${LOG_MS.map(([e], s) => `<div class="trib ${t[e] ? "ok" : ""}">${t[e] ? "✅" : "⬜"} <b>${e} pages</b> <small class="muted">${["3 mystery boxes", "3 Chance Cards + 2 hard clues", "Collector's cape (👑 wardrobe)", "3 elite clues + 10 mystery boxes", "3 master clues"][s]}</small></div>`).join("")}</div>\n      <button class="btn big" data-act="hub" data-id="clog">📕 Open the collection log</button>`;
   }
   return subHead("📚 Collections") + t + s;
 }

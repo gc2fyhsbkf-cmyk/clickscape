@@ -131,7 +131,7 @@ let mstT = 0;
       const n = prest(t);
       if (n > e) {
         o = !0;
-        const e = `🏅 ${SKILLS[t].name} Mastery medal ${n}! +${5 * n}% XP & speed in ${SKILLS[t].name}, forever.`;
+        const e = `🏅 ${SKILLS[t].name} Mastery medal ${n}! +${5 * n}% speed in ${SKILLS[t].name}, forever.`;
         OFF
           ? OFFLOG.push(e)
           : "function" == typeof fanLegend
@@ -139,7 +139,7 @@ let mstT = 0;
                 kind: "🏅 MASTERY MEDAL 🏅",
                 icon: `<span class="emo">${SKILLS[t].icon}</span>`,
                 name: `${SKILLS[t].name} ${"🏅".repeat(n)}`,
-                sub: `+${5 * n}% XP & speed in ${SKILLS[t].name}, kept forever`,
+                sub: `+${5 * n}% speed in ${SKILLS[t].name}, kept forever`,
               })
             : toast(e, "pet", 6e3);
       }
@@ -153,7 +153,7 @@ let mstT = 0;
         s = MASTERY.find((t) => (S.lifetime.peakLv?.[e] || LV[e]) < t);
       return o.replace(
         /<div class="prestige-row">[\s\S]*?<\/div>/,
-        `<div class="prestige-row mastery"><span class="y">${"⭐".repeat(n)}${"☆".repeat(5 - n)}</span> <small>Mastery${n ? ` · +${5 * n}% XP & speed` : ""}${s ? ` · next star at level ${s}` : " · complete"}</small></div>`,
+        `<div class="prestige-row mastery"><span class="y">${"⭐".repeat(n)}${"☆".repeat(5 - n)}</span> <small>Mastery${n ? ` · +${5 * n}% speed` : ""}${s ? ` · next star at level ${s}` : " · complete"}</small></div>`,
       );
     })(skillHead)),
   document.addEventListener(

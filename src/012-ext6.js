@@ -92,7 +92,7 @@ function fightStripHTML() {
     a = fightCalc(t),
     [s, e, i] = riskOf(a),
     n = fightTip(a, t);
-  return `<div class="fs-grid">\n      <div><small>Your hit</small><b>${a.max}</b><i>${Math.round(100 * a.hc)}% acc</i></div>\n      <div><small>Your DPS</small><b>${fmtD(a.dps)}</b><i>kill ~${fmtTime(Math.max(1, a.ttk))}</i></div>\n      <div><small>Their hit</small><b class="cb-red">${a.emh}</b><i>${Math.round(100 * a.ehc)}% acc</i></div>\n      <div><small>Taken/s</small><b>${fmtD(a.inc)}</b><i>regen ${fmtD((M.regen || 1) / 8)}</i></div>\n    </div>\n    <div class="fs-risk ${s}"><b>${e}</b> <span>${i}</span> <span class="muted">· ~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h</span></div>\n    ${n.map((t) => `<div class="fs-tip">${t}</div>`).join("")}`;
+  return `<div class="fs-grid">\n      <div><small>Your hit</small><b>${hpD(a.max)}</b><i>${Math.round(100 * a.hc)}% acc</i></div>\n      <div><small>Your DPS</small><b>${fmtD(10 * a.dps)}</b><i>kill ~${fmtTime(Math.max(1, a.ttk))}</i></div>\n      <div><small>Their hit</small><b class="cb-red">${hpD(a.emh)}</b><i>${Math.round(100 * a.ehc)}% acc</i></div>\n      <div><small>Taken/s</small><b>${fmtD(10 * a.inc)}</b><i>regen ${fmtD((10 * (M.regen || 1)) / 8)}</i></div>\n    </div>\n    <div class="fs-risk ${s}"><b>${e}</b> <span>${i}</span> <span class="muted">· ~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h</span></div>\n    ${n.map((t) => `<div class="fs-tip">${t}</div>`).join("")}`;
 }
 function statsTabHTML() {
   const t = curMon(),
@@ -126,13 +126,13 @@ function statsTabHTML() {
               ["⚔️ Attack", e.atk],
               ["💪 Strength", e.str],
             ];
-  return `<div class="panel"><h3>📊 Your combat stats <small class="muted">· combat level ${combatLevel()}</small></h3>\n      <p class="small">Style <b>${(STYLES[a].find((t) => t[0] === S.combat.style) || STYLES[a][0])[1]}</b> trains <b class="y">${i}</b> (+ Hitpoints).</p>\n      <div class="cs-list">${n}</div></div>\n    <div class="panel"><h3>🛡️ Bonuses</h3><div class="stats">\n      ${c.map(([t, a]) => `<div>${t}</div><b>+${a}</b>`).join("")}<div>🛡️ Defence</div><b>+${e.def}</b>\n      <div>🙏 Prayer</div><b>${s.n}</b><div>Damage reduction</div><b>${Math.round(100 * reduction())}%</b>\n      <div>Attack speed</div><b>${fmtD(attackInterval())}s</b><div>Max HP</div><b>${maxHp()}</b>\n      ${M.set ? `<div>Set effect</div><b>${cap1(M.set)}</b>` : ""}</div>\n      <div class="f-stats boosts" data-live="boosts"></div></div>\n    <div class="panel"><h3>${t.icon} ${t.name} <small class="muted">· level ${t.lvl}</small></h3><div class="stats">\n      <div>Hitpoints</div><b>${t.hp}</b><div>Attack / Defence</div><b>${t.atk} / ${t.def}</b>\n      <div>Max hit</div><b>${enemyMaxHit(t)}</b><div>Attacks every</div><b>${t.spd}s</b>\n      <div>Weak to</div><b>${t.weak ? cap1(t.weak) : "—"}</b><div>Kills</div><b>${fmt(S.kills[t.id] || 0)}</b></div>\n      <h3>All styles vs this monster</h3><div class="style-cmp">${STYLES[
+  return `<div class="panel"><h3>📊 Your combat stats <small class="muted">· combat level ${combatLevel()}</small></h3>\n      <p class="small">Style <b>${(STYLES[a].find((t) => t[0] === S.combat.style) || STYLES[a][0])[1]}</b> trains <b class="y">${i}</b> (+ Hitpoints).</p>\n      <div class="cs-list">${n}</div></div>\n    <div class="panel"><h3>🛡️ Bonuses</h3><div class="stats">\n      ${c.map(([t, a]) => `<div>${t}</div><b>+${a}</b>`).join("")}<div>🛡️ Defence</div><b>+${e.def}</b>\n      <div>🙏 Prayer</div><b>${s.n}</b><div>Damage reduction</div><b>${Math.round(100 * reduction())}%</b>\n      <div>Attack speed</div><b>${fmtD(attackInterval())}s</b><div>Max HP</div><b>${hpD(maxHp())}</b>\n      ${M.set ? `<div>Set effect</div><b>${cap1(M.set)}</b>` : ""}</div>\n      <div class="f-stats boosts" data-live="boosts"></div></div>\n    <div class="panel"><h3>${t.icon} ${t.name} <small class="muted">· level ${t.lvl}</small></h3><div class="stats">\n      <div>Health</div><b>${hpD(t.hp)}</b><div>Attack / Defence</div><b>${t.atk} / ${t.def}</b>\n      <div>Max hit</div><b>${hpD(enemyMaxHit(t))}</b><div>Attacks every</div><b>${t.spd}s</b>\n      <div>Weak to</div><b>${t.weak ? cap1(t.weak) : "—"}</b><div>Kills</div><b>${fmt(S.kills[t.id] || 0)}</b></div>\n      <h3>All styles vs this monster</h3><div class="style-cmp">${STYLES[
     a
   ]
     .map(([a, s, e]) => {
       const i = fightCalc(t, a),
         n = riskOf(i);
-      return `<button class="sc ${S.combat.style === a ? "on" : ""}" data-act="style" data-id="${a}"><b>${e} ${s}</b><small>DPS ${i.dps.toFixed(2)} · hit on you ${Math.round(100 * i.ehc)}%</small><small class="fs-risk ${n[0]}">${n[1]}</small></button>`;
+      return `<button class="sc ${S.combat.style === a ? "on" : ""}" data-act="style" data-id="${a}"><b>${e} ${s}</b><small>DPS ${(10 * i.dps).toFixed(1)} · hit on you ${Math.round(100 * i.ehc)}%</small><small class="fs-risk ${n[0]}">${n[1]}</small></button>`;
     })
     .join("")}</div></div>`;
 }

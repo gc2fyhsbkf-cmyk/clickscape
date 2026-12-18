@@ -147,7 +147,7 @@ function usedFor(t) {
   USES ||= buildUses();
   const e = ITEMS[t],
     a = [...(USES[t] || [])];
-  (e?.heal && a.unshift({ t: `Food: heals ${fmt(e.heal)} HP`, s: "Pick it as auto-eat food in Combat" }),
+  (e?.heal && a.unshift({ t: `Food: heals ${hpD(e.heal)} HP`, s: "Pick it as auto-eat food in Combat" }),
     e?.potion && a.unshift({ t: "Drink it for a boost", s: "Or pick it as an auto-drink potion in Combat" }),
     e?.dragonward &&
       a.unshift(

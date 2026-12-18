@@ -14,11 +14,11 @@ try {
   for (const id of ["sap", "glowing_sap", "dense_sap", "bitter_sap", "fish_oil", "stone_dust"]) ITEMS[id].blurb = ITEMS[id].desc;
   // placeholder art (tinted existing art) until the art pack lands: see BIBLE "Outstanding art"
   Object.assign(ITEM_ART, {
-    sap: { v: 1, as: "vial_of_water", flt: "sepia(1) saturate(3) hue-rotate(-12deg) brightness(.95)" },
-    glowing_sap: { v: 1, as: "vial_of_water", flt: "sepia(1) saturate(6) hue-rotate(-25deg) brightness(1.25)" },
-    dense_sap: { v: 1, as: "vial_of_water", flt: "sepia(1) saturate(2.2) hue-rotate(-30deg) brightness(.55)" },
-    bitter_sap: { v: 1, as: "vial_of_water", flt: "sepia(1) saturate(4) hue-rotate(55deg) brightness(.9)" },
-    fish_oil: { v: 1, as: "oilart_beast", flt: "saturate(.55) hue-rotate(10deg) brightness(1.05)" },
+    sap: { v: 2 },
+    glowing_sap: { v: 2 },
+    dense_sap: { v: 2 },
+    bitter_sap: { v: 2 },
+    fish_oil: { v: 2 },
     stone_dust: { v: 1, as: "diamond_dust", flt: "grayscale(1) sepia(.35) brightness(.72)" },
   });
 } catch (e) {

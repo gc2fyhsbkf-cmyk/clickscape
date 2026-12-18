@@ -273,7 +273,7 @@ function acSync() {
       (a._lock = !1),
       (a.hp = Math.max(30, Math.round(profReal(n.s, n.lvl) * ("shed" === a.acK ? 300 : 240) * HX_SLOW))));
     try {
-      a.xp = Math.max(1, Math.round(spLine(rankOf("construction"), Math.max(1, Math.min(LV.construction || 1, 99))) * a.hp * 10) / 10);
+      a.xp = Math.max(1, Math.round(spLine(n.s, Math.max(1, Math.min(n.lvl, 99))) * a.hp * 10) / 10); // v14.71: fixed per recipe
     } catch (e) {}
   }
 }

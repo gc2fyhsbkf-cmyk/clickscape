@@ -299,7 +299,7 @@ function tcSync() {
     const g = "b" === a.tcK ? a.tcL % 3 : tcLvlMeta(a.tcL).g;
     a.hp = Math.max(30, Math.round(profReal(n.s, n.lvl) * ("y" === a.tcK ? 300 : 150) * (1 + 0.5 * g)));
     try {
-      a.xp = Math.max(1, Math.round(spLine(rkC, Math.max(1, Math.min(LV.construction || 1, 99))) * a.hp * 10) / 10);
+      a.xp = Math.max(1, Math.round(spLine(n.s, Math.max(1, Math.min(n.lvl, 99))) * a.hp * 10) / 10); // v14.71: fixed per recipe
     } catch (e) {}
   }
 }
@@ -546,7 +546,7 @@ function tcCrewHTML(sk, compact) {
 function tcFoodHTML() {
   const c = TC(),
     F = tcFoods(),
-    pick = `<select data-act="tc-food"><option value="auto" ${"auto" === c.food ? "selected" : ""}>Cheapest food first</option>${F.map((id) => `<option value="${id}" ${c.food === id ? "selected" : ""}>${ITEMS[id].name} (${fmt(have(id))}, heals ${ITEMS[id].heal})</option>`).join("")}</select>`,
+    pick = `<select data-act="tc-food"><option value="auto" ${"auto" === c.food ? "selected" : ""}>Cheapest food first</option>${F.map((id) => `<option value="${id}" ${c.food === id ? "selected" : ""}>${ITEMS[id].name} (${fmt(have(id))}, heals ${hpD(ITEMS[id].heal)})</option>`).join("")}</select>`,
     nb = `tc_b_${c.barrel || 0}`,
     barrel =
       (c.barrel || 0) >= 4

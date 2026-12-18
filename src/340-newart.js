@@ -15,7 +15,7 @@
       pelt: "sp_pelts",
       dud: "sp_rock",
       nada: "sp_nothing",
-      surge: "sp_surge",
+      surge: "sp_bright",
       mega: "sp_mega",
     };
   for (const x of GW_TABLE)

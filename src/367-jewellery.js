@@ -681,7 +681,7 @@ VIEWS.bank = ((o) =>
       /<div class="gp-acc">[\s\S]*?<\/div>(\s*<div class="gp-belt">)/,
       `<div class="gp-acc"><button class="jw-acc" data-act="jw-box"><small class="muted">Jewellery</small>${sl(S.equip.ring, "💍")}${sl(J.sk[0], "🛠️")}${sl(J.sk[1], "🛠️")}</button>${sl(S.equip.cape, "🧣")}</div>$1`,
     );
-    const bar = `<div class="panel jw-bar"><button class="btn" data-act="jw-box">💍 Jewellery${cap ? ` box <small>${hide.length}/${cap > 1e8 ? "∞" : cap}</small>` : ` <small>(${own.length})</small>`}</button>${cap && own.length > cap ? `<small class="muted"> ${own.length - cap} more in the bank: upgrade the box at the fletching bench.</small>` : cap ? "" : '<small class="muted"> Make a Jewellery Box at the fletching bench (Fletching 10) to keep these out of your bank.</small>'}</div>`;
+    const bar = `<div class="panel jw-bar"><button class="btn" data-act="jw-box">💍 Jewellery${cap ? ` box <small>${hide.length}/${cap > 1e8 ? "∞" : cap}</small>` : ` <small>(${own.length})</small>`}</button>${cap && own.length > cap ? `<small class="muted"> ${own.length - cap} more in the bank: upgrade the box at the fletching bench.</small>` : cap ? "" : '<small class="muted"> Make a Jewellery Box at the woodworking bench (Woodworking 10) to keep these out of your bank.</small>'}</div>`;
     return h.replace(/(<div class="panel">\s*<h3>Worn equipment)/, bar + "$1").replace(/^(?![\s\S]*jw-bar)/, bar);
   })(VIEWS.bank);
 const jwIco = (id, n) => `<span class="jw-ico">${itemIcon(id)}${null != n ? `<b>${fmt(n)}</b>` : ""}</span>`,
@@ -806,7 +806,7 @@ function jwBoxHTML() {
       own.some((k) => jwParse(k) && !jwParse(k).ring) ||
       (body =
         '<p class="small muted">No enchanted gems yet. Cut a gem at Crafting › Jewellery, then enchant it at the Rune Altar.</p><button class="btn" data-act="jw-ench">Open Gem Enchanting ›</button>'),
-    `<h2>💍 Jewellery${cap ? " box" : ""}</h2>${guide}<p class="small muted">${cap ? `Holding ${Math.min(own.length, cap)} of ${cap > 1e8 ? "unlimited" : cap} kinds of jewellery out of your bank.` : "Make a Jewellery Box at the fletching bench (Fletching 10) to keep these out of your bank."}</p>\n  <h3>Worn</h3><div class="jw-worns">${worn}</div><div class="jw-sks">${sk}</div><p class="small muted">Each combat loadout wears its own ring. Skill rings are always on.</p>\n  <div class="chips">${[
+    `<h2>💍 Jewellery${cap ? " box" : ""}</h2>${guide}<p class="small muted">${cap ? `Holding ${Math.min(own.length, cap)} of ${cap > 1e8 ? "unlimited" : cap} kinds of jewellery out of your bank.` : "Make a Jewellery Box at the woodworking bench (Woodworking 10) to keep these out of your bank."}</p>\n  <h3>Worn</h3><div class="jw-worns">${worn}</div><div class="jw-sks">${sk}</div><p class="small muted">Each combat loadout wears its own ring. Skill rings are always on.</p>\n  <div class="chips">${[
       ["rings", "Rings"],
       ["set", "Create rings"],
       ["gems", "Gems, bands & scrolls"],

@@ -92,3 +92,14 @@ cpPerks = function () {
   document.head.appendChild(s);
 }
 //# sourceURL=rescard2.js
+{
+  const s = document.createElement("style");
+  s.textContent = `
+.fview .fb-misses{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:4px;margin:3px 0 0}
+.fview .fb-miss{display:flex!important;align-items:center;gap:4px;padding:2px 8px 2px 3px!important;min-height:0!important;border-radius:14px!important;flex:0 1 auto!important;width:auto!important;max-width:100%}
+.fview .fb-miss .fm-i,.fview .fb-miss .fm-i svg,.fview .fb-miss .fm-i img{width:20px!important;height:20px!important;margin:0!important}
+.fview .fb-miss .fm-t{font-size:.72rem!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fview .fb-miss .fm-t small{color:var(--muted)}
+`;
+  document.head.appendChild(s);
+}

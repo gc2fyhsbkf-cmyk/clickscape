@@ -34,7 +34,7 @@ const nm = (t) => ITEMS[t]?.name || t,
 function blurb(t) {
   const a = ITEMS[t];
   if (!a) return "";
-  if (a.heal) return `heals ${a.heal}`;
+  if (a.heal) return `heals ${hpD(a.heal)}`;
   if (a.potion) return "combat potion";
   if ("tool" === a.cat && a.mult) return `${a.slot} · power ×${a.mult}`;
   if (a.slot) {

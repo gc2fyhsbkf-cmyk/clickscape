@@ -275,7 +275,7 @@ function ipCaravanTown(id) {
           (sp
             ? `<span>Sells for <b>🪙${fmt(sp)}</b></span>${best && best.p > sp ? `<span>${best.t.icon} ${best.t.name}: <b>🪙${fmt(best.p)}</b></span>` : ""}`
             : "") +
-          (it.heal ? `<span>Heals <b>${fmt(it.heal)}</b></span>` : ""),
+          (it.heal ? `<span>Heals <b>${hpD(it.heal)}</b></span>` : ""),
         qs = [...new Set([1, 10, n - 1, n].filter((x) => x > 0 && x <= n))],
         sellRow =
           sp && n > 0 && !locked

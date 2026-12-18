@@ -105,7 +105,7 @@ function boot70() {
     l = String(n)
       .replace(/^Food lasts\s*/i, "food ")
       .replace(/\.$/, "");
-  return `<div class="cb-hud"><div><b>${a.max}</b><small>hit · ${Math.round(100 * a.hc)}%</small></div><div><b>${fmtD(a.dps)}</b><small>dps</small></div><div><b>~${fmtTime(Math.max(1, a.ttk))}</b><small>per kill</small></div><div><b class="cb-red">${a.emh}</b><small>their hit</small></div><div><b>${fmtD(a.inc)}</b><small>taken/s</small></div></div>\n    <div class="cb-chips"><span class="cb-chip risk ${s}" data-act="cbtip" data-t="${esc(`${e} ${n} · ~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h`)}">${e} · ${l}</span><span class="cb-chip" data-act="cbtip" data-t="${esc(`~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h`)}">~${fmt(a.xph)} XP/h</span>${i.map((t) => `<span class="cb-chip tip" data-act="cbtip" data-t="${esc(t.replace(/<[^>]+>/g, ""))}">${tipShort(t)}</span>`).join("")}</div>`;
+  return `<div class="cb-hud"><div><b>${hpD(a.max)}</b><small>hit · ${Math.round(100 * a.hc)}%</small></div><div><b>${fmtD(10 * a.dps)}</b><small>dps</small></div><div><b>~${fmtTime(Math.max(1, a.ttk))}</b><small>per kill</small></div><div><b class="cb-red">${hpD(a.emh)}</b><small>their hit</small></div><div><b>${fmtD(10 * a.inc)}</b><small>taken/s</small></div></div>\n    <div class="cb-chips"><span class="cb-chip risk ${s}" data-act="cbtip" data-t="${esc(`${e} ${n} · ~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h`)}">${e} · ${l}</span><span class="cb-chip" data-act="cbtip" data-t="${esc(`~${fmt(a.kph)} kills/h · ~${fmt(a.xph)} XP/h`)}">~${fmt(a.xph)} XP/h</span>${i.map((t) => `<span class="cb-chip tip" data-act="cbtip" data-t="${esc(t.replace(/<[^>]+>/g, ""))}">${tipShort(t)}</span>`).join("")}</div>`;
 }),
   (viewCombat = ((t) =>
     function () {

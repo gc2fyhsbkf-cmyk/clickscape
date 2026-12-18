@@ -63,7 +63,7 @@ function viewBestiary() {
       .sort((e, t) => e.lvl - t.lvl);
   return (
     subHead("📖 Bestiary") +
-    `<div class="panel small">Every monster has kill milestones (${BEST_MS.join(" / ")}). Each tier gives <b>+4% damage and +5% drops</b> against that monster, and every tier you earn anywhere adds <b>+0.2% XP and damage</b> globally.\n      <div class="stats"><div>Bestiary tiers</div><b class="y">${e.pts} / ${e.max}</b><div>Global bonus</div><b>+${fmtD(0.2 * e.pts)}% XP & damage</b><div>Monsters discovered</div><b>${e.seen} / ${e.total}</b></div></div>\n    <div class="tabs scroll">${t.map(([e, t]) => `<button class="tab ${a === e ? "on" : ""}" data-act="best-area" data-id="${e}">${t}</button>`).join("")}</div>\n    <div class="list">${s
+    `<div class="panel small">Every monster has kill milestones (${BEST_MS.join(" / ")}). Each tier gives <b>+4% damage and +5% drops</b> against that monster, and every tier you earn anywhere adds <b>+0.2% damage</b> globally.\n      <div class="stats"><div>Bestiary tiers</div><b class="y">${e.pts} / ${e.max}</b><div>Global bonus</div><b>+${fmtD(0.2 * e.pts)}% damage</b><div>Monsters discovered</div><b>${e.seen} / ${e.total}</b></div></div>\n    <div class="tabs scroll">${t.map(([e, t]) => `<button class="tab ${a === e ? "on" : ""}" data-act="best-area" data-id="${e}">${t}</button>`).join("")}</div>\n    <div class="list">${s
       .map((e) => {
         const t = S.kills[e.id] || 0,
           a = bestTier(e),

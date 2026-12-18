@@ -132,7 +132,7 @@ function boot36() {
           const s = t.filter((e) => S.costume?.[e] > 0).length;
           return `<span class="chip ${s === t.length ? "y" : ""}">${CLUE_TIERS[e]?.name || e} ${s}/${t.length}</span>`;
         }).join(" "),
-        n = `<div class="panel ward"><h3>👑 Wardrobe <small class="muted">· ${r}/${WARD_IDS.length} pieces · ${t}/${wardTotal()} pts</small></h3>\n    <small>Rare cosmetics stored here are <b>kept forever</b>, through every ascension, transcendence and apotheosis, and each one gives a permanent bonus (rarer pieces give more).</small>\n    <div class="stats"><div>XP</div><b class="y">+${fmt(100 * (s.xp - 1))}%</b><div>Rare drops</div><b class="y">+${fmt(100 * (s.luck - 1))}%</b></div>\n    <small class="muted">Clue sets: complete every unique of a clue tier for +20% on all wardrobe bonuses (wardrobe caps: +60% XP, +120% rare drops).</small><div class="chips">${a}</div></div>`;
+        n = `<div class="panel ward"><h3>👑 Wardrobe <small class="muted">· ${r}/${WARD_IDS.length} pieces · ${t}/${wardTotal()} pts</small></h3>\n    <small>Rare cosmetics stored here are <b>kept forever</b>, through every ascension, transcendence and apotheosis, and each one gives a permanent bonus (rarer pieces give more).</small>\n    <div class="stats"><div>XP</div><b class="y">+${fmt(100 * (s.xp - 1))}%</b><div>Rare drops</div><b class="y">+${fmt(100 * (s.luck - 1))}%</b></div>\n    <small class="muted">Clue sets: complete every unique of a clue tier for +20% on all wardrobe bonuses (wardrobe cap: +120% rare drops).</small><div class="chips">${a}</div></div>`;
       return e().replace('<div class="list">', n + '<div class="list">');
     })(viewCostume)),
   (viewCostume = ((e) =>
@@ -158,7 +158,7 @@ function boot36() {
       const a = (S.costume?.[t] || 0) > 0;
       r.insertAdjacentHTML(
         "beforeend",
-        `<p class="small ${a ? "muted" : "y"}">👑 Wardrobe piece (${wardPts(t)} pt${wardPts(t) > 1 ? "s" : ""}): ${a ? "already in your costume room." : `store it for a permanent +${fmtD(0.5 * wardPts(t))}% XP and +${wardPts(t)}% rare drops, kept through every reset.`}</p>`,
+        `<p class="small ${a ? "muted" : "y"}">👑 Wardrobe piece (${wardPts(t)} pt${wardPts(t) > 1 ? "s" : ""}): ${a ? "already in your costume room." : `store it for a permanent +${wardPts(t)}% rare drops, kept through every reset.`}</p>`,
       );
     })(openItemModal)),
   document.addEventListener(

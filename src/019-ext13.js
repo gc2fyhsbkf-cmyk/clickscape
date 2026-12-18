@@ -302,7 +302,7 @@ function newContract() {
   ),
   ach("offer_10", "Big Spender", "Ascend with a ×10 offering", "💸", (e) => (e.S.lifetime.tributes || 0) >= 1e9, 20),
   ach("birdman", "Birdman", "Collect 50 bird house runs", "🏠", (e) => (e.S.lifetime.birdruns || 0) >= 50, 15),
-  (SOURCES.seed_pack ||= []).push("Farming contracts"),
+  
   (viewSig = ((e) =>
     function () {
       return "ascension" === UI.view

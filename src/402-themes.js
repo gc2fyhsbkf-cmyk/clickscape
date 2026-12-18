@@ -17,10 +17,10 @@ function thmHTML(k) {
 const THM_OUTDOOR = ["farming", "hunter", "thieving", "agility"];
 function thmApply() {
   const k = thmCur();
-  document.querySelectorAll(".sfield").forEach((f) => {
+  document.querySelectorAll(".sfield, .b-scene").forEach((f) => {
     const o = f.querySelector(":scope > .thm-ov");
     if (!k) return o && o.remove();
-    const out = !f.classList.contains("room") || THM_OUTDOOR.includes(UI.skill);
+    const out = f.classList.contains("b-scene") || !f.classList.contains("room") || THM_OUTDOOR.includes(UI.skill);
     if (o && o.classList.contains(`thm-${k}`) && o.classList.contains("out") === out) return;
     o && o.remove();
     f.insertAdjacentHTML("beforeend", thmHTML(k));
@@ -100,6 +100,7 @@ window.addEventListener(
 .thm-xmas .thm-sf.near{background-image:url(${u("snow_near")});background-size:256px 256px;animation:thmFall2 9s linear infinite}
 .sfield.room .thm-xmas:not(.out) .thm-sf,.sfield.room .thm-xmas:not(.out) .thm-drift{display:none}
 .sfield.room .thm-xmas:not(.out) .thm-grade{mix-blend-mode:soft-light;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,120,.28),rgba(255,170,90,0) 70%)}
+.b-scene{position:relative}.b-scene>.thm-ov{z-index:1}.b-scene .thm-xmas .thm-gar{height:34px;background-size:224px 34px;top:-4px}.b-scene .thm-xmas .thm-drift{height:22px;background-size:272px 22px}
 @keyframes thmFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,180px,0)}}
 @keyframes thmFall2{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,256px,0)}}
 @media (prefers-reduced-motion:reduce){.thm-ov .thm-sf{animation:none}}

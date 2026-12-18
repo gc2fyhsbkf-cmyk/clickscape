@@ -607,7 +607,7 @@ function viewTranscend() {
       const t = Object.keys(S.pets).length;
       return e().replace(
         '<div class="panel"><div class="pet-grid">',
-        `<div class="panel small">🐾 Pet collection bonus: <b class="y">+${t}% XP and +${t}% rare-drop luck</b> (1% per pet). Combat pets add +3% max hit each, and skilling pets speed up their skill.</div><div class="panel"><div class="pet-grid">`,
+        `<div class="panel small">🐾 Pet collection bonus: <b class="y">+${t}% rare-drop luck</b> (1% per pet). Combat pets add +3% max hit each, and skilling pets speed up their skill.</div><div class="panel"><div class="pet-grid">`,
       );
     })(viewPets)));
 const CLOUD_KEY = "clickscape_cloud",

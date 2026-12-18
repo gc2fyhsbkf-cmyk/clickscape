@@ -170,7 +170,7 @@ const keepOutfits = (t) => {
           itemIcon(t || `${e}_top`),
           `👷 ${rebrand(OUTFITS[e][2])} outfit ${o}/4`,
           4 === o
-            ? "Full set! +30% XP & +25% speed in " + SKILLS[OUTFITS[e][0]].name
+            ? "Full set! +25% speed in " + SKILLS[OUTFITS[e][0]].name
             : `+${5 * o}% ${SKILLS[OUTFITS[e][0]].name} XP · kept forever`,
         );
       }

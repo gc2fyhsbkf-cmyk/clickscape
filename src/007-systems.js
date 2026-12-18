@@ -390,7 +390,7 @@ function logItem(e, t = 1) {
       : toast(`📒 New item added to your collection log: <b>${t}</b>`, "rare", 5e3);
     const n = M.clogPages;
     (recalc(),
-      M.clogPages > n && !OFF && (toast("📕 Collection log page complete! Permanent +1% XP and +1% damage.", "pet", 6e3), SFX.play("ach")));
+      M.clogPages > n && !OFF && (toast("📕 Collection log page complete! Permanent +1% damage.", "pet", 6e3), SFX.play("ach")));
   }
 }
 function clogStats() {

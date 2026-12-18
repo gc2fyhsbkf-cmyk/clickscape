@@ -44,7 +44,7 @@
     try {
       (it.slot || it.atk || it.def || it.ratk || it.matk || it.heal) && (stats = String(itemDesc(it) || ""));
     } catch (e) {}
-    it.heal && !/heal/i.test(stats) && (stats = `❤️ Heals ${it.heal}` + (stats ? " · " + stats : ""));
+    it.heal && !/heal/i.test(stats) && (stats = `❤️ Heals ${hpD(it.heal)}` + (stats ? " · " + stats : ""));
     const t = cpTime(a, st),
       xph = t > 0 ? (a.xp / t) * 3600 : 0,
       inp = Object.entries(a.inp || {}),

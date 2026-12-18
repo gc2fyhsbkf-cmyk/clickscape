@@ -85,8 +85,8 @@ function clogPay(e) {
     function () {
       let t = e.apply(this, arguments);
       t = t.replace(
-        "Each completed page permanently gives +1% XP and +1% damage.",
-        "Each finished page pays a chest of treasure maps once (shown on the page) and gives +1% XP and +1% damage for good. A finished boss page makes it a 🎯 Known foe: a second more to dodge its big hit and +50% Boss Hunter XP from it.",
+        "Each completed page permanently gives +1% damage.",
+        "Each finished page pays a chest of treasure maps once (shown on the page) and gives +1% damage for good. A finished boss page makes it a 🎯 Known foe: a second more to dodge its big hit and +50% Boss Hunter XP from it.",
       );
       const o = S.lifetime.clogRw || {};
       return (

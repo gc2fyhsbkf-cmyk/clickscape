@@ -92,7 +92,7 @@ function fxSourceOf(id) {
             .slice(0, 2)
             .map(([i, q]) => {
               const s = fxSourceOf(i);
-              return `<div class="fb-miss" role="button" ${s?.sk ? `data-act="quick-st" data-sk="${s.sk}" data-st="${s.a.st}"` : `data-act="item" data-id="${i}"`}><div class="fm-i">${itemIcon(i)}</div><div class="fm-t">Missing <b>${fmt(q - have(i))}× ${ITEMS[i].name}</b>${s ? `<br><small>from ${s.txt}</small>` : ""}</div></div>`;
+              return `<div class="fb-miss" role="button" ${s?.sk ? `data-act="quick-st" data-sk="${s.sk}" data-st="${s.a.st}"` : `data-act="item" data-id="${i}"`}><div class="fm-i">${itemIcon(i)}</div><div class="fm-t">Get <b>${ITEMS[i].name}</b>${s ? `<small> › ${String(s.txt).split(":")[0]}</small>` : ""}</div></div>`;
             })
             .join(""),
           t = document.createElement("template");
