@@ -35,6 +35,28 @@
   <div id="floaters"></div>
   <div id="modal" hidden></div>
   <script>
+  // Crash report: any error is shown on screen (so no developer console is needed), with a button to copy it.
+  (function () {
+    var errs = [];
+    function show(msg) {
+      errs.push(String(msg).slice(0, 300));
+      var b = document.getElementById('crashbox');
+      if (!b) {
+        b = document.createElement('div'); b.id = 'crashbox';
+        b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d0d;color:#ffd7d7;border:2px solid #ff6b6b;border-radius:10px;padding:10px;font:12px/1.4 monospace;max-height:40vh;overflow:auto';
+        (document.body || document.documentElement).appendChild(b);
+      }
+      b.innerHTML = '<b>Clickscape hit an error. Screenshot this, or tap Copy, and send it to Claude.</b><br><button id="crashcopy" style="margin:6px 0">Copy</button> <a href="?fresh" style="color:#ffd7d7">Reload fresh</a><pre style="white-space:pre-wrap;margin:0"></pre>';
+      b.querySelector('pre').textContent = navigator.userAgent + '\n' + errs.join('\n');
+      b.querySelector('#crashcopy').onclick = function () { try { navigator.clipboard.writeText(b.querySelector('pre').textContent); } catch (e) {} };
+    }
+    window.addEventListener('error', function (e) { show((e.message || 'error') + ' @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '') + ' ' + (e.error && e.error.stack ? e.error.stack.split('\n').slice(0, 3).join(' | ') : '')); });
+    window.addEventListener('unhandledrejection', function (e) { show('promise: ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+    // started at all? if the game hasn't drawn anything after 25 s, say so
+    setTimeout(function () { var v = document.getElementById('view'); if (!v || v.innerHTML.length < 50) show('The game did not start within 25 s.'); }, 25000);
+  })();
+  </script>
+  <script>
   // Open the game with ?fresh to wipe the stored copy of the game (service worker and its caches) and load it new.
   // Your save is kept: it lives in localStorage, which this does not touch.
   if (/[?&]fresh\b/.test(location.search)) {
