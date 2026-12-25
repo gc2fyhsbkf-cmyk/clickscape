@@ -45,6 +45,7 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Every number is a literal in `src/409-xpdata.js`:** XP and work per recipe (2,001 recipes), the level table, the combat level tables, the star scale per skill, Boss Hunter's per-level star scales, and combat XP per damage per monster. `src/410-xpfixed.js` locks each recipe's XP to its number; any code that tries to change it does nothing. Re-generate the data file only on purpose (`tools/gen_xpdata.js`), never at runtime.
 - **The XP curve** (XP per unit of work by level): anchors 1: 3.1875, 15: 5.44, 30: 9.1167, 46: 15.15, 60: 23.0562, 75: 31.7611, 90: 42.875, then +0.740927 per level above 90.
 - **Proficiency** raises XP per work by the curve: XP = recipe XP × curve(level + proficiency) / curve(level). Example: guppy (lv 1) at 80 proficiency = curve(81) = 36.2 per work, the same as a level-80 fish at 1 proficiency; that fish at 80 proficiency = curve(160) = 94.7.
+  - Checked 20 Dec (Daniel kept it): Gem Rock Lv 60 P30 = 42.9 XP per work, Gold Rock Lv 80 P12 = 43.9. Gem shows more XP per rock only because a rock takes 16 work against 12; any gap per hour comes from the tool tier. Do not change the item card for this.
 - **Stars:** XP needed per level at ★k = level table × `XPD_STAR[skill][k]` (literal). ★0 is 0.857 for skilling skills (it folds in today's pace, so nobody levelled slower). Combat skills use their own fixed tables. Saves were converted once (flag `xpfix68`): every skill keeps its level and progress.
 - **Combat:** XP per point of damage = `XPD_MON[monster]` (literal; 2.625 for a chicken), times the style share; Health gets × 1.33.
 - **Never make XP depend on the player's own speed or variable starting conditions.** No targets that move with XP/s, no "time to 99" maths that rescales XP. Pace comes from the fixed numbers, and you check it by checking the numbers.
@@ -89,9 +90,12 @@ Read this before every change. These are the game's fixed rules: if a change wou
 | Fish / Meat / Veg Stew | Stock (Lv 65, veg basket + vial of water) | 70 | 90 | 3,000 | 2,400 |
 - Food goes in lowest-heal first, mixing kinds of the same group (fish: every cooked fish; meat: chicken, meat, bird; veg: raw veg and the veg soups and stews). XP is the curve at the meal's level × work, fixed.
 
+- v14.80 bug fix: a later pass gave Pastry, Pies, Stock and Stews a star (3 and 4) and the star pass set their work to 2,688 to 13,824. Their star is now locked at 0, so the work is the table above.
+
 ### Level tables (v14.75)
 - **Every level table is scaled by one factor, never reshaped** (Daniel: cutting the top makes it plateau; the curve must feel the same, only smaller). v14.75: ×0.363979, so level 99 at ★0 = 1.7M XP (was 4.67M). Saves keep level and progress (flag `xpfix75`). On Daniel's save the crew-only hours to 99 became: Smithing 16.6, Woodcutting 15.7, Fletching 25.2, Construction 30.7, Mining 46.7, Cooking 45.8 (from 45 to 128 before).
-- Combat tables are scaled the same way but are still far larger (Attack 99 needs about 9.3M from Lv 47): combat XP needs its own look, with the training camp.
+- v14.80: each combat table (Attack, Strength, Defence, Health, Ranged, Magic) scaled by its own single factor so level 99 = 1.7M XP, the same as a skill (they were 5.5x to 11x bigger). Shape unchanged. Daniel's save: Attack 47→61, Ranged 43→60, Defence 45→57, Magic 16→31, Health 46→60 (beta: no save handling).
+- Training camp (v14.80): train yourself counts as 1 trainer and costs no items; a booked session counts as 1.5 per trainer (it costs weapons and shields and the yard is upgradable). A starting crew of 2 gives 3x the XP of training yourself; both follow your level through the drill table.
 - v14.73: every level table (skills and combat) was ×0.8 of v14.68: 25% faster to every level, everywhere, as a literal change in `409-xpdata.js`. Saves keep their level and progress (flag `xpfix73`). Estimated hours to 99 at ★0 with 10 workers and the tier tools (best recipe, no material gathering): farming 5.8, most skills 9.6 to 12.6 (median 10.7). Daniel's real save will be the real test.
 
 ### Health display (v14.69)
@@ -102,6 +106,16 @@ Read this before every change. These are the game's fixed rules: if a change wou
 
 ### No XP bonus text (v14.73)
 - Text that promised XP from pets, collection log pages, achievements, the bestiary, the wardrobe, mastery medals, prestige stars, set bonuses and the beginner boost was rewritten to the effects that still exist (speed, damage, luck, sell prices). Still to decide: catch-and-release fishing (+25% XP was its only point), the Genie (+10% XP for 10 min), the "Quick study" upgrade and the "Grand Tome": each did only XP.
+
+### Item prices (v14.80, fixed)
+- **Prices are hard-coded** in `src/422-prices.js` (PRICE, 3,802 items). Nothing works a price out at load any more: `econRevalue` only writes the table, and the prices are read-only so older passes can't move them. To change a price, edit the table, or rerun `tools/prices.py tools/econ_v80.json src/422-prices.js` on purpose.
+- How the table was made (Daniel's rules, 19 Dec):
+  - Gathered items: work per item x rate(level, star). Rare catches cost more because each one takes more work (a 15% catch costs 1/0.15 of the action).
+  - Made items: the inputs + the recipe's own work x rate(level, star). Work is worth more at higher levels.
+  - rate = 0.5 x 1.035^(level-1) x 2^star. Copper Ore 3, Bronze Bar 12, Ferrous Ore 24, Ferrous Bar 47, Gold Ore 91, Gold Bar 195, Gold Platebody 2,178, Perfect Gold Plate Armour 100,063, Logs 4, Redwood Logs 214.
+  - Items with no recipe (drops, rewards) kept their old price.
+  - Above 50,000 a price is compressed (50,000 x (p/50,000)^0.238) so the top of the game is 3B (it was 10^19; the Voidcap Seed was 86B, now 3.0M). Animus values follow prices.
+- Quality copies (Fine to Legendary) stay at 1.6x / 3x / 8x / 25x the plain item.
 
 ### Perpetual goals (v14.74)
 - The board (3 goals) is no longer a random draw. Every candidate gets a priority = its tier + how far behind it is, and the board takes the highest, mixing kinds and skills:
@@ -114,6 +128,7 @@ Read this before every change. These are the game's fixed rules: if a change wou
   | Feature level | 2.6 | levels its skill already allows (small weight per level) |
   | Gear, kills, gathering, village request | 1 to 2 | filler |
   Priority = tier + 1.5 per step behind (features 0.4). A low tier that is far behind still comes first: a skill 40 levels under the rest (3.2 + 6) beats a shed one tier behind (4 + 1.5).
+- v14.80 fixes: a shed tier only counts when you own its tool or can make it at your level today (no gold shed while Smithing can't make the gold tool). Your own tool behind (the bronze rings: under your crew's tool or under the best tool you own or can make) is an Equip goal with tier 5 + 1.5 per tier behind, +1.5 more when the crew's tool is better. House, feature, equip and request goals were dropped from the board every tick and redrawn (an old validity check knew only gather/make/kill/level/shed): fixed. On Daniel's save the board now reads: Gather 300 Raw Carp, build the Farmstead, equip a Ferrous Hoe.
 - On Daniel's save (18 Dec) the board reads: build the Farmstead (never built, its skills average 45), reach Dark Magic 40 (18 under the median), build the Hammer Rack (gold tier is due at Smithing 81).
 
 ### Engagement audit (Daniel's save, 18 Dec, 9.9 days, 13.8M XP)
@@ -124,12 +139,16 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - Daniel's calls (18 Dec): garrison off for now (v14.75: no raids, panel hidden, code kept); Boss Hunter needs a pass; expeditions and the like are mostly not of interest; training camp XP needs work.
 
 ### Items (v14.74)
-- Deleted: the old Herbalist's Rest herbs and their seeds, the old draughts, glyphstones, the cut wind/water/lightning scrolls and every item only a retired recipe made (377 items). Items a save holds are sold for their value.
+- v14.79 fix: the item deletion also caught farm-plot crops (onion, cabbage, tomato, strawberry, watermelon) and left deleted foods in the combat food list (combat screen error 19 Dec). Crop produce and seeds are now kept (except the axed herbs), and FOODS, CROPS, POTIONS and GE_ITEMS drop deleted items.
+- Deleted: the old Herbalist's Rest herbs and their seeds, the old draughts, glyphstones, the cut wind/water/lightning scrolls and every item only a retired recipe made (377 items). Items a save holds are simply removed (no compensation: beta rule).
 - Retired recipes (974, `tools/del_acts_v74.json`) are deleted 11 s after load (v14.75). Item prices are worked out at load from the recipes ("prices from effort", `econRevalue`), so deleting earlier moved them; after load nothing live changes (checked against v14.73: 0 recipe, item, monster or tap changes). Tap power never came from the recipe list: it is your tool's tier against the tier of the recipe you're on; a fresh save's Brewing station pointed at a retired recipe, and now moves to the best live one. To do: freeze item prices as literals like XP.
 - Camp beds already use pelts (badger, boar, wolf) and village house Bedrooms use camp beds. Fox (Trapping 58), otter (68) and bear (90) pelts and all star pelts have no use; the anchor rule puts fox and otter between iron (46) and gold (84), so they need a home outside armour.
-- Sleepless Demons (Goblin 28, Hobgoblin 60, Knight 126, Dragon 135) are live monsters in the Badlands; their Ether and the Ancient Emblem/Totem/Statuette/Relic drops do nothing.
+- Sleepless Demons (Goblin 28, Hobgoblin 60, Knight 126, Dragon 135) are live monsters in the Badlands. v14.83 (Daniel): their drops are rare valuables to sell, at their designed prices: Ancient Emblem 500k, Totem 1M, Statuette 3M, Relic 16M (Ether 30, every kill).
+- v14.83 price rule: drops and rewards with a designed price up to 100M keep it in the fixed table (731 boss and rare drops had been squeezed by the compression).
+- **Gem dust in Brewing (v14.83):** tier 2 slayer oils and lacquers take 1 Emerald Dust, tier 3 take 1 Ruby Dust. Grinding emeralds moved from Brewing 45 to 30 (XP 96.5 → 59.6, scaled by the curve) so it comes before the first tier 2 oil (31). Diamond Dust stays in the Runed Staff, Ruby Dust also in the Healing Salve. Sapphire Dust has no use yet.
 
 ### Game rules locked in
+- **The game is in beta: no work to protect existing saves.** Don't develop or test against old saves, don't write save migrations or "keep your progress" conversions, and never compensate a save for a change (no coins for deleted items, no refunds). Delete and change freely; an old save that breaks is reset by the player. (Daniel, 19 Dec)
 - **Proficiency (core rule, Daniel's design):** proficiency raises a resource's **XP per work** (plus perks like a chance of an extra item), so a low-level resource worked up to high proficiency stays a real option when you're far above it. Example of the shape: at Fishing 80, guppies at 80/100 proficiency should give XP per work comparable to (slightly above) a level-80 fish at 1/100. Time put into the level-80 fish takes it past anything guppies can reach. Proficiency **gain** is faster on resources you out-level (×1 at the resource's level, +1× per 15 levels above, up to ×5); a resource at your own level gains at the standard rate. This is the one thing allowed to raise XP per work, and it follows a fixed formula (no dynamic correction).
 - **Training camp:**
   - Drilling yourself counts as two trainers.
@@ -161,6 +180,10 @@ Read this before every change. These are the game's fixed rules: if a change wou
 - **Art comes from ChatGPT packs.** Make one folder per request, each with its own `PROMPT.txt` and style references, zipped as `clickscape-art-packN.zip`. Higgsfield is not used.
 - **Layered skill scenes:** never trim a scene if anything that changes with upgrades (features, racks, workers) or any hotspot would be cut.
 - **Item icons** are 128 px transparent webp in `art/i/`, cut with an alpha-bbox crop at about 86% fill.
+- **Art still needed:**
+  - Golden Riddle Box (`art/i/golden_riddle_box.webp`): the Elite riddle box in gold.
+  - Fox, Otter and Bear Camp Beds (`camp_bed_4`, `camp_bed_5`, `camp_bed_6`): the camp bed with that pelt as the blanket.
+  - Mysterious Pickaxe, Mysterious Rod, Mysterious Hatchet (`art/i/mysterious_pickaxe.webp`, `mysterious_rod`, `mysterious_hatchet`): the gold tool shapes with a strange checkerboard pattern on the metal (on the rod, on the handle). They show the Gold tool art until then.
 
 ### UI
 - **Home screen:** banner, current activity, pinned recipes (only if any are pinned, max 3), events, daily objectives, quick links, crews. Don't add more cards without asking.
@@ -252,6 +275,24 @@ Read this before every change. These are the game's fixed rules: if a change wou
   - Supply Runs
   - Guild investments
 - Riddle box "third age"-style loot: Firstborn gear, (t)/(g) trims, berets and similar. Riddle boxes themselves stay.
+- **v14.84: the cut content is deleted, not hidden** (Daniel, 23 Dec: "remove old content"). Gone from the code: the Delve module; Fight Caves, Inferno, the Gauntlet, Barbarian waves and the raid run code; Void armour, Pest Control and Tombs of Amascut; Theatre of Blood; Chambers of Xeric; Barrows (brothers, sets, set effects, chest); Echo raids; the investment fund; the Activities tab; raid trophies, raid diary tasks, raid bounties and raid achievements. Gone from the game at start-up: the 76 cut monsters and about 206 of their items. No coins for owned copies (beta rule; the old "sold for coins" code is deleted too). The Nightmare boss stays. Strength and Health share Attack's XP table, stored once.
+- v14.85: also deleted from the code: guild shares, the old house-room screen and wishing well (`viewHouse`, `room()`, `HOUSE`, `WELL`), Sailing (Harbour, voyages, the ship, the fleet). Fix: v14.84's deletion list caught every boss unique (`bu_*`); only the Divine War bosses' are deleted now. The deleted-item list is checked against a snapshot: 168 items, all from cut content.
+- v14.86: also deleted from the code: Supply Runs (and their menu tile, guide step and offline tile); the riddle boxes' borrowed uniques (third age, trims, berets: the item definitions and the reward lists); 61 cut item definitions (Divine War gear and shards, Barrows staves, Chambers and Theatre uniques...); the raid pets (Olmlet, Lil' Zik, Tombs and Crystal pets); the faction / contract and house-room stub modules and the leftover contract wrappers and menu entries.
+- v14.87 (Daniel 23 Dec): the garrison, combat expeditions, linked buildings and reclaim plots are deleted from the code too. Also deleted: the old-save id migration (`004a-idmig`, `savefix`) and the periodic star work pass (`starxp`).
+- Kept: the God Wars area's ordinary monsters; the Nightmare.
+
+### Taps on iPhone (v14.90)
+- Only `#view` scrolls (the page itself never does). `scrollIntoView` is replaced (426-touchfix.js) so it scrolls the box the element sits in, and the page is snapped back to the top if anything moves it: when the page moved on iOS, everything drew higher than its tap area, so "Chop" hit the goal tracker and the back and switch buttons missed.
+- A redraw never replaces the screen while a finger is down; it waits until the finger lifts (and runs after the tap's own handler). Making things redraws the skill page every few seconds, which swallowed taps.
+
+### Fixed numbers (v14.87)
+- **Every live number is a literal** in `src/425-freeze.js` (FRZ_A recipes: work, XP, level, star level, inputs, outputs, retired; FRZ_I gear stats and requirements; FRZ_M monster stats and drop tables), made once by `tools/freeze.js` from a full start-up (30 s, after every pass). It is applied at the end of loading and again at 20 s, and recipes and drop tables are locked, so deleting code or content can never move a number. Prices are the same idea in `422-prices.js`.
+- Recipes that are not in the table are deleted at load (this replaced the 11 s sweep and its 974-id list). A station pointed at one moves to the best recipe it can do.
+- v14.88: the recipe table stores inputs and outputs as "id:n,id" text (370 KB, was 400 KB). Deleted: the bind/work-recipe XP pass (`workxp`), whose numbers are in the table.
+- v14.89: thieving loot tables and bonus drops (seeds and the like) are in the table too (FRZ_T), and locked. The combat XP tables are stored as float64 in base64 (the same numbers exactly, 215 KB instead of 500 KB for the file).
+- v14.89 deleted: the old house estate (Forge hall, Larder, Library...), its save migration, the house-room achievements, the Contractor title, the contract journal step and records row, and help and settings text about raids, Barrows, God Wars generals, the house, the wishing well and guild investments. The Eternal estate perk now says what it keeps (training grounds).
+- To change a number: edit the table, or rerun `node tools/freeze.js src/425-freeze.js` on purpose (with 425 left out of the build).
+- Checks after any deletion: the snapshot diff (recipes, items, monsters, worker rates, plus combat max hit, hit chance, weapon speed, level-from-XP, worker caps and proficiency) must be identical. A module can't be judged dead from the snapshot alone: the combat XP, style balance and pace modules change behaviour the snapshot doesn't cover, so they stay.
 
 ### Not Daniel's systems: remove, never raise again (decided 18 Dec 2026)
 Code from earlier builds that Daniel never asked for, never saw, or doesn't use. Delete it and its XP effects; don't bring it up as a feature again.
@@ -263,7 +304,18 @@ Code from earlier builds that Daniel never asked for, never saw, or doesn't use.
 - **XP multipliers of any kind.** XP per action is a fixed number and is exactly what the player gets. No bonus, buff, upgrade, perk, ally, room or collection may multiply XP. Upgrades make things faster (taps, crew, tools), never more XP per action.
 
 ### Kept, but with no XP effect
-- **Camp beds** (Woodworking, e.g. the Elm camp bed): for the **Training camp**. Unchanged.
+- **Camp beds** (Woodworking): for the **Training camp**, one bed used per trainer hired. v14.83 (Daniel 22 Dec):
+
+  | Bed | Woodworking | Inputs | Work | XP |
+  |---|---|---|---|---|
+  | Wooden | 12 | Logs + 2 Badger Pelt | 64 | 311 |
+  | Elm | 47 | Elm Logs + 2 Boar Hide | 112 | 1,749 |
+  | Fox (new) | 58 | Cedar Logs + 2 Fox Pelt | 120 | 2,631 |
+  | Otter (new) | 70 | Ironwood Logs + 2 Otter Pelt | 128 | 3,694 |
+  | Ironwood | 81 | Ironwood Logs + Wolf Pelt + 2 Wool | 135 | 4,835 |
+  | Bear (new) | 90 | Redwood Logs + 2 Bear Pelt | 150 | 6,431 |
+
+  - **The yard's metal sets the bed:** bronze yard, any bed; ferrous yard, Woodworking 46+ (Elm, Fox, Otter, Ironwood, Bear); gold yard and up, 80+ (Ironwood, Bear). A hire uses the lowest bed that is good enough. The new beds show the Elm / Ironwood bed art until they have their own.
 - **Pelt "Bedroom" beds** on the Village screen: their only effect was +1% XP per bed, so the panel is hidden (v14.68).
 - **Prize wheel trinkets:** a fun collectable. Completing the set gives +5% coins from everything (v14.73).
 - **A Bright Idea (wheel, was "Surge"):** +10% taps and crew speed for 20 minutes. No XP effect. Icon: lit bulb (art pack; old surge art until then).
@@ -277,6 +329,18 @@ starXp, PACE_K, xprWant, paceF / PACE.H / PACE.SKF, XPC_F per-level star curve, 
   - Fill the gaps the v14.55 cuts left: raids, minigames and the Divine War boss slots, their gear and their collection log pages.
   - Rework Boss Arena perfect kills. These are the rhythm-timed fights, where a fight won without breaking the beat streak counts as Perfect. Keep the idea.
 - **Riddle boxes:** a super-rare jackpot table (about 1 in 1,000 Elite boxes) to replace the removed third-age-style loot.
+  - v14.82 done: **Mysterious Pickaxe / Rod / Hatchet**, 1 in 1,000 Elite and 1 in 4,000 Hard boxes, one of the three at random, worth 3B each. The best ★0 tool: work bonus x1.4375 (Gold x1.375, ★1 Steel x1.5), needs no level, no tool shed makes or uses one. Pet and cosmetics still to do (need art).
+  - v14.83 done, rolled once per box after the normal loot:
+
+    | | Easy | Medium | Hard | Elite |
+    |---|---|---|---|---|
+    | Coin pot | 1/200 (10k) | 1/150 (30k) | 1/100 (100k) | 1/60 (300k) |
+    | Research Notes crate | 1/250 (1) | 1/200 (2) | 1/150 (3) | 1/80 (5) |
+    | Golden Riddle Box | - | 1/2,000 | 1/800 | 1/300 |
+    | Mysterious tool | - | - | 1/4,000 | 1/1,000 |
+
+    The Golden Riddle Box (worth 1M, Elite riddle box art until it has its own) opens into 5 Elite rewards, each of which rolls the jackpot table again.
+- **Totems (v14.82):** carved in Woodworking from 2 planks of their wood (were 1 log); same level, work and XP as before. Every house build step needs 1 totem per 10 planks, of the same wood as its planks (90 Planks → 9 Wooden Totems). Dark Magic still melts them. Price = 2.6x the plank.
 - **Relics and sigils:** needs a pass.
 - **Transcend:** keep developing it alongside ascension.
 - **Apotheosis:** shows "Coming soon" at launch.
@@ -291,6 +355,7 @@ starXp, PACE_K, xprWant, paceF / PACE.H / PACE.SKF, XPC_F per-level star curve, 
   | Village part | Today | Headroom today | Proposed |
   |---|---|---|---|
   | Houses (8, worker cap per station) | levels 0 to 54: 3, 5, 8, 12 workers (v14.75; was 3, 5, 7, 10), then each star adds 3 levels (★s: 10s+3, 10s+6, 10s+10), so ★17 tops out at 180 per station | to ★17 | keep (approved) |
+  | House trophies (Heartstone geode, Forged heartstone, one raw + one finished per house, needed for the last step of a tier) | v14.80: 3x the work (about 67 min of a starting crew for the Heartstone geode), and a tap there is a plain tap (other recipes scale a tap with the recipe's work, which let two taps finish a trophy) | |
   | Skill features (15, e.g. Mine Cart Rails, Fish Barrel) | **built v14.72:** 5 levels in the first realm (+4% speed each), then 2 per star ★1 to ★17 at that star's Lv 30 and Lv 60 (+2% each); 39 levels, +88% at max | to ★17 | done |
   | Linked buildings (Foundry, Bowyer's Hall, Smokehouse, Fish Market) | open when both features are level 3; 3 levels; coins and materials | stops at level 3 | **paused (Daniel not sold yet)** |
   | Garrison | no gate, unlimited levels (coins, planks, bars); raids stop growing after 20 raids | unlimited but nothing to aim at | **paused** |
@@ -361,3 +426,18 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 
 ### Network (v14.76)
 - Never bulk-request art (see v14.76).
+
+## v14.91 small fixes
+- Skill header: XP numbers shortened (22.4k / 36.4k), stat row drops "~" and "to 99" so it fits one line on a phone.
+- House trophy recipes (hx_g_/hx_f_) show "House trophy" instead of "Lv 1" on the map label, recipe card and craft pane.
+- Sapphire Dust cut: its grind was Lv 29 but tier 1 oils are Lv 1-27 and nothing else used it. Recipe retired, item deleted, removed from FRZ_A/PRICE/XPD.
+
+## Boss Hunter prototype (v14.92)
+- Combat menu has a 4th card, **Boss Hunter** (`src/427-bosshunt.js`). Only the Stone Warden so far; Swamp Hag, Twin Drakes, Storm Caller and Hollow King to follow once Daniel has tried it.
+- The fight is a full-screen overlay. Controls: Attack (tap, 0.55 s; every 3rd hit in a row x1.5), Block (hold: 70% less from yellow, 20% less from red; pressed within the last 0.3 s of a yellow attack = perfect block: no damage, 1 s stun, +20 energy), Dodge (0.5 s immune, 3 s cooldown), 2 abilities, Ultimate at 100 energy (Earthbreaker: 8 sure max hits, cracks Stone Skin), Eat (packed food, 5 s cooldown). Enrage at 3:00 (attacks twice as often, 20% faster telegraphs).
+- Stone Warden phases: 1 (100-60%) Swing/Slam; 2 (60-25%) Stone Skin (boss takes 10%) cracked by a perfect block or the Ultimate, re-forms 12 s later, adds the red Sweep; 3 (<25%) faster, adds Quake (red, then a quick Swing).
+- Abilities unlock by level: Power Strike (Attack 1), Shield Bash (Defence 1), Sunder (Attack 40), Second Wind (Defence 40). Daniel wants more later, perhaps craftable.
+- Fixed tier numbers: Normal hp 650, def 40, mh 9, 2,500 Boss Hunter XP; Hard 1,600 / 90 / 14 / 6,000; Nightmare 3,200 / 160 / 22 / 12,000.
+- Drops are one roll per kill: Common / Uncommon 22% / Rare / Ultra (Normal 7% / 1%, Hard 10% / 2%, Nightmare 14% / 4%). Common and uncommon amounts x2 Hard, x4 Nightmare. Each boss's table is designed on its own; not every boss needs rare or ultra.
+- Test (bot play on Daniel's save, Normal): good play won in 76 s; block-only play won in 140 s; attack-only lost.
+- Death costs only the food eaten. The old Boss arena is untouched for now.
