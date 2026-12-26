@@ -441,3 +441,7 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 - Drops are one roll per kill: Common / Uncommon 22% / Rare / Ultra (Normal 7% / 1%, Hard 10% / 2%, Nightmare 14% / 4%). Common and uncommon amounts x2 Hard, x4 Nightmare. Each boss's table is designed on its own; not every boss needs rare or ultra.
 - Test (bot play on Daniel's save, Normal): good play won in 76 s; block-only play won in 140 s; attack-only lost.
 - Death costs only the food eaten. The old Boss arena is untouched for now.
+
+## Ascend prompts (v14.93)
+- At a skill's cap, the skill page shows a purple **Ascend <skill>** strip above the area tabs (`428-ascui.js`); tapping it opens the existing ascend popup (cost, rewards, what resets).
+- The Skills grid shows one purple "ASCEND" tag on the card's top edge. The two swirl icons (287's `.sc-asc` and the spinning `.sc-ready` swirl) are gone.

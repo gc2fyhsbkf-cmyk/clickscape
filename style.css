@@ -1333,7 +1333,7 @@ body.skin-abyssal .stage-bg::before { content: ''; position: absolute; inset: 0;
 body.skin-abyssal .stage-bg::after { background: radial-gradient(circle at 50% 55%, rgba(10,0,40,.65) 0, rgba(60,30,160,.35) 35%, transparent 70%); mix-blend-mode: multiply; animation: auroraFlow 6s ease-in-out infinite alternate; }
 /* v10.0 skill ranks */
 .rk { margin-left: 3px; font-size: .62em; font-weight: 800; color: #ffd040; vertical-align: super; }
-.sc-ready { margin-left: 3px; font-size: .7em; animation: twinkle 1.2s ease-in-out infinite; }
+.sc-ready { display:inline-block; margin-left: 3px; padding: 1px 5px; border-radius: 6px; font-size: .52rem; line-height: 1.3; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: #1a0e2e; background: linear-gradient(180deg,#e0c8ff,#a77bff); box-shadow: 0 0 6px rgba(180,140,255,.6); vertical-align: middle; }
 .sk-asc-btn { margin-top: 4px; background: linear-gradient(180deg, #6a4ad8, #3a2a8a); color: #fff; border-color: #a08aff; box-shadow: 0 0 10px rgba(140,110,255,.6); }
 .sk-cap { display: inline-block; margin-top: 4px; font-size: .72rem; color: #c8b890; }
 .skr-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
