@@ -445,3 +445,44 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 ## Ascend prompts (v14.93)
 - At a skill's cap, the skill page shows a purple **Ascend <skill>** strip above the area tabs (`428-ascui.js`); tapping it opens the existing ascend popup (cost, rewards, what resets).
 - The Skills grid shows one purple "ASCEND" tag on the card's top edge. The two swirl icons (287's `.sc-asc` and the spinning `.sc-ready` swirl) are gone.
+
+## Proficiency level-up flash (v14.94)
+- On a proficiency level-up, 247's live updater rewrote the perk line as raw text, and 412's chip pass only ran at the next render, so the raw sentence showed for a few frames. 247 now calls `cpPerks()` straight after the rewrite (same frame, nothing painted in between).
+- The XP chip's skill icon is now the `gi gi-sk-<skill>` sprite instead of a fresh `<img>`, so it doesn't vanish when the card is rebuilt on iPhone.
+
+## Boss Hunter rework (v14.95)
+- **Attack is a rhythm:** the Attack bar fills in 0.6 s. Tapping within 0.22 s of it filling is a perfect hit (can't miss, +8 energy); 3 perfect hits in a row land a heavy blow (x1.6). Tapping before it fills empties it ("Too early"), so spamming does almost nothing.
+- **Telegraphs:** a big BLOCK / DODGE sign over the boss (turns to "BLOCK NOW" / "DODGE NOW" in the window), an impact bar under the boss with the perfect window shown in white at its end, the ring, a coloured screen edge, the matching button pulsing, and the boss rearing back as it winds up.
+- **Counter window:** a perfect block stuns the boss for 1.6 s and lights up the abilities; the next ability used then gets its counter bonus.
+- **Loadout:** 3 abilities from 8, plus 1 Ultimate from 3, unlocked by level. Abilities: Power Strike (Atk 1), Shield Bash (Def 1), Second Wind (Health 20), Sunder (Atk 30), Rend (Str 30), Riposte (Def 45), Shatter (Atk 50), Adrenaline (Health 50). Ultimates: Earthbreaker (Atk 1), Bulwark (Def 50), Berserk (Str 50). Stone Skin cracks on a perfect block, Shatter used in a counter, or Earthbreaker; Rend's bleed ignores it.
+- **Normal is easier:** hp 420, def 35, max hit 7, telegraphs x1.3 longer, gaps x1.25. Hard 1,400 / 90 / 14 (x1.0); Nightmare 3,000 / 160 / 22 (x0.85). XP 2,500 / 6,000 / 12,000.
+- Bot test on Daniel's save, Normal: perfect play 42 s, holding Block with slow attacks 153 s (2 food), spamming Attack 2 damage in 230 s.
+- **Combat menu fits the screen:** the four cards share the space between the top bar and the nav (`bhFitHub`, main's bottom padding set to the nav while the menu shows). No scrolling.
+- Once Boss Hunter is complete, the old Boss arena is deleted (Daniel, 27 Dec).
+
+## Bird house run uses Woodworking bird houses (v14.96)
+- The Trapping bird house run (`019-ext13.js`, BIRDHOUSES) now takes 4 crafted Bird Houses (Wooden to Redwood, `bird_house_1`-`7`) + 40 seeds, instead of 4 raw logs. Trapping levels and XP unchanged (5/14/24/34/49/74/89). It picks the best tier you hold 4 of.
+- Facts checked 27 Dec (don't re-flag these as unused): Totems are in every house build step (423, 1 per 10 planks, same wood). Riddle Key opens riddle boxes. Alchemical Stone is Dark Animus fodder. Crushed Nest has been gone since 304 (drops turn into bird nests). Sleepless Demon drops are sell valuables (v14.83). Camp beds 4-6 use fox, otter and bear pelts directly.
+
+## Unlock levels at every ascension (v14.97, `429-aclevels.js`)
+- **Rule (all non-combat skills):** at AC r a skill's content is its AC0 content plus one block per star 1..r that adds content. The newest block's median unlock lands on **80**; everything older spreads evenly below it in order (virtual gap 34 levels per tier, then squeezed linearly into 1-80). Recipes keep their place around their block's median (newest block: up to 99 above, at most half a gap below). AC0 is identity: nothing at AC0 moved (snapshot: every recipe, worker rate and combat value identical; only 24 star-locked recipes now show the LOCK level instead of an old leftover value).
+- Examples. Smithing bars: AC0 Bronze 1, Ferrous 48, Gold 84 · AC1 1/34/59, Steel 80 · AC3 1/22/37/50, Blue Steel 63, Ancient 74 · AC7 Ferrous 14 ... Shadow 70 · AC17 every older tier within 1-36. Mining AC1: Ferrous 32, Gold 56, Diamond 67, Marble Quarry 80. Woodcutting AC1: Redwood 63, Pine 80.
+- Fixes the star tiers that unlocked above 99 (Void Rock 104 up to Primordial Tree 479): every tier now opens at its AC.
+- Tool/gear requirements of the current AC's tier follow the same map; older tiers' tools already need level 1.
+- Another system's LOCK on a recipe (e.g. gem-dust oil variants) still wins.
+- **Star XP scales re-derived (409 XPD_STAR):** time to 99 at AC k = AC0 time / 1.05^k for every skill (AC1 0.95, AC3 0.86, AC6 0.75, AC9 0.64, AC12 0.56, AC17 0.44), measured with the best recipe at each level (XP per unit of work), the AC's tools, the new unlock levels. Verified through the game's own level tables. Saves past AC0 keep level and progress (flag `xpfix97`, scales S.xp by new/old).
+- **Why AC1 still feels fast (Daniel, 27 Dec):** proficiency carries over. On Daniel's (older) save, Copper x4.3, Tin x5.8 XP; AC1 Mining 1 to 60 takes 1.07 h with it, 1.92 h without (same workers). The rule above is measured without proficiency, as it must not depend on a player's state. Open decision for Daniel.
+
+## Proficiency per AC (v14.98, Daniel 28 Dec)
+- **Ascending a skill wipes that skill's proficiency** (`aclProfWipe` in 429, wraps skAscend), so every AC run climbs like AC0 and the star pace (1/1.05^k) holds in play, not only on paper. One-time wipe for skills already past AC0 (flag `profwipe98`).
+- **Cap: 100 + 20 per AC** of the skill (was +10) + 10 per Transcendence (247 profMax).
+- **Gain: x(1 + 0.1 per AC)** on top of the catch-up (x1 to x5 for resources below your level) and Research Notes (x2).
+- The catch-up now measures the gap from the resource's level at this AC, not its AC0 level (400-stocktidy).
+
+## Ascension pacing pass (v14.99, Daniel 28 Dec "what about pacing at ascensions")
+- **Found:** (1) star content had XP for its old overlay level, so the new top tier at an AC was usually worse XP per work than old content (Farming x0.07, Thieving x0.11, Woodcutting x0.21: Pine 9.1 vs Redwood 42.9); progress came only from tools. (2) Dark Magic's burns were left out of the unlock rule and the pace pass (star burns up to 1.98 trillion XP; 99.6% off the curve). (3) The pace model read tool reqs from a stale cache (AC_TIERS t.req); it now reads the live ITEMS req like the game.
+- **Rule for star-recipe XP (`430-acxp.js`, ACL_XP, 898 fixed literals generated once):** XP per unit of work = the skill's own AC0 curve at the recipe's place in the full ladder (V = 80 + 34 per tier + offset); past 99 each tier is **x1.35** the one before. Locked like the freeze, re-applied after frzApply and after the ladder filler rebuilds. AC0 recipes untouched (snapshot: only star recipes' XP changed).
+- Why x1.35, not AC0's Ferrous to Gold x2.3: at high AC the tiers are ~4.6 levels apart, and x2.3 per tier outgrows the level table (x1.55 per 4.6 levels), so AC17 spent 75% of the run reaching level 26. With x1.35 every AC has about AC0's shape (time to 51 / 76 / 91: AC0 17/60/85, AC1 18/55/80, AC7 13/54/80, AC13 24/66/85, AC17 38/75/89 for Mining).
+- **Star scales (409 XPD_STAR) re-derived** on top: time to 99 = AC0 / 1.05^k for all 14 skills, 0.00% off (hours with Daniel's workers, AC tools, no proficiency: Mining 8.3 / 7.9 / 7.1 (AC3) / 5.9 (AC7) / 3.6 (AC17); Smithing 18.8 to 8.2; Dark Magic 28.8 to 12.5).
+- Newest tier is now the best XP per work at every AC (x1.14 to x1.54 over the best older recipe; Dark Magic AC1-2 x0.96/0.85 because its AC0 filler "pad" recipes are strong).
+- Saves past AC0 keep level and progress (flag `xpfix99`, from the v14.98 scales).
