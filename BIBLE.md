@@ -486,3 +486,14 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 - **Star scales (409 XPD_STAR) re-derived** on top: time to 99 = AC0 / 1.05^k for all 14 skills, 0.00% off (hours with Daniel's workers, AC tools, no proficiency: Mining 8.3 / 7.9 / 7.1 (AC3) / 5.9 (AC7) / 3.6 (AC17); Smithing 18.8 to 8.2; Dark Magic 28.8 to 12.5).
 - Newest tier is now the best XP per work at every AC (x1.14 to x1.54 over the best older recipe; Dark Magic AC1-2 x0.96/0.85 because its AC0 filler "pad" recipes are strong).
 - Saves past AC0 keep level and progress (flag `xpfix99`, from the v14.98 scales).
+
+## Hides, cloths and Effigies (v15.00, `431-hides.js`)
+- Ranged / magic armour leather and cloth by tier: Ferrous Hare-lined Leather / Fur-trimmed Wool; Gold Wolfhide / Wolf-lined Cloth; **Steel Foxhide / Fox-lined Cloth; Blue Steel Otterhide / Otter-lined Cloth; Ancient Bearhide / Bear-lined Cloth** (swapped in for Hardened Leather, Silk Bolt, Green/Blue Dragonhide, Blessed/Sacred Silk; same quantities). Locked like the freeze.
+- Wolf Pelt and Otter Pelt Crafting recipe names were swapped; fixed.
+- **Effigies** (Crafting, Materials tab): Badger 10, Fox 58, Otter 68, Wolf 80, Bear 90; 2 pelts + 1 Wool Bolt; price = 1.25 x inputs (80 / 178 / 1,098 / 488 / 4,383), which is also their Dark Animus melt value. Art borrows the pelt's until they have their own.
+- Now unused (Daniel to decide, 29 Dec): Hardened Leather, Green and Blue Dragonhide (pasture dragon roosts), Blessed and Sacred Silk. Silk Bolt is still used by the silk upgrades.
+- Star pelts: the yards stop at Primal (★7) and star pelts are Trapping ★11-17, so they can't be yard beds. Bedrooms only use Camp Beds 1-3. Placement open (Daniel).
+
+## Dark Magic crash fix (v15.01, Daniel's iPhone 30 Dec: RangeError in dmWork / alFit / alSrcRate)
+- alFit and alSrcRate read every recipe's xp and work; a burn's work (dmWork) reads alSrcRate, which re-entered alFit before its cache was set: endless recursion. Both now skip fire recipes before touching xp/work, alFit has a re-entry guard, and AL_SRC is set before it is filled. Tested: 404 fuels, 0 errors (v15.00 hangs on the same test).
+- v15.02 (31 Dec, second report from the Welcome back screen): another route through dmWork (a burn's work reads the fuel's value; a value can read a burn's work). dmWork now has a re-entry guard (returns 5 while busy). Forced-cycle test with a drop-only fuel: v15.01 overflows, v15.02 fine.
