@@ -61,7 +61,7 @@ cpPerks = function () {
     let s = bar.querySelector(".rc-nx");
     s || (bar.insertAdjacentHTML("beforeend", '<span class="rc-nx"></span>'), (s = bar.querySelector(".rc-nx")));
     s.textContent = next
-      ? "Next " + next.replace(/^Lv (\d+): /, "P$1: ").replace(/ chance of an extra item/, " extra item").replace(/ chance of bonus /, " bonus ").replace(/ chance to save materials/, " saved")
+      ? next.replace(/^Lv (\d+): /, "P$1: ").replace(/ chance of an extra item/, " extra").replace(/ extra item/, " extra").replace(/ chance of bonus /, " bonus ").replace(/ chance to save materials/, " saved").replace(/^(P\d+): (\w+): /, "$1 $2: ")
       : "";
   }
   el.dataset.cp = el.innerHTML.length + "";
@@ -80,7 +80,7 @@ cpPerks = function () {
 .rc2 .rp-i{flex:none;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center}
 .rc2 .rp-i svg,.rc2 .rp-i img{width:16px;height:16px;object-fit:contain}
 .fview .pf-box .pf-bar{position:relative;height:14px;border-radius:7px}
-.fview .pf-bar .rc-nx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff;white-space:nowrap;overflow:hidden;text-shadow:0 1px 2px #000,0 0 3px #000;pointer-events:none}
+.fview .pf-bar .rc-nx{position:absolute;inset:0;display:block;text-align:center;text-overflow:ellipsis;padding:0 4px;font-size:.6rem;color:#fff;white-space:nowrap;overflow:hidden;text-shadow:0 1px 2px #000,0 0 3px #000;pointer-events:none}
 .fview .fres-below{padding:6px!important}
 .fview .fres-below>h3{display:none}
 .fview .fres-below .fr-list{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px 5px!important}

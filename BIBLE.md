@@ -562,3 +562,12 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 - Brewing rebuilt the layered way: art/f/brew3/ (24 files, 1.8 MB). Brewer stirs the cauldron (2 frames). Apothecary cabinet on the right wall, 18 tier materials. Fence's Ledger: 1 writing desk with ledger, 2 + scales, coins and a strongbox under the desk, 3 + coin sack and a crate of bottles (stage 3 = stage 2 desk plus the new floor items, so the desk stays the same size). brew2 deleted.
 - hf/roombuild.py builds any room from room.json (featZone single zone; feature pixels over the cabinet kept only where they are solid AND have real texture change, so candle glow etc. never smears over the cabinet). hf/dl.py downloads finished jobs by index.
 - Still pasted (SCENE3): cooking only. Worker-only rooms still using pasted workers: smithing, dark magic, spellcraft, carpentry.
+
+## v15.14 (1 Jan) UI tidy
+- 437-tidy.js: views outside the page groups (Challenges, World boss, ...) now use the flat page header like the rest of the menu (was a boxed header with the title pushed right). World boss HP bar restyled to the framed red boss bar. Riddle Box "Swap step" cost no longer wraps over three lines.
+- 45 icons had slivers of a neighbouring sheet drawing at their edge (e.g. the Market money bag); cleaned.
+- More menu: "! In progress" -> "In progress".
+- Proficiency bar label shortened ("P50 Master: 20% extra") and no longer spills past the bar.
+- Cooking: the Ration pot panel moved below the kitchen scene (it sat above the skill header).
+- Not changed (ask first): combat skill pages still use the older boxed header with a Guide button.
+- ART_PLAN P9 detail: weapons bank plan + prompts queued in hf/bank/queue.json.

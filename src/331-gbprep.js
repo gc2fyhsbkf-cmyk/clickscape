@@ -345,7 +345,11 @@ function gbLobbyHTML() {
     try {
       if ("cooking" === UI.skill)
         return (
-          `<div class="panel rp-panel">${rpHTML()}<small class="muted">Rations pack into one adventure-sack slot each.</small></div>` + h
+          (() => {
+            const rp = `<div class="panel rp-panel">${rpHTML()}<small class="muted">Rations pack into one adventure-sack slot each.</small></div>`,
+              i = h.search(/<div class="fbar/);
+            return i > 0 ? h.slice(0, i) + rp + h.slice(i) : h + rp;
+          })()
         );
     } catch (e) {}
     return h;

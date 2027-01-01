@@ -126,7 +126,7 @@ viewClue = ((a) =>
     const e = a();
     if (!S.clues.active) return e;
     const n = clueSwapCost(),
-      o = `<div class="panel"><h3>Stuck?</h3><p class="muted small">Swap this step for a different one, or throw the clue away so you can read another.</p>\n    <div class="row-btns"><button class="btn" data-act="clueswap" data-afford="${n}">🔁 Swap step · 🪙${fmt(n)}</button><button class="btn danger" data-act="cluedrop">🗑️ Destroy clue</button></div></div>`,
+      o = `<div class="panel"><h3>Stuck?</h3><p class="muted small">Swap this step for a different one, or throw the clue away so you can read another.</p>\n    <div class="row-btns"><button class="btn" data-act="clueswap" data-afford="${n}">🔁 Swap step <span class="nowrap-cost">🪙${fmt(n)}</span></button><button class="btn danger" data-act="cluedrop">🗑️ Destroy clue</button></div></div>`,
       s = e.match(/<div class="panel"><h3>(Clues in your bank|Completed)/);
     return s ? e.slice(0, s.index) + o + e.slice(s.index) : e + o;
   })(viewClue);

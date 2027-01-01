@@ -422,4 +422,5 @@
 434-bhart.js
 435-bhui.js
 436-fieldpaint.js
+437-tidy.js
 398-ext143.js
