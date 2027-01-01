@@ -82,7 +82,7 @@ load = ((o) => function () { const r = o.apply(this, arguments); ccReopen(); ret
 // levels above, up to ×5), so old resources reach their XP-bonus and extra-item perks quickly instead of being dead weight.
 profCarry = function (a) {
   try {
-    const sk = STATIONS[a.st]?.skill, d = (LV[sk] || 1) - (a._L != null && a._L < 9999 ? a._L : a.lvl || 1);
+    const sk = STATIONS[a.st]?.skill, d = (LV[sk] || 1) - (a.lvl != null && a.lvl < 9999 ? a.lvl : a._L || 1); // v14.98: its level at this AC
     return Math.min(5, 1 + Math.max(0, d) / 15);
   } catch (e) { return 1; }
 };

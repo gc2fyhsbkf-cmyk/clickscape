@@ -312,7 +312,6 @@ function achContext() {
     total: totalLevel(),
     clogPct: clogStats().pct,
     owns: (t) => [...e].some((e) => ITEMS[e] && t(ITEMS[e])),
-    fullBarrows: !!M.set && BARROWS.some((e) => e.id === M.set),
   };
 }
 function achPoints() {
@@ -355,7 +354,6 @@ const CLOG = [];
       cat: "Other",
       items: uniq(MONSTERS.filter((e) => "overworld" === e.area && !e.boss).flatMap(rareOf)),
     }),
-    CLOG.push({ id: "crypt", name: "Barrows chests", icon: "⚱️", cat: "Minigames", items: BARROWS_PIECES }),
     Object.keys(CLUE_UNIQUES).forEach((e) =>
       CLOG.push({ id: "clue_" + e, name: CLUE_TIERS[e].name + " clues", icon: "📜", cat: "Clues", items: CLUE_UNIQUES[e] }),
     ),
@@ -521,30 +519,6 @@ function monsterExtras(e) {
   }
   const a = activeSeason();
   return (a && rnd() < 1 / 30 && (add(a.token, 1), t.push(ITEMS[a.token].name)), t);
-}
-function barrowsKill(e) {
-  const t = S.crypt;
-  if ((t.killed.includes(e.crypt) || t.killed.push(e.crypt), t.killed.length >= BARROWS.length)) {
-    ((t.killed = []), (t.chests = (t.chests || 0) + 1), track("crypt", "*", 1));
-    const e = [],
-      n = randInt(2e3, 9e3);
-    (gainCoins(n), e.push("🪙" + fmt(n)));
-    const a = pickWeighted([
-        ["bluesteel_bolts", 50],
-        ["ancientmetal_bolts", 30],
-        ["volcanic_bolts", 20],
-      ]),
-      o = randInt(20, 80);
-    if ((add(a, o), e.push(`${o} × ${ITEMS[a].name}`), rnd() < (1 / 12) * M.luck)) {
-      const t = BARROWS_PIECES[randInt(0, BARROWS_PIECES.length - 1)];
-      (rareGet(t, 1, "drop"), logItem(t, 1), e.push(ITEMS[t].name));
-    }
-    rnd() < 1 / 30 && (add("clue_hard", 1), e.push("Clue scroll (hard)"));
-    const s = `⚱️ Barrows chest: ${e.join(", ")} (${t.chests} chests)`;
-    OFF ? OFFLOG.push(s) : (toast(s, "rare", 6e3), SFX.play("rare"));
-  }
-  const n = BARROWS.find((e) => !t.killed.includes(e.id));
-  ((S.combat.mon = "crypt_" + (n || BARROWS[0]).id), (UI.force = !0));
 }
 let LAST_FAIL = 0,
   LAST_LOOT = "";
@@ -796,7 +770,6 @@ const SOURCES = {};
     ROGUE.forEach(([e]) => addS(e, "Thieving: rare find while stealing")),
     GRACEFUL.forEach(([e, , , , t]) => addS(e, `Agility: ${t} marks of grace`)),
     Object.entries(CLUE_UNIQUES).forEach(([e, t]) => t.forEach((t) => addS(t, `Clue scroll reward (${e})`))),
-    BARROWS_PIECES.forEach((e) => addS(e, "Barrows chest")),
     STAR_SHOP.forEach(([e, t]) => addS(e, `Star shop: ${t} stardust`)),
     SEASONS.forEach((e) => e.shop.forEach(([t, n]) => addS(t, `${e.name} event: ${n} ${ITEMS[e.token].name.toLowerCase()}s`))),
     DIGSITES.forEach((e) => e.arts.forEach(([t]) => addS(t, `Archaeology: ${e.name} (${e.lvl})`))),

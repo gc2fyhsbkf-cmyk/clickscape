@@ -25,7 +25,22 @@ function g2HouseOk(n) {
     return !1;
   }
 }
+// v14.80: which items a recipe can make at your level, built once a draw (eqMakeable walks every recipe each call: far too slow here)
+var G2_MK = null,
+  G2_MKT = 0;
+function g2Makeable() {
+  if (G2_MK && Date.now() - G2_MKT < 10000) return G2_MK;
+  const m = new Set();
+  (G2_MK = m), (G2_MKT = Date.now());
+  for (const a of Object.values(ACTIONS)) {
+    if (!a || a.retired || !a.out || !(a.lvl < 9999)) continue;
+    if ((LV[STATIONS[a.st]?.skill] || 1) < a.lvl) continue;
+    for (const id in a.out) m.add(id);
+  }
+  return m;
+}
 function g2Extra() {
+  const MK = g2Makeable();
   const P = [],
     med = g2Median();
   // houses: behind the best house while their skills are about as high, or never built while their skills are past 15
@@ -51,10 +66,29 @@ function g2Extra() {
       let due = 0;
       for (let i = cur + 1; i < T.length; i++) {
         const r = (T[i]._req || T[i].req || {})[sk] || 1;
-        if (r <= (LV[sk] || 1) && !(T[i]._star > rankOf(sk))) due++;
+        // v14.80: only a tier whose tool you have or can make today (a shed needs 40 of them)
+        if (r <= (LV[sk] || 1) && !(T[i]._star > rankOf(sk)) && (have(T[i].id) || MK.has(T[i].id))) due++;
         else break;
       }
       due && P.push({ k: "shed", id: sk, n: cur + 1, lag: due });
+    }
+  } catch (e) {}
+  // your own tool: behind the best you can make or own (first the bronze rings: your tool under your crew's)
+  try {
+    for (const slot of Object.keys(TOOL_LADDER)) {
+      const sk = eqSkOf(slot);
+      if (!sk) continue;
+      const cur = S.equip?.[slot];
+      let b = null;
+      for (const t of TOOL_LADDER[slot] || []) t && reqOk(t.req) && (have(t.id) || MK.has(t.id)) && (!b || toolRank(t.id) > toolRank(b)) && (b = t.id);
+      if (!b || (cur && toolRank(cur) >= toolRank(b))) continue;
+      let crew = 0;
+      try {
+        crew = ITEMS[uxCrewTool(sk)]?.tier || 0;
+      } catch (e) {}
+      const mine = cur ? ITEMS[cur]?.tier || 0 : -1,
+        lag = (cur ? toolRank(b) - toolRank(cur) : 2) + (crew > mine ? 1 : 0);
+      P.push({ k: "equip", id: b, sk: sk, slot: slot, lag: lag, urgent: !cur });
     }
   } catch (e) {}
   // skills well under the rest
@@ -88,7 +122,7 @@ chDraw = function () {
     onBoard = X.list.map((c) => [c.k, c.sk || c.id]);
   let pool = [];
   try {
-    pool = chPool().filter((c) => !["shed", "level"].includes(c.k)); // sheds and levels come from g2Extra now
+    pool = chPool().filter((c) => !["shed", "level", "equip"].includes(c.k)); // sheds, levels and tools come from g2Extra now
   } catch (e) {}
   for (const c of g2Extra()) pool.push(c);
   pool = pool.filter((c) => !seen[g2Key(c)] && !X.list.some((x) => g2Key(x) === g2Key(c)));

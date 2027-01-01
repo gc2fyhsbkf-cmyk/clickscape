@@ -3,9 +3,6 @@ const BATT_BUFF = 0.25,
   BATT_TAP = 6,
   BATT_HOLD = 60,
   BATT_HOLD_FULL = 60;
-try {
-  ESTATE.push(["capacitor", "🔋", "Capacitor", "Skill batteries hold +5 minutes", 12]);
-} catch (t) {}
 const battCap = () => 3600 + 300 * ("function" == typeof estateLvl ? estateLvl("capacitor") : 0),
   battNow = () => SIMNOW || Date.now(),
   battOf = (t) => ((S.batt ||= {})[t] ||= { e: 0, hold: 0 }),

@@ -256,7 +256,7 @@ function fieldHTML(st) {
     open ? (lastOpen = Math.max(lastOpen, x + 6)) : (fogX = Math.min(fogX, x - 7));
     const [img, filt] =
         F.art[a.id] || (F.deepArt ? [F.deepArt[i % F.deepArt.length], `hue-rotate(${(47 * i) % 360}deg) saturate(1.4)`] : []),
-      lvTxt = a._lock ? `★${a._s}` : `Lv ${a.lvl}`,
+      lvTxt = a._lock ? `★${a._s}` : /^hx_[gf]_/.test(a.id) ? "House trophy" : `Lv ${a.lvl}`,
       pic = F.ripple
         ? `<span class="frip">${itemIcon(Object.keys(a.out || {})[0] || a.icon)}</span>`
         : `<img src="${artURL(`art/f/${st}/${img}.webp`)}" style="${filt ? `filter:${filt}` : ""}" alt="">`;

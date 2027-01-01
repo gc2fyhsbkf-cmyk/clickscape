@@ -188,30 +188,7 @@ const PLANKS = [
   (PETS.beaver2 = { name: "Woody", icon: "🦫", st: "workbench", chance: 1 / 3e3, desc: "+10% Construction speed" }));
 const ROOM_PLANK = (e) => PLANKS[Math.min(PLANKS.length - 1, Math.floor(e / 2))],
   roomNeeds = (e) => ({ con: 1 + 9 * e, plank: ROOM_PLANK(e)[0], n: 10 * (e + 1) });
-((buyRoom = ((e) =>
-  function (a) {
-    const t = room(a);
-    if (t >= HOUSE.find((e) => e.id === a).max) return;
-    const o = roomNeeds(t);
-    if (LV.construction < o.con) return toast(`🔨 You need Construction level ${o.con} to build that.`, "warn");
-    if (have(o.plank) < o.n) return toast(`🔨 You need ${o.n} × ${ITEMS[o.plank].name} (have ${fmt(have(o.plank))}).`, "warn");
-    const i = S.coins;
-    (e(a),
-      room(a) > t ? (remove(o.plank, o.n), gainXP("construction", o.n * PLANKS.find((e) => e[0] === o.plank)[4] * 10)) : (S.coins = i));
-  })(buyRoom)),
-  (viewHouse = ((e) =>
-    function () {
-      return e()
-        .replace(/data-act="house" data-id="(\w+)"([^>]*)>🪙([^<]*)</g, (e, a, t, n) => {
-          const o = roomNeeds(room(a));
-          return `data-act="house" data-id="${a}"${t}>🪙${n}<small class="${LV.construction >= o.con && have(o.plank) >= o.n ? "" : "cb-red"}">${o.n} ${ITEMS[o.plank].name.toLowerCase()}s · Con ${o.con}</small><`;
-        })
-        .replace(
-          "Build and upgrade rooms with coins.",
-          "Build and upgrade rooms with coins, planks (Construction → Sawmill) and Construction levels. Building gives Construction XP.",
-        );
-    })(viewHouse)),
-  addSkill("hunter", "Hunter", "🦊", "#6a5a2a"),
+(addSkill("hunter", "Hunter", "🦊", "#6a5a2a"),
   addStation(
     "hunt",
     { skill: "hunter", name: "Hunting grounds", verb: "Hunt", worker: "Tracker", wicon: "🧑‍🌾", wbase: 35, upg: "Tracker's" },
@@ -701,7 +678,6 @@ const REV = [
     { attack: 80, strength: 90 },
     { kind: "scythe2", tint: "#c8c8d8", twoHanded: !0, spd: 1, multiHit: !0, value: 15e7 },
   ),
-  gear("crimson_rapier", "Ghrazi rapier", "weapon", [94, 89, 0], { attack: 80 }, { kind: "sword", tint: "#c81a2a", spd: 0.9, value: 3e7 }),
   gear(
     "crimsonstaff_staff",
     "Sanguinesti staff",
@@ -733,101 +709,9 @@ const REV = [
     [0, 0, 95],
     { defence: 75 },
     { kind: "platelegs", tint: "#e8d8a0", reduce: 0.02, value: 2e7 },
-  ),
-  (PETS.lil_zik = { name: "Lil' Zik", icon: "🕷️", st: "combat", chance: 0, desc: "+3% combat max hit (ToB pet)" }));
-const RAID_TOB = [
-  "bloodhall_matron",
-  "bloodhall_rotbelly",
-  "bloodhall_nylspider",
-  "bloodhall_soulweaver",
-  "bloodhall_blightwing",
-  "bloodhall_vexra",
-];
-[
-  ["bloodhall_matron", "The Maiden of Sugadinti", "🩸", 540, 500, 350, 200, 34, 3, "magic"],
-  ["bloodhall_rotbelly", "Pestilent Bloat", "🧟", 420, 400, 300, 100, 30, 2.4, "melee"],
-  ["bloodhall_nylspider", "Nylocas Vasilias", "🕷️", 800, 500, 340, 220, 32, 2.4, "ranged"],
-  ["bloodhall_soulweaver", "Sotetseg", "🦂", 995, 600, 380, 250, 38, 3, "melee"],
-  ["bloodhall_blightwing", "Xarpus", "🦗", 960, 550, 360, 250, 36, 3, "ranged"],
-  ["bloodhall_vexra", "Verzik Vitur", "🕸️", 1520, 1400, 450, 250, 46, 3, "magic"],
-].forEach(([e, a, t, n, o, i, r, s, c, l], d) =>
-  MON({
-    id: e,
-    name: a,
-    icon: t,
-    lvl: n,
-    hp: o,
-    atk: i,
-    def: r,
-    mh: s,
-    spd: c,
-    weak: l,
-    area: "raids",
-    raid: "bloodhall",
-    order: d,
-    boss: "bloodhall_vexra" === e,
-    minCombat: 110,
-    drops: [],
-  }),
-);
-const TOB_UNIQUES = [
-    ["avernic_defender", 8],
-    ["crimson_rapier", 2],
-    ["crimsonstaff_staff", 2],
-    ["arbiter_faceguard", 2],
-    ["arbiter_chestguard", 2],
-    ["arbiter_legguards", 2],
-    ["scythe_of_pain", 1],
-  ],
-  TOB_COMMON = [
-    ["coins", 3e4, 1e5],
-    ["blood_glyphstone", 100, 400],
-    ["death_glyphstone", 200, 600],
-    ["volcanic_bar", 8, 20],
-    ["dragon_bones", 8, 20],
-    ["cut_bloodstone", 2, 5],
-  ];
-((raidKill = ((e) =>
-  function (a) {
-    if ("bloodhall" !== a.raid) return e(a);
-    const t = (S.raids ||= {});
-    if ("bloodhall_vexra" !== a.id) return ((S.combat.mon = RAID_TOB[a.order + 1]), void (UI.force = !0));
-    ((t.bloodhall = (t.bloodhall || 0) + 1), track("raid", "bloodhall", 1));
-    const n = [];
-    if (rnd() < (1 / 9) * M.luck) {
-      const e = pickWeighted(TOB_UNIQUES);
-      (rareGet(e, 1, "drop"),
-        logItem(e, 1),
-        n.push("💜 " + ITEMS[e].name),
-        (t.tobPurples = (t.tobPurples || 0) + 1),
-        rnd() < 1 / 65 && givePet("lil_zik"));
-    } else
-      for (let e = 0; e < 2; e++) {
-        const [e, a, t] = TOB_COMMON[randInt(0, TOB_COMMON.length - 1)];
-        if ("coins" === e) {
-          const e = randInt(a, t);
-          (gainCoins(e), n.push("🪙" + fmt(e)));
-        } else {
-          const o = randInt(a, t);
-          (add(e, o), n.push(`${o} × ${ITEMS[e].name}`));
-        }
-      }
-    rnd() < 0.1 && (add("clue_elite", 1), n.push("Clue scroll (elite)"));
-    const o = `🩸 Theatre of Blood complete (${t.bloodhall}): ${n.join(", ")}`;
-    (OFF ? OFFLOG.push(o) : (toast(o, n[0]?.startsWith("💜") ? "pet" : "rare", 7e3), SFX.play(n[0]?.startsWith("💜") ? "pet" : "clue")),
-      (S.combat.mon = RAID_TOB[0]),
-      (UI.force = !0));
-  })(raidKill)),
-  (raidPanel = ((e) =>
-    function () {
-      const a = S.raids || {},
-        t = curMon(),
-        n = "bloodhall" === t.raid ? t.order : -1;
-      return (
-        e() +
-        `<div class="panel"><h3>🩸 Theatre of Blood <small class="muted">· ${fmt(a.bloodhall || 0)} completions · ${fmt(a.tobPurples || 0)} purples</small></h3>\n    <div class="chips">${RAID_TOB.map((e, a) => `<span class="chip ${a < n ? "on" : ""}">${MONSTER_BY_ID[e].icon} ${MONSTER_BY_ID[e].name.replace(/^The /, "").split(" ")[0]}${a < n ? " ✔" : ""}</span>`).join("")}</div>\n    <p class="muted small">Six rooms ending with Verzik Vitur. 1/9 purple chance: Avernic defender hilt, Ghrazi rapier, Sanguinesti staff (heals you), Justiciar armour or the Scythe of vitur (hits up to 3 times). Requires combat level 110.</p>\n    <button class="btn big" data-act="bloodhall-start">${S.combat.fighting && "bloodhall" === t.raid ? "Raid in progress…" : "Enter the Theatre"}</button></div>`
-      );
-    })(raidPanel)),
+  ));
+// v14.84: Theatre of Blood deleted (cut in v14.55).
+(
   (playerAttack = ((e) =>
     function (a, t, n, o) {
       const i = S.combat,
@@ -1026,8 +910,7 @@ const TOB_UNIQUES = [
         (SOURCES[e] ||= []).push(a);
       },
       page = (e, a, t, n, o) => CLOG.push({ id: e, name: a, icon: t, cat: n, items: o });
-    (page("bloodhall", "Theatre of Blood", "🩸", "Raids", [...TOB_UNIQUES.map((e) => e[0]), "pet:lil_zik"]),
-      page("badlands", "Wilderness", "☠️", "Wilderness", [
+    (page("badlands", "Wilderness", "☠️", "Wilderness", [
         "craws_bow",
         "viggoras_chainmace",
         "thammarons_sceptre",
@@ -1075,7 +958,6 @@ const TOB_UNIQUES = [
           ),
         ),
       ),
-      TOB_UNIQUES.forEach(([e]) => addS(e, "Theatre of Blood (raid purple)")),
       addS("spirit_essence", "Mining → Essence mine, General store"),
       addS("revenant_ether", "Revenants (Wilderness)"),
       IMPS.forEach(([e]) => addS(e + "_nestling_jar", "Hunter: catch implings · open for loot")),
@@ -1083,7 +965,6 @@ const TOB_UNIQUES = [
       ach("rc_50", "Rune Mysteries", "Reach Runecrafting 50", "🌀", (e) => e.LV.spellcraft >= 50, 10),
       ach("con_50", "Handyman", "Reach Construction 50", "🔨", (e) => e.LV.construction >= 50, 10),
       ach("hunt_50", "Big Game", "Reach Hunter 50", "🦊", (e) => e.LV.hunter >= 50, 10),
-      ach("bloodhall_1", "Bloodied", "Complete the Theatre of Blood", "🩸", (e) => (e.S.raids?.bloodhall || 0) >= 1, 25),
       ach(
         "wild_boss",
         "Wilderness Warlord",
@@ -1118,12 +999,6 @@ document.addEventListener(
       n = S.bosshunter;
     let o = !0;
     switch (t.act) {
-      case "bloodhall-start": {
-        const e = curMon();
-        if (S.combat.fighting && "bloodhall" === e.raid) break;
-        (S.combat.fighting && retreat(), (S.combat.mon = RAID_TOB[0]), startFight());
-        break;
-      }
       case "slblock":
         if (n.points < 100) {
           toast("You need 100 Slayer points.", "warn");

@@ -253,7 +253,7 @@ function viewCombat() {
           l = canFight(e),
           i = monReqs(e),
           o = onTask(e),
-          c = e.crypt && S.crypt.killed.includes(e.crypt);
+          c = !1;
         return `<button class="act-row ${e.id === a.mon ? "on" : ""} ${l ? "locked" : ""}" data-act="mon" data-id="${e.id}">\n      <span class="ar-icon emo-big" style="${monFilter(e)}">${e.icon}</span>\n      <span class="ar-main"><b>${e.name}${e.boss ? " 👑" : ""}${o ? ' <span class="pill">TASK</span>' : ""}${c ? " ✔" : ""}</b><small><span class="cb-${n}">level-${e.lvl}</span> · ${hpD(e.hp)} HP · max hit ${hpD(enemyMaxHit(e))}${S.kills[e.id] ? ` · ${fmt(S.kills[e.id])} kills` : ""}</small>\n        ${i.length ? `<small class="reqs ${l ? "bad" : ""}">${l ? "🔒 " : ""}${i.join(" · ")}</small>` : ""}</span>\n      <span class="ar-have small">${e.drops
           .filter((a) => a[1] <= 0.02 && !a[0].startsWith("pet"))
           .slice(-3)
@@ -281,12 +281,7 @@ function viewCombat() {
       .join(
         "",
       )}</div>\n      <p class="muted small">Kill a god's followers to build kill count. Entering a general's chamber costs ${GWD_KC} KC; you stay inside until you retreat or die. Kree'arra flies, so bring Ranged or Magic. Nex needs a Frozen key, made from the four key pieces the generals drop.</p></div>`;
-  else if ("raids" === s) d = raidPanel();
   else if ("rift" === s) d = riftPanel();
-  else if ("minigames" === s) {
-    const s = S.crypt;
-    d = `<div class="panel"><h3>⚱️ Barrows <small class="muted">· ${fmt(s.chests || 0)} chests opened</small></h3>\n      <div class="chips">${BARROWS.map((a) => `<span class="chip ${s.killed.includes(a.id) ? "on" : ""}"><span style="${monFilter(MONSTER_BY_ID["crypt_" + a.id])}">${a.icon}</span> ${a.name.split(" ")[0]}${s.killed.includes(a.id) ? " ✔" : ""}</span>`).join("")}</div>\n      <p class="muted small">Defeat all six brothers to open the chest: coins, bolts, a 1/12 chance of a Barrows piece and sometimes a hard clue. You move to the next brother automatically. Full sets grant their famous effects.</p>\n      <button class="btn big" data-act="crypt-run">${a.fighting && e.crypt ? "Run in progress…" : "Start Barrows run"}</button></div>`;
-  }
   const r = M.spec,
     p = (a.fighting && a.sup ? "Superior " : "") + e.name,
     m = ITEMS[S.equip.weapon]?.ammo
@@ -431,7 +426,6 @@ function itemDesc(a) {
             .join(", ") +
           ` for ${POT_SECONDS / 60} min of fighting`,
       ),
-    a.set && BARROWS.find((e) => e.id === a.set) && e.push(`⚱️ Set effect (all 4 pieces): ${BARROWS.find((e) => e.id === a.set).eff}`),
     "graceful" === a.set && e.push("🪶 +2% worker speed per piece worn (+20% for the full set)"),
     "rogue" === a.set && e.push("🦹 +15% thieving loot per piece; full set doubles loot"),
     a.cosmetic && e.push("✨ Rare cosmetic"),
@@ -759,7 +753,7 @@ function viewSettings() {
 function viewHelp() {
   return (
     subHead("❓ How to play") +
-    `<div class="panel small help">\n    <p>⛏️ <b>Tap</b> a skill's stage to gather or craft. Every skill has a 📖 <b>Guide</b> showing what unlocks at each level and where items come from.</p>\n    <p>👷 <b>Hire workers</b>. They keep producing while the app is closed (8h cap, upgradable). Agility and graceful make all of them faster.</p>\n    <p>⭐ Buy <b>Upgrades</b>, catch wandering 🧞 random events, complete 📅 <b>challenges</b> and 🏆 <b>achievements</b> for permanent bonuses.</p>\n    <p>⚔️ Fight with <b>melee, ranged or magic</b>: your weapon decides. Bows need arrows (Fletching), staves cast spells. Set up food and up to 3 potions to auto-use.</p>\n    <p>🧪 <b>Herblore</b>: herb + secondary + vial of water. Grow herbs, buy vials and eyes of newt, and loot the rest.</p>\n    <p>🧵 <b>Crafting</b>: tan cowhide, cut gems, make jewellery, dragonhide and mystic robes (silk from the silk stall).</p>\n    <p>🦹 <b>Thieving</b> and 🏃 <b>Agility</b>: steal for coins, seeds and clues; run rooftops (tap in the green zone) for marks of grace.</p>\n    <p>💀 <b>Slayer</b> tasks, ⚔️ <b>God Wars</b> kill count, ⚱️ <b>Barrows</b> runs and 👑 bosses all feed your 📒 <b>collection log</b>.</p>\n    <p>📜 <b>Clue scrolls</b> drop everywhere: solve riddles, kill a monster or gather something, then open the casket.</p>\n    <p>📈 The <b>Grand Exchange</b> drifts every 10 minutes: buy low, sell high.</p>\n    <p>🌀 <b>Ascend</b> (needs total level ${ascReqTotal()}, rising each time) for Ancient Runes, essence perks, ascension loot and higher level caps. The 🌌 Rift opens after your first ascension.</p><p>🏠 Spend coins on your <b>house</b>, the wishing well and guild investments.</p><p> Pets, logs, achievements and museum bonuses are kept.</p>\n    <p class="muted">A fan-made idle game inspired by classic MMO skilling. Not affiliated with any game company.</p></div>`
+    `<div class="panel small help">\n    <p>⛏️ <b>Tap</b> a skill's stage to gather or craft. Every skill has a 📖 <b>Guide</b> showing what unlocks at each level and where items come from.</p>\n    <p>👷 <b>Hire workers</b>. They keep producing while the app is closed (8h cap, upgradable). Agility and graceful make all of them faster.</p>\n    <p>⭐ Buy <b>Upgrades</b>, catch wandering 🧞 random events, complete 📅 <b>challenges</b> and 🏆 <b>achievements</b> for permanent bonuses.</p>\n    <p>⚔️ Fight with <b>melee, ranged or magic</b>: your weapon decides. Bows need arrows (Fletching), staves cast spells. Set up food and up to 3 potions to auto-use.</p>\n    <p>🧪 <b>Herblore</b>: herb + secondary + vial of water. Grow herbs, buy vials and eyes of newt, and loot the rest.</p>\n    <p>🧵 <b>Crafting</b>: tan cowhide, cut gems, make jewellery, dragonhide and mystic robes (silk from the silk stall).</p>\n    <p>🦹 <b>Thieving</b> and 🏃 <b>Agility</b>: steal for coins, seeds and clues; run rooftops (tap in the green zone) for marks of grace.</p>\n    <p>💀 <b>Slayer</b> tasks and 👑 bosses feed your 📒 <b>collection log</b>.</p>\n    <p>📜 <b>Clue scrolls</b> drop everywhere: solve riddles, kill a monster or gather something, then open the casket.</p>\n    <p>📈 The <b>Grand Exchange</b> drifts every 10 minutes: buy low, sell high.</p>\n    <p>🌀 <b>Ascend</b> (needs total level ${ascReqTotal()}, rising each time) for Ancient Runes, essence perks, ascension loot and higher level caps. The 🌌 Rift opens after your first ascension.</p><p> Pets, logs, achievements and museum bonuses are kept.</p>\n    <p class="muted">A fan-made idle game inspired by classic MMO skilling. Not affiliated with any game company.</p></div>`
   );
 }
 function openLampPicker() {
@@ -856,7 +850,6 @@ function boot3() {
           Object.keys(S.bank)
             .filter((a) => ITEMS[a].potion || ITEMS[a].ammo)
             .join() +
-          S.crypt.killed.join() +
           M.set
         : "skills" === a
           ? baseSig() +
@@ -1020,11 +1013,6 @@ function boot3() {
       case "ammo":
         ((S.combat.ammo = n), recalc(), (UI.force = !0));
         break;
-      case "crypt-run": {
-        const a = BARROWS.find((a) => !S.crypt.killed.includes(a.id)) || BARROWS[0];
-        (S.combat.fighting && retreat(), (S.combat.mon = "crypt_" + a.id), startFight(), (UI.force = !0));
-        break;
-      }
       case "grace": {
         const a = GRACEFUL.find((a) => a[0] === n);
         if (have("mark_of_grace") < a[4]) {

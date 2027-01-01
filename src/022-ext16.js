@@ -455,10 +455,8 @@ function rebrand(e) {
     UPGRADES.forEach((e) => fix(e)),
     ACHIEVEMENTS.forEach((e) => fix(e)),
     AREAS.forEach((e) => (e[1] = rebrand(e[1]))),
-    Object.values(RUNS).forEach((e) => fix(e)),
     RELICS.flat().forEach((e) => fix(e)),
     CHALLENGES.forEach((e) => fix(e)),
-    HOUSE.forEach((e) => fix(e)),
     TRANS_PERKS.forEach((e) => fix(e)),
     OMENS.forEach((e) => fix(e)));
   for (const e in SOURCES) SOURCES[e] = SOURCES[e].map(rebrand);

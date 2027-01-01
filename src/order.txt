@@ -3,10 +3,8 @@
 003-data4.js
 004-icons.js
 005-game.js
-006-004a-idmig.js
 007-systems.js
 008-ui3.js
-009-savefix.js
 010-ext4.js
 011-ext5.js
 012-ext6.js
@@ -44,7 +42,6 @@
 044-ext38.js
 045-ext39.js
 046-ext40.js
-047-ext41.js
 048-ext42.js
 049-ext43.js
 050-ext44.js
@@ -108,7 +105,6 @@
 108-ext100.js
 109-ext101.js
 110-ext102.js
-111-ext103.js
 112-ext104.js
 113-ext105.js
 114-ext106.js
@@ -294,7 +290,6 @@
 293-crewtidy.js
 294-economy.js
 295-challenges.js
-296-house.js
 297-features.js
 298-alchbank.js
 299-chance.js
@@ -311,10 +306,6 @@
 310-gearart.js
 311-cbpace.js
 312-recipes.js
-313-garrison.js
-314-expeditions.js
-315-links.js
-316-reclaim.js
 317-artpass.js
 318-paactor.js
 319-demonbones.js
@@ -356,7 +347,6 @@
 355-vilphone.js
 356-roomphone.js
 357-thieve2.js
-358-workxp.js
 359-trapcow.js
 360-chance2.js
 361-gbreqs.js
@@ -369,7 +359,6 @@
 368-setreq.js
 369-actune.js
 370-rangetiers.js
-371-starxp.js
 372-goats.js
 373-ascfix.js
 374-fixes14.js
@@ -418,4 +407,19 @@
 418-goals2.js
 419-cleanup.js
 420-v75.js
+422-prices.js
+423-v82.js
+424-v83.js
+425-freeze.js
+426-touchfix.js
+427-bosshunt.js
+428-ascui.js
+429-aclevels.js
+430-acxp.js
+431-hides.js
+432-hfart.js
+433-names.js
+434-bhart.js
+435-bhui.js
+436-fieldpaint.js
 398-ext143.js

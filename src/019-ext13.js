@@ -62,7 +62,6 @@ function rollBounties() {
         "minigames" !== e.area &&
         (e.minCombat || 0) <= a,
     ),
-    o = ["chambers", "bloodhall", "sunvault", "gauntlet", "caves", "ba", "pc"].filter((e) => "pc" !== e),
     r = SKILL_ORDER.filter((e) => !["health"].includes(e)),
     i = [
       () => {
@@ -77,17 +76,6 @@ function rollBounties() {
       () => {
         const t = s[randInt(0, s.length - 1)];
         return { type: "kill", key: t.id, n: 10 + 5 * e, base: S.kills[t.id] || 0, txt: (e) => `Kill ${e} × ${t.name}` };
-      },
-      () => {
-        const t = o[randInt(0, o.length - 1)];
-        return {
-          type: "raid",
-          key: t,
-          n: 2 + Math.floor(e / 2),
-          base: S.raids?.[t] || 0,
-          txt: (e) =>
-            `Complete ${e} × ${{ chambers: "Chambers of Xeric", bloodhall: "Theatre of Blood", sunvault: "Tombs of Amascut", gauntlet: "Gauntlet", caves: "Fight Caves", ba: "Barbarian Assault" }[t]}`,
-        };
       },
       () => ({
         type: "clue",
@@ -210,19 +198,20 @@ const transCost = () => transCostCalc();
       );
     })(viewTranscend)));
 const BIRDHOUSES = [
-    ["logs", "Bird house", 5, 280],
-    ["oak_logs", "Oak bird house", 14, 420],
-    ["willow_logs", "Willow bird house", 24, 560],
-    ["maple_logs", "Maple bird house", 34, 700],
-    ["mapleleaf_logs", "Yew bird house", 49, 960],
-    ["magic_logs", "Magic bird house", 74, 1140],
-    ["elder_logs", "Elder bird house", 89, 1200],
+    ["bird_house_1", "Wooden Bird House", 5, 280],
+    ["bird_house_2", "Spruce Bird House", 14, 420],
+    ["bird_house_3", "Ash Bird House", 24, 560],
+    ["bird_house_4", "Elm Bird House", 34, 700],
+    ["bird_house_5", "Cedar Bird House", 49, 960],
+    ["bird_house_6", "Ironwood Bird House", 74, 1140],
+    ["bird_house_7", "Redwood Bird House", 89, 1200],
   ],
   BH_TIME = 3e6;
 function bestBirdhouse() {
   let e = null;
-  for (const t of BIRDHOUSES) LV.hunter >= t[2] && (e = t);
-  return e;
+  let h = null;
+  for (const t of BIRDHOUSES) LV.hunter >= t[2] && ((e = t), have(t[0]) >= 4 && (h = t));
+  return h || e;
 }
 function birdPanel() {
   const e = S.bird,
@@ -232,7 +221,7 @@ function birdPanel() {
     return `<div class="panel"><h3>🏠 Bird house run</h3><p class="small">4 × ${e.name} set up. ${t > 0 ? `Ready in <b>${fmtTime(t / 1e3)}</b>.` : '<b class="y">Ready to collect!</b>'}</p>${t <= 0 ? '<button class="btn big" data-act="bird-collect">Collect bird houses</button>' : ""}</div>`;
   }
   return t
-    ? `<div class="panel"><h3>🏠 Bird house run</h3><p class="small">Build 4 × <b>${t[1]}</b> (4 ${ITEMS[t[0]].name.toLowerCase()} + 40 seeds). In 50 minutes they fill up with feathers, bird nests and ${fmt(4 * t[3])} Hunter XP. Works offline.</p>\n    <button class="btn big ${have(t[0]) >= 4 ? "" : "poor"}" data-act="bird-set">Set up bird houses</button></div>`
+    ? `<div class="panel"><h3>🏠 Bird house run</h3><p class="small">Set 4 × <b>${t[1]}</b> (made in Woodworking, you have ${fmt(have(t[0]))}) + 40 seeds. In 50 minutes they fill up with feathers, bird nests and ${fmt(4 * t[3])} Hunter XP. Works offline.</p>\n    <button class="btn big ${have(t[0]) >= 4 ? "" : "poor"}" data-act="bird-set">Set up bird houses</button></div>`
     : '<div class="panel muted small">🏠 Bird house runs unlock at Hunter 5.</div>';
 }
 function seedTotal() {

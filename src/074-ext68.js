@@ -1,15 +1,5 @@
 "use strict";
-((barrowsKill = ((e) =>
-  function () {
-    const t = M.luck;
-    M.luck = (12 * Math.sqrt(t || 1)) / 18;
-    try {
-      return e.apply(this, arguments);
-    } finally {
-      M.luck = t;
-    }
-  })(barrowsKill)),
-  (function () {
+((function () {
     const e = [
         [175, 300, "primal"],
         [300, 600, "void"],

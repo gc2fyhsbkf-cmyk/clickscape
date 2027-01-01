@@ -69,111 +69,11 @@ function trialPanel() {
     )}\n    ${t.done ? `<p class="y">✔ Completed in ${fmtTime((t.done - t.start) / 1e3)}${t.bestTime ? ` · best ${fmtTime(t.bestTime)}` : ""}</p>` : e ? `<p class="small">⏱️ ${fmtTime((now() - t.start) / 1e3)} elapsed</p>` : '<button class="btn big" data-act="trial-start">Start the clock</button>'}</div>`;
 }
 cosmetic("trial_cape", "Trial cape", "cape", "cape", "#2ad8a8", [0, 0, 6], { untradeable: !0, trim: "#ffd84a" });
-const ECHO_RAIDS = {
-    echambers: ["chambers", RAID_COX, COX_UNIQUES, "Chambers of Xeric"],
-    ebloodhall: ["bloodhall", RAID_TOB, TOB_UNIQUES, "Theatre of Blood"],
-    esunvault: ["sunvault", RAID_TOA, TOA_UNIQUES, "Tombs of Amascut"],
-  },
-  ECHO_SKINS = [
-    ["echo_bow_skin", "Echo bow (cosmetic)", "longbow"],
-    ["echo_blade_skin", "Echo blade (cosmetic)", "sword"],
-    ["echo_staff_skin", "Echo staff (cosmetic)", "staff"],
-  ];
-(ECHO_SKINS.forEach(([t, e, a]) => cosmetic(t, e, "weapon", a, "#c8a8ff", [0, 0, 0], { untradeable: !0, trim: "#ffffff", value: 1 })),
-  Object.entries(ECHO_RAIDS).forEach(([t, [, e]]) => {
-    ECHO_RAIDS[t][4] = e.map((e, a) => {
-      const s = MONSTER_BY_ID[e],
-        i = "e" + e;
-      return (
-        MON({
-          ...s,
-          id: i,
-          name: "Echo " + s.name,
-          area: "echo",
-          raid: t,
-          order: a,
-          hue: (s.hue || 0) + 180,
-          lvl: 2 * s.lvl,
-          hp: Math.round(2.5 * s.hp),
-          atk: Math.round(1.5 * s.atk),
-          def: Math.round(1.4 * s.def),
-          mh: Math.round(1.35 * s.mh),
-          transReq: 1,
-          minCombat: 120,
-          drops: [],
-        }),
-        i
-      );
-    });
-  }),
-  (raidKill = ((t) =>
-    function (e) {
-      const a = ECHO_RAIDS[e.raid];
-      if (!a) return t(e);
-      const s = a[4];
-      if (e.order < s.length - 1) return ((S.combat.mon = s[e.order + 1]), void (UI.force = !0));
-      const i = (S.raids ||= {});
-      i[e.raid] = (i[e.raid] || 0) + 1;
-      const n = [],
-        o = randInt(25, 60);
-      if ((add("echo_shard", o), n.push(`${o} echo shards`), rnd() < (1 / 3) * M.luck)) {
-        const t = pickWeighted(a[2]);
-        (rareGet(t, 1, "drop"), logItem(t, 1), n.push("💜 " + ITEMS[t].name));
-      }
-      if (rnd() < (1 / 40) * M.luck) {
-        const t = ECHO_SKINS[randInt(0, 2)][0];
-        (add(t, 1), logItem(t, 1), n.push("✨ " + ITEMS[t].name));
-      }
-      const l = `✴️ Echo ${a[3]} complete (${i[e.raid]}): ${n.join(", ")}`;
-      (OFF ? OFFLOG.push(l) : (toast(l, n.length > 1 ? "pet" : "rare", 7e3), SFX.play("clue")), (S.combat.mon = s[0]), (UI.force = !0));
-    })(raidKill)),
-  (viewCombat = ((t) =>
-    function () {
-      const e = t();
-      if ("echo" !== (UI.area || curMon().area) || "monsters" !== UI.ctab || !S.trans?.count) return e;
-      const s = S.raids || {},
-        i = curMon(),
-        n = `<div class="panel"><h3>✴️ Echo raids</h3><p class="small">Echo versions of every raid: 1/3 purple chance, 25–60 echo shards per clear, and rare Echo weapon skins. Combat 120+.</p>\n    ${Object.entries(
-          ECHO_RAIDS,
-        )
-          .map(
-            ([t, e]) =>
-              `<div class="upg"><div class="upg-icon">${MONSTER_BY_ID[e[4][e[4].length - 1]].icon}</div><div class="upg-main"><b>Echo ${e[3]}</b><small>${fmt(s[t] || 0)} clears${i.raid === t ? ` · room ${i.order + 1}/${e[4].length}` : ""}</small></div><button class="btn" data-act="eraid" data-id="${t}">${S.combat.fighting && i.raid === t ? "…" : "Enter"}</button></div>`,
-          )
-          .join("")}</div>`,
-        o = e.indexOf('<div class="list">');
-      return o > 0 ? e.slice(0, o) + n + e.slice(o) : e + n;
-    })(viewCombat)));
-const FUND_STEP = 6e5;
-function fundTick() {
-  const t = S.fund;
-  if (!t || !t.amt) return;
-  t.t ||= now();
-  let e = 0;
-  for (; now() - t.t >= 6e5 && e < 300;) {
-    ((t.t += 6e5), e++);
-    const a = 0.05 * (rnd() + rnd() + rnd() - 1.5) + 0.004;
-    if (((t.amt = Math.max(0, Math.round(t.amt * Math.exp(a)))), rnd() < 0.005)) {
-      const e = rnd() < 0.5;
-      ((t.amt = Math.round(t.amt * (e ? 0.75 : 1.3))),
-        (t.news ||= []).unshift(`${e ? "📉 Market crash" : "📈 Boom"}: fund ${e ? "−25%" : "+30%"}`),
-        (t.news.length = Math.min(t.news.length, 5)));
-    }
-  }
-}
-function fundPanel() {
-  const t = S.fund || { amt: 0, put: 0 },
-    e = t.amt - (t.put || 0);
-  return `<div class="panel"><h3>🏦 Investment fund</h3><p class="muted small">Invest coins: the fund drifts up about 0.4% every 10 minutes (even offline), but it swings, and a rare crash (−25%) or boom (+30%) can hit it. Withdrawing costs 1%.</p>\n    <div class="stats"><div>Fund value</div><b class="y">🪙${fmt(t.amt || 0)}</b><div>Invested</div><b>🪙${fmt(t.put || 0)}</b><div>Profit</div><b class="${e >= 0 ? "cb-green" : "cb-red"}">${e >= 0 ? "+" : ""}${fmt(e)}</b></div>\n    <div class="chips">${[0.1, 0.25, 0.5, 1].map((t) => `<button class="chip" data-act="fund-in" data-id="${t}">Invest ${100 * t}% of coins</button>`).join("")}<button class="chip" data-act="fund-out">Withdraw all</button></div>\n    ${(t.news || []).length ? `<p class="muted tiny">${t.news.join(" · ")}</p>` : ""}</div>`;
-}
-((tickCore = ((t) =>
+// v14.84: Echo raids and the investment fund deleted (cut in v14.55). The weekly trial check keeps its tick.
+tickCore = ((t) =>
   function (e) {
-    (t(e), fundTick(), trialCheck());
-  })(tickCore)),
-  (viewGE = ((t) =>
-    function () {
-      return t() + fundPanel();
-    })(viewGE)));
+    (t(e), trialCheck());
+  })(tickCore);
 const COMM_POOL = TRIBUTE_POOL.map((t) => t[0])
   .concat([
     "steel_bar",
@@ -385,20 +285,9 @@ for (const t of Object.values(ITEMS)) {
     t.kind && !t.tint && (t.tint = "#a8a090"));
 }
 for (const t in _iconCache) delete _iconCache[t];
-(CLOG.push({ id: "echoraid", name: "Echo raids", icon: "✴️", cat: "Raids", items: [...ECHO_SKINS.map((t) => t[0]), "trial_cape"] }),
-  CLOG.flatMap((t) => t.items).forEach((t) => CLOG_ITEMS.add(t)),
-  ECHO_SKINS.forEach(([t]) => (SOURCES[t] ||= []).push("Echo raids (1/40)")),
-  (SOURCES.trial_cape ||= []).push("Weekly trial"),
+((SOURCES.trial_cape ||= []).push("Weekly trial"),
   ach("trial_1", "Speedrunner", "Complete a weekly trial", "🏁", (t) => !!t.S.lifetime.weekly?.done, 25),
-  ach("comm_25", "Contractor", "Complete 25 commissions", "📋", (t) => (t.S.lifetime.comms || 0) >= 25, 15),
-  ach(
-    "eraid_1",
-    "Echoes of Glory",
-    "Clear an Echo raid",
-    "✴️",
-    (t) => ["echambers", "ebloodhall", "esunvault"].some((e) => t.S.raids?.[e]),
-    40,
-  ));
+  ach("comm_25", "Contractor", "Complete 25 commissions", "📋", (t) => (t.S.lifetime.comms || 0) >= 25, 15));
 for (const t of MONSTERS) MONSTER_BY_ID[t.id] = t;
 function boot15() {
   (boot8(),
@@ -454,9 +343,7 @@ function boot15() {
           ? JSON.stringify(S.costume || {}) + Object.keys(S.bank).length
           : "stats" === e
             ? "stats" + (S.lifetime.runs || []).length
-            : "ge" === e
-              ? t() + JSON.stringify(S.fund || {})
-              : "skills" === e
+            : "skills" === e
                 ? t() + readyCount() + S.omen
                 : "ascension" === e
                   ? t() + JSON.stringify(S.lifetime.weekly || {}) + Math.floor(now() / 1e4)
@@ -482,30 +369,6 @@ function boot15() {
               "kill" === e.type && (t.base[e.key] = S.kills[e.key] || 0);
             }),
             toast("🏁 The weekly trial clock is running!", "rare"));
-          break;
-        }
-        case "eraid": {
-          const t = ECHO_RAIDS[a.id],
-            e = curMon();
-          if (S.combat.fighting && e.raid === a.id) break;
-          (S.combat.fighting && retreat(), (S.combat.mon = t[4][0]), startFight());
-          break;
-        }
-        case "fund-in": {
-          const t = Math.floor(S.coins * +a.id);
-          if (t <= 0) break;
-          S.coins -= t;
-          const e = (S.fund ||= { amt: 0, put: 0 });
-          ((e.amt += t), (e.put = (e.put || 0) + t), (e.t ||= now()), toast(`🏦 Invested 🪙${fmt(t)}.`, "rare"));
-          break;
-        }
-        case "fund-out": {
-          const t = S.fund;
-          if (!t?.amt) break;
-          const e = Math.floor(0.99 * t.amt);
-          ((S.coins += e),
-            toast(`🏦 Withdrew 🪙${fmt(e)} (${e >= (t.put || 0) ? "profit" : "loss"} ${fmt(e - (t.put || 0))}).`, "rare"),
-            (S.fund = { amt: 0, put: 0 }));
           break;
         }
         case "comm-do": {

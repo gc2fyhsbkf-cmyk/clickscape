@@ -103,7 +103,7 @@ const f3act = (e) => {
   const e = SHOP.seeds.filter((e) => "flax_crop_seed" === e.id);
   ((SHOP.seeds.length = 0), SHOP.seeds.push({ id: "veg_seed", price: 12 }, ...e, { id: "mherb_seed_1", price: 25 }));
 }
-const seedBack = () => Math.min(0.6, 0.1 + 0.03 * rankOf("farming") + 0.02 * (("function" == typeof room && room("garden")) || 0));
+const seedBack = () => Math.min(0.6, 0.1 + 0.03 * rankOf("farming"));
 ((doYield = ((e) =>
   function (t, o, r) {
     const a = e.apply(this, arguments);

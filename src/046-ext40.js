@@ -118,7 +118,7 @@ function fanBanner(e, n, a) {
       const n = S.settings?.fanfare || "big";
       return e().replace(
         '<div class="panel"><h3>💾 Save</h3>',
-        `<div class="panel"><b>✨ Rare drop fanfare</b><br><small class="muted">Big = full-screen moment for boss uniques, raid purples and pets; banners for other rare drops.</small>\n    <div class="chips">${[
+        `<div class="panel"><b>✨ Rare drop fanfare</b><br><small class="muted">Big = full-screen moment for boss uniques and pets; banners for other rare drops.</small>\n    <div class="chips">${[
           ["big", "Big"],
           ["small", "Banners only"],
           ["off", "Off"],
@@ -292,77 +292,20 @@ function farmAutoStrip() {
             (UI.seedAll ? "S" : "") +
             (S.fhLog?.n || 0) +
             (S.farmlands || []).map((e) => (e.idle ? "i" : "") + Math.floor((e.made || 0) / 50)).join();
-    })(viewSig)),
-  (voyReturn = ((e) =>
-    function (n) {
-      const a = e(n);
-      return ((S.lifetime.voys = (S.lifetime.voys || 0) + 1), a);
-    })(voyReturn)));
+    })(viewSig)));
 const SRC = {},
   itemSource = (e) => {
     if (e in SRC) return SRC[e];
     const n = Object.entries(STATION_ACTIONS).find(([, n]) => n.some((n) => n.out?.[e]));
     return (SRC[e] = n ? `${STATIONS[n[0]]?.name} (${SKILLS[STATIONS[n[0]]?.skill]?.name || ""})` : "");
   };
-function sailGuide() {
-  const e = S.lifetime.voys || 0,
-    n = (S.voy || []).some(Boolean);
-  if (e >= 3 && !UI.sailHelp) return "";
-  return `<div class="panel sail-guide"><h3>🧭 How sailing works ${e >= 3 ? '<button class="btn small" data-act="sail-help">Hide</button>' : ""}</h3>${[
-    [e > 0 || n, "Send a ship", "Tap <b>Send</b> on a voyage. The Coastal trade run needs no supplies, so start there."],
-    [e > 0, "Let it sail", "Ships sail in real time, even while you're away. The bar on your fleet shows when they're back."],
-    [
-      e >= 3,
-      "Grow your fleet",
-      "Each voyage brings cargo and big XP. Hire deckhands for more ships, turn on Auto-resend, and upgrade your ship at the bottom of the page.",
-    ],
-  ]
-    .map(
-      ([e, n, a], t) =>
-        `<div class="sg-step ${e ? "ok" : ""}"><span>${e ? "✔" : t + 1}</span><div><b class="sg-t">${n}</b><small>${a}</small></div></div>`,
-    )
-    .join("")}</div>`;
-}
 function boot40() {
   (boot39(), (UI.force = !0), render());
 }
-((viewSkill = ((e) =>
-  function () {
-    let n = e();
-    if ("sailing" !== UI.skill) return n;
-    n = n.replace(/<span class="cb-red">(\d+) ([^<]+)<\/span>/g, (e, n, a) => {
-      const t = Object.keys(ITEMS).find((e) => ITEMS[e].name.toLowerCase() === a),
-        s = t && itemSource(t);
-      return s ? `${e} <i class="src">(${s})</i>` : e;
-    });
-    let a = 0,
-      t = 0,
-      s = 0;
-    return (
-      (n = n.replace(
-        /<div class="upg locked">[\s\S]*?<span class="muted">Lv (\d+)<\/span><\/div>/g,
-        (e, n) => (a++, 1 === a || UI.voyAll ? e : (t++, (s = Math.max(s, +n)), "")),
-      )),
-      t &&
-        (n = n.replace(
-          /(<h3>🗺️ Voyages[\s\S]*?<div class="list">[\s\S]*?)(<\/div><\/div>)(?=<div class="panel"><h3>🚢|[\s\S]*?🚢)/,
-          (e, n, a) =>
-            `${n}<button class="btn small more-voy" data-act="voy-all">+${t} more voyages unlock up to Lv ${s} · show</button>${a}`,
-        )),
-      UI.voyAll && (n = n.replace("<h3>🗺️ Voyages", '<h3>🗺️ Voyages <button class="btn small" data-act="voy-all">Fold</button>')),
-      n.replace('<div class="panel voy">', sailGuide() + '<div class="panel voy">')
-    );
-  })(viewSkill)),
-  (VIEWS.skill = ((e) =>
+(  (VIEWS.skill = ((e) =>
     function () {
       return rebrand(e());
     })(viewSkill)),
-  (viewSig = ((e) =>
-    function () {
-      return "skill" === UI.view && "sailing" === UI.skill
-        ? e() + (UI.voyAll ? "A" : "") + (UI.sailHelp ? "H" : "") + (S.lifetime.voys || 0)
-        : e();
-    })(viewSig)),
   document.addEventListener(
     "click",
     (e) => {
@@ -370,13 +313,7 @@ function boot40() {
       if (!n) return;
       const a = n.dataset.act;
       ("seed-all" === a && (e.stopImmediatePropagation(), (UI.seedAll = !UI.seedAll), (UI.force = !0), render()),
-        "voy-all" === a && (e.stopImmediatePropagation(), (UI.voyAll = !UI.voyAll), (UI.force = !0), render()),
-        "sail-help" === a &&
-          (e.stopImmediatePropagation(),
-          (UI.sailHelp = !1),
-          (S.lifetime.voys = Math.max(3, S.lifetime.voys || 0)),
-          (UI.force = !0),
-          render()));
+        0);
     },
     !0,
   ),

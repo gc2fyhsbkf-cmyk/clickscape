@@ -25,7 +25,9 @@ const eqSkOf = (slot) => {
   },
   eqReq = (id) => Math.max(1, ...Object.values(ITEMS[id]?.req || {}).filter((v) => "number" == typeof v && v < 9999)),
   eqMakeable = (id) =>
-    Object.values(ACTIONS).some((a) => a && !a.retired && a.out?.[id] && a.lvl < 9999 && (LV[STATIONS[a.st]?.skill] || 1) >= a.lvl);
+    "function" == typeof g2Makeable
+      ? g2Makeable().has(id)
+      : Object.values(ACTIONS).some((a) => a && !a.retired && a.out?.[id] && a.lvl < 9999 && (LV[STATIONS[a.st]?.skill] || 1) >= a.lvl); // v14.80: one cached set (walking every recipe per call froze loads)
 function eqBest(slot) {
   let b = null;
   for (const t of TOOL_LADDER[slot] || [])

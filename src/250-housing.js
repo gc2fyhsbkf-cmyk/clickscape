@@ -340,8 +340,10 @@ function hxSync() {
         rkC >= a.hxS &&
         have(fin) < 1 &&
         (!a.id.startsWith("hx_g_") || have(raw) < 1)),
+        // v14.80 (Daniel): a trophy is a hard job: 3x the work (about an hour of a starting crew), and a tap on it is a
+        // plain tap, not scaled up by the recipe's work (288-tooltier.js).
         (a.lvl = 1),
-        (a.hp = Math.max(60, Math.round(profReal(a.hxS, 50) * (a.hxS ? 3600 : 1800) * HX_SLOW))));
+        (a.hp = Math.max(180, Math.round(3 * profReal(a.hxS, 50) * (a.hxS ? 3600 : 1800) * HX_SLOW))));
     }
     ((a.retired = !open), (a._lock = !1), open || (a.lvl = 9999));
     try {

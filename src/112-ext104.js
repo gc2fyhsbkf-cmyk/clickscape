@@ -450,7 +450,7 @@ function skAscModal(t) {
     l = skActs(t).filter(([, t]) => t._s === s + 1);
   var r;
   openModal(
-    `<div class="item-modal sk-asc"><h2>🌀 Ascend ${SKILLS[t].icon} ${SKILLS[t].name}?</h2>\n    <p class="small">★${s} → <b>★${s + 1}</b>. Its level goes back to <b>${a}</b>${a > 1 ? " (muscle memory)" : ""} and you climb again, faster. Everything keeps its normal unlock level.</p>\n    <div class="ska-grid"><div><b>Rewards</b><small>×${starMult(s + 1).toFixed(2)} ${SKILLS[t].name} speed · ×${Math.pow(1.05, s + 1).toFixed(2)} XP pace</small>${CB_STAR.includes(t) ? `<small>+${cbBonus(s + 1)} combat levels of power</small>` : ""}<small>+${sigFor(t)} sigils · +1 star towards Transcendence</small>${
+    `<div class="item-modal sk-asc"><h2>🌀 Ascend ${SKILLS[t].icon} ${SKILLS[t].name}?</h2>\n    <p class="small">★${s} → <b>★${s + 1}</b>. Its level goes back to <b>${a}</b>${a > 1 ? " (muscle memory)" : ""} and you climb again, a little faster. Unlocks spread out again: the new ★${s + 1} tier opens at level 80 and everything you already had opens earlier. Proficiency in this skill starts over, with a higher cap.</p>\n    <div class="ska-grid"><div><b>Rewards</b><small>×${starMult(s + 1).toFixed(2)} ${SKILLS[t].name} speed · ×${Math.pow(1.05, s + 1).toFixed(2)} XP pace</small>${CB_STAR.includes(t) ? `<small>+${cbBonus(s + 1)} combat levels of power</small>` : ""}<small>+${sigFor(t)} sigils · +1 star towards Transcendence</small>${
       l.length
         ? `<small>Opens: ${l
             .slice(0, 3)
@@ -557,7 +557,7 @@ const STAR_TAG = (t) => `<b class="tease">★${t}</b>`;
       let e = t();
       e = e.replace(/<span class="sc-lvl">([\s\S]*?<\/span>)<\/span>/g, (t, e) => {
         const s = (t.match(/data-(?:b?lvl|xp)="(\w+)"/) || [])[1];
-        return s ? `<span class="sc-lvl">${e}${rkStars(rankOf(s))}${skReady(s) ? '<b class="sc-ready">🌀</b>' : ""}</span>` : t;
+        return s ? `<span class="sc-lvl">${e}${rkStars(rankOf(s))}${skReady(s) ? '<b class="sc-ready">Ascend</b>' : ""}</span>` : t;
       });
       const s = SKILL_ORDER.filter(skReady);
       return (

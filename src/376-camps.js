@@ -120,7 +120,9 @@ function tcRate(sk, off, self) {
   const c = tcCr(sk),
     d = tcDrillOf(sk);
   if (d < 0) return 0;
-  const n = self ? 2 : c.n;   // v14.56: drilling yourself counts as two trainers (it was ten: five times a starting crew, for less food)
+  // v14.80 (Daniel): a booked session must beat training yourself. Yourself = 1 trainer, free of items; a booked session =
+  // 1.5 per trainer (it costs weapons and shields and grows with the yard). A starting crew of 2 is 3x yourself.
+  const n = self ? 1 : 1.5 * c.n;
   if (!n) return 0;
   const L = Math.min(LV[sk] || 1, tcDrillLv(sk)),
     s = tcStar(tcLvlMeta(d).m);

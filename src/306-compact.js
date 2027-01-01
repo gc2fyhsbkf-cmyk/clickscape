@@ -17,7 +17,7 @@ const CP_ON = () => innerWidth <= 640 && innerHeight > innerWidth;
         const m = /<div class="fb-stats">((?:<span>[\s\S]*?<\/span>){4})/.exec(h);
         m &&
           ((h = h.replace(m[0], '<div class="fb-stats fb-rest">').replace(/<div class="fb-stats fb-rest">\s*<\/div>/, "")),
-          (h = h.replace(/(<div class="fh-xp">\s*<div class="xpbar">[\s\S]*?<\/div>)/, `$1<div class="fh-stats">${m[1]}</div>`)));
+          (h = h.replace(/(<div class="fh-xp">\s*<div class="xpbar">[\s\S]*?<\/div>)/, `$1<div class="fh-stats">${m[1].replace(/~/g, "").replace(/\s*(<small>)?to 99(<\/small>)?/, "")}</div>`)));
         const per = /fr-split/.test(h) ? 6 : 8;
         h = UI.frAll
           ? h.replace(/(<div class="fr-grid">[\s\S]*?)(<\/div><\/div>)/, '$1<button class="fr-tile fr-more" data-act="fr-all">−</button>$2')

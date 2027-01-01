@@ -484,7 +484,6 @@ const kc = (e) => S.kills[e] || 0,
         {
           tasks: [
             ["Reach Slayer 50", () => LV.bosshunter >= 50],
-            ["Open 5 Barrows chests", () => (S.crypt?.chests || 0) >= 5],
             ["Reach Herblore 40", () => LV.brewing >= 40],
           ],
           coins: 25e3,
@@ -494,8 +493,6 @@ const kc = (e) => S.kills[e] || 0,
         {
           tasks: [
             ["Reach Slayer 75", () => LV.bosshunter >= 75],
-            ["Open 25 Barrows chests", () => (S.crypt?.chests || 0) >= 25],
-            ["Complete a Theatre of Blood", () => (S.raids?.bloodhall || 0) >= 1],
           ],
           coins: 15e4,
           buff: { luck: 1.05 },
@@ -505,7 +502,6 @@ const kc = (e) => S.kills[e] || 0,
           tasks: [
             ["Reach Slayer 95", () => LV.bosshunter >= 95],
             ["Kill the Abyssal Sire", () => kc("voidborn_sire") >= 1],
-            ["Complete 25 Theatres", () => (S.raids?.bloodhall || 0) >= 25],
           ],
           coins: 1e6,
           buff: { dmg: 1.05, luck: 1.05 },
@@ -850,7 +846,6 @@ const TITLES = [
     ["skiller", "the Skiller", () => totalLevel() >= 750],
     ["maxed", "the Maxed", () => SKILL_ORDER.every((e) => LV[e] >= 99)],
     ["bosshunter", "the Slayer", () => LV.bosshunter >= 85],
-    ["raider", "the Raider", () => (S.raids?.chambers || 0) + (S.raids?.bloodhall || 0) >= 10],
     ["dragonslayer", "Dragonslayer", () => !!S.quests?.dragon1],
     ["hero", "the Hero", () => questPoints() >= QP_TOTAL],
     ["explorer", "the Explorer", () => Object.keys(S.diary || {}).length >= 10],

@@ -15,14 +15,5 @@ const CB_COIN_K = 0.35,
     } finally {
       ((t.drops = d0), (t.coins = c0));
     }
-  })(killMonster)),
-  (viewHouse = ((o) =>
-    function () {
-      const h = o.apply(this, arguments);
-      try {
-        return h.replace(/<div class="panel"><h3>⛲ Wishing well[\s\S]*?(?=<div class="panel|$)/, "");
-      } catch (e) {
-        return h;
-      }
-    })(viewHouse)));
+  })(killMonster)));
 //# sourceURL=economy.js

@@ -17,6 +17,10 @@ const BH_WOOD = [
     ["logs", "Wooden", 12, { badger_pelt: 2 }],
     ["elm_logs", "Elm", 47, { boar_hide: 2 }],
     ["ironwood_logs", "Ironwood", 81, { wolf_pelt: 1, wool: 2 }],
+    // v14.83: Trapping pelts with no use; wood within 6 levels of the bed (anchor rule). [work, XP] fixed: XP = work x curve(level)
+    ["cedar_logs", "Fox", 58, { fox_pelt: 2 }, [120, 2631]],
+    ["ironwood_logs", "Otter", 70, { otter_pelt: 2 }, [128, 3694]],
+    ["redwood_logs", "Bear", 90, { bear_pelt: 2 }, [150, 6431]],
   ];
 (item("badger_pelt", "Badger Pelt", 14, { cat: "craft" }),
   item("deer_hide", "Deer Hide", 18, { cat: "craft" }),
@@ -25,7 +29,7 @@ const BH_WOOD = [
   item("cooked_bird", "Cooked Bird", 3, { cat: "food", heal: 3 }),
   BH_NEST.forEach((n, i) => item(`nest_${i + 1}`, n, [20, 45, 90, 180, 400][i], { cat: "misc", nest: i + 1 })),
   BH_WOOD.forEach(([, w], i) => item(`bird_house_${i + 1}`, `${w} Bird House`, 30 * (i + 1) * (i + 1), { cat: "tool", bh: i + 1 })),
-  BH_BED.forEach(([, w], i) => item(`camp_bed_${i + 1}`, `${w} Camp Bed`, [60, 400, 2e3][i], { cat: "misc", bed: i + 1 })));
+  BH_BED.forEach(([, w], i) => item(`camp_bed_${i + 1}`, `${w} Camp Bed`, [60, 400, 2e3, 900, 1500, 5e3][i], { cat: "misc", bed: i + 1, bedLv: BH_BED[i][2] })));
 for (const id of [
   "badger_pelt",
   "deer_hide",
@@ -38,9 +42,7 @@ for (const id of [
   "nest_4",
   "nest_5",
   ...BH_WOOD.map((_, i) => `bird_house_${i + 1}`),
-  "camp_bed_1",
-  "camp_bed_2",
-  "camp_bed_3",
+  ...BH_BED.map((_, i) => `camp_bed_${i + 1}`),
 ])
   ITEM_ART[id] = { v: 1 };
 const bhRef = (st, L) => {
@@ -77,15 +79,15 @@ const bhRef = (st, L) => {
     out: { [`bird_house_${i + 1}`]: 1 },
   });
 }),
-  BH_BED.forEach(([log, , L, extra], i) => {
+  BH_BED.forEach(([log, , L, extra, fx], i) => {
     const r = bhRef("fletch", L);
     bhMk({
       id: `fl_camp_bed_${i + 1}`,
       st: "fletch",
       name: `Build ${ITEMS[`camp_bed_${i + 1}`].name}`,
       lvl: L,
-      xp: Math.round(9 * (r?.xp || 20)),
-      hp: Math.round(9 * (r?.hp || 6)),
+      xp: fx ? fx[1] : Math.round(9 * (r?.xp || 20)),
+      hp: fx ? fx[0] : Math.round(9 * (r?.hp || 6)),
       inp: { [log]: 6, ...extra },
       out: { [`camp_bed_${i + 1}`]: 1 },
     });
@@ -432,20 +434,34 @@ function bhBeds() {
       } catch (e) {}
       return r;
     })(hxSync)));
-const bhBedFor = () => ["camp_bed_1", "camp_bed_2", "camp_bed_3"].find((id) => have(id) > 0),
-  bhBedsN = () => ["camp_bed_1", "camp_bed_2", "camp_bed_3"].reduce((t, id) => t + have(id), 0);
+// v14.83 (Daniel): the yard's metal sets the bed. Bronze yard: any bed. Ferrous yard: a bed of Woodworking 46+ (Elm, Fox,
+// Otter, Ironwood, Bear). Gold yard and up: 80+ (Ironwood, Bear). A hire uses the lowest bed that is good enough.
+const BH_BEDS = BH_BED.map((b, i) => [`camp_bed_${i + 1}`, b[2]]).sort((x, y) => x[1] - y[1]),
+  bhBedMin = (sk) => {
+    const Y = sk ? tcYard(sk) : 0,
+      m = Y < 0 ? 0 : Math.floor(Y / 3);
+    return m >= 2 ? 80 : 1 === m ? 46 : 0;
+  },
+  bhBedOk = (sk) => BH_BEDS.filter(([, L]) => L >= bhBedMin(sk)).map(([id]) => id),
+  bhBedFor = (sk) => bhBedOk(sk).find((id) => have(id) > 0),
+  bhBedsN = (sk) => bhBedOk(sk).reduce((t, id) => t + have(id), 0),
+  bhBedNeed = (sk) => {
+    const L = bhBedMin(sk);
+    return L ? `${ITEMS[BH_BEDS.find(([, l]) => l >= L)[0]].name} or better` : "any Camp Bed";
+  };
 ((tcHire = ((o) =>
   function (sk, n) {
     const cr = tcCr(sk);
     if (cr.y < 0) return o.apply(this, arguments);
-    const beds = bhBedsN();
-    if (!beds) return toast("⛺ Each trainer needs a Camp Bed. Build one at the Woodworking bench (Bird houses & beds tab).", "warn", 4e3);
+    const beds = bhBedsN(sk);
+    if (!beds)
+      return toast(`⛺ Each trainer in this yard needs a bed: ${bhBedNeed(sk)}. Build one at the Woodworking bench (Bird houses & beds tab).`, "warn", 4e3);
     const k = "max" === n ? Math.min(beds, Math.max(0, tcCapN(sk) - cr.n)) : Math.min(n, beds);
     if (!k) return o.call(this, sk, 1);
     const before = cr.n;
     o.call(this, sk, k);
     for (let u = cr.n - before; u > 0; u--) {
-      const id = bhBedFor();
+      const id = bhBedFor(sk);
       if (!id) break;
       remove(id, 1);
     }
@@ -457,7 +473,7 @@ const bhBedFor = () => ["camp_bed_1", "camp_bed_2", "camp_bed_3"].find((id) => h
         tcYard(sk) >= 0 &&
           (h = h.replace(
             '<div class="tc-hire">',
-            `<small class="tc-beds">🛏️ Camp beds in the bank: <b>${bhBedsN()}</b> (each trainer needs one)</small><div class="tc-hire">`,
+            `<small class="tc-beds">🛏️ Beds for this yard (${bhBedNeed(sk)}): <b>${bhBedsN(sk)}</b> in the bank, one per trainer</small><div class="tc-hire">`,
           ));
       } catch (e) {}
       return h;

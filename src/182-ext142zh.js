@@ -49,36 +49,6 @@ const EST2 = [
   est2Lvl = (t) => S?.lifetime?.estate2?.[t] || 0,
   est2Cost = (t, e) => Math.round(t[5] * Math.pow(4, e)),
   est2Open = () => tcount() > 0 || apoCount() > 0;
-function est2Migrate() {
-  if (!S?.lifetime || S.lifetime.estate2v) return;
-  let t = 0;
-  try {
-    for (const [e, , , ,] of ESTATE) {
-      const a = S.lifetime.estate?.[e] || 0;
-      for (let e = 0; e < a; e++) t += Math.max(5e5 * Math.pow(2.2, e), 0);
-    }
-  } catch (t) {}
-  try {
-    for (const e of HOUSE) {
-      const a = S.house?.[e.id] || 0;
-      for (let s = 0; s < a; s++) t += houseCost(e, s);
-    }
-  } catch (t) {}
-  ((S.lifetime.estate = {}),
-    (S.house = {}),
-    (S.lifetime.estate2v = 1),
-    t > 0 &&
-      ((S.coins += Math.round(t)),
-      setTimeout(() => {
-        try {
-          toast(
-            `🏛️ The house rooms and old Estate are replaced by a short Estate (after your first Transcendence). 🪙${fmt(t)} spent on them came back.`,
-            "rare",
-            8e3,
-          );
-        } catch (t) {}
-      }, 3e3)));
-}
 function est2Panel() {
   return est2Open()
     ? `<div class="panel estate"><h3>🏛️ Estate <small class="muted">· kept forever</small></h3><div class="list">${EST2.map((t) => {
@@ -123,15 +93,7 @@ function est2Panel() {
       }
     },
     !0,
-  ),
-  (load = ((t) =>
-    function () {
-      const e = t.apply(this, arguments);
-      try {
-        est2Migrate();
-      } catch (t) {}
-      return e;
-    })(load)));
+  ));
 const QTY_U = [
   [1e21, "Sx", "q-sx"],
   [1e18, "Qi", "q-qi"],

@@ -220,7 +220,6 @@ function boot55() {
           .some((t) => /__q4$/.test(t || "")),
     ],
     ["elder", "the Beastmaster", () => Object.values(S.lifetime.evo || {}).some((t) => t >= 2)],
-    ["contractor", "the Contractor", () => (S.lifetime.conDone || 0) >= 50],
     [
       "wyrm",
       "the Wyrmbane",

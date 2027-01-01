@@ -43,7 +43,7 @@ function ttFor(st) {
   const sk = STATIONS[st].skill,
     tier = ttTier(a, slot),
     crewId = "function" == typeof uxCrewTool ? uxCrewTool(sk) : null,
-    dur = (a.hp || 6) / 6;
+    dur = /^hx_[gf]_/.test(a.id || "") ? 1 : (a.hp || 6) / 6; // v14.80: house trophies are crew work; a tap there is a plain tap
   return { tier: tier, you: ttYou(ttRank(S.equip?.[slot]), tier) * dur, crew: ttGap(ttRank(crewId), tier) };
 }
 ((recalc = ((o) =>

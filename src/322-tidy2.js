@@ -1,6 +1,3 @@
-try {
-  ((rlCard = () => ""), (rlLine = () => ""));
-} catch (e) {}
 ((CBX_SEC.events = ["📖", "Adventures", "Gamebook adventures: you are the hero."]),
   (cbxStatus = ((o) =>
     function (e) {

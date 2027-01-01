@@ -350,9 +350,6 @@ try {
     wkTrim(!1);
   } catch (e) {}
   try {
-    est2Migrate();
-  } catch (e) {}
-  try {
     csMigrate();
   } catch (e) {}
   try {

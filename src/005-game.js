@@ -301,7 +301,6 @@ function recalc() {
   ((M.wclass = u?.wclass || "melee"),
     STYLES[M.wclass].some((t) => t[0] === S.combat.style) || (S.combat.style = STYLES[M.wclass][0][0]),
     (M.set = null));
-  for (const t of BARROWS) t.pieces.every((t) => i.has(t[0])) && (M.set = t.id);
   ((M.wspd = u?.spd || 1), (M.spec = u?.spec ? SPECS[u.spec] : null), (M.dragonward = !!ITEMS[S.equip.shield]?.dragonward), recalc4());
 }
 function toolMult(t) {
@@ -579,7 +578,7 @@ function prayerBoost() {
 function reduction() {
   const t = LV.prayer,
     e = t >= 43 ? 0.25 + ((t - 43) / 56) * 0.15 : 0;
-  return Math.min(0.65, e + M.capePray + M.reduceGear + ("hvarak" === M.set ? 0.1 : 0));
+  return Math.min(0.65, e + M.capePray + M.reduceGear);
 }
 const BOOST_KEY = { attack: "atk", strength: "str", defence: "def", ranged: "rng", magic: "mag" };
 function boosted(t) {
@@ -766,9 +765,7 @@ function playerAttack(t, e = 1, a = 1, s) {
     e && remove(n.ammo, Math.min(e, have(n.ammo)));
   }
   let l = Math.max(1, Math.floor(maxHit(t, o) * e));
-  ("ronbark" === M.set && (l = Math.floor(l * (1 + Math.max(0, maxHp() - n.hp) / maxHp()))),
-    "ysolde" === M.set && rnd() < 0.25 && (l = Math.floor(1.3 * l)));
-  let c = ("trindf" === M.set && rnd() < 0.25) || rnd() < hitChance(o, a) ? randInt(1, l) : 0;
+  let c = rnd() < hitChance(o, a) ? randInt(1, l) : 0;
   o.behemoth && !ITEMS[S.equip.weapon]?.spear && (c = Math.floor(c / 2));
   const d = Math.min(c, n.mhp);
   if (((n.mhp -= d), d > 0)) {
@@ -780,12 +777,10 @@ function playerAttack(t, e = 1, a = 1, s) {
     } finally {
       CBX_HIT = !1;
     }
-    "blightpain" === M.set && rnd() < 0.25 && (n.hp = Math.min(maxHp(), n.hp + d));
   }
   if ((OFF || (splat("m", c), SFX.play(c ? "hit" : "miss")), n.mhp <= 0)) return (killMonster(o), d);
   if ("ranged" === i && !s) {
     if (ITEMS[S.equip.weapon].doubleShot) return d + playerAttack(t, e, a, !0);
-    if ("brakka" === M.set && rnd() < 0.25) return d + playerAttack(t, 0.5 * e, a, !0);
   }
   return d;
 }
@@ -851,7 +846,7 @@ function killMonster(t) {
         n.push((i > 1 ? i + "× " : "") + ITEMS[e].name));
     }
   const o = monsterExtras(t);
-  if ((n.push(...o), t.crypt && barrowsKill(t), t.raid && raidKill(t), !OFF)) {
+  if ((n.push(...o), !OFF)) {
     (S.loot.unshift(`${t.icon} ${a ? "Superior " : ""}${t.name}: ${n.join(", ") || "nothing"}`),
       (S.loot.length = Math.min(S.loot.length, 8)));
     const s = $("#mstage");
@@ -1842,7 +1837,7 @@ function viewMenu() {
     )
     .join(
       "",
-    )}</div></div>\n    <div class="panel"><h3>📊 Stats</h3><div class="stats">\n      <div>Taps (run / all)</div><b>${fmt(t.taps)} / ${fmt(e.taps)}</b>\n      <div>Kills (run / all)</div><b>${fmt(t.kills)} / ${fmt(e.kills)}</b>\n      <div>Coins earned (run)</div><b>🪙${fmt(t.earned)}</b>\n      <div>Total XP (run / all)</div><b>${fmt(t.xpRun)} / ${fmt(e.xp)}</b>\n      <div>Rare finds</div><b>${fmt(t.rares)}</b>\n      <div>Random events</div><b>${fmt(t.events)}</b>\n      <div>Ascensions</div><b>${S.asc.count}</b>\n      <div>Workers</div><b>${Object.values(S.workers).reduce((t, e) => t + e, 0)}</b></div></div>\n    <div class="panel"><h3>💾 Save</h3><p class="muted small">Your game autosaves on this device. Export a backup code to move it to another phone.</p>\n      <div class="chips"><button class="chip" data-act="export">Export save</button><button class="chip" data-act="import">Import save</button><button class="chip" data-act="savenow">Save now</button></div>\n      <label class="toggle"><input type="checkbox" data-act="vibrate" ${S.settings.vibrate ? "checked" : ""}> Vibrate on rare drops</label>\n      <button class="btn danger" data-act="wipe">Delete save &amp; restart</button></div>\n    <div class="panel muted small"><h3>How to play</h3>\n      <p>⛏️ <b>Tap</b> a skill's stage to gather or craft. Mine ore → smelt bars at the <b>Furnace</b> → smith gear at the <b>Anvil</b>.</p>\n      <p>👷 <b>Hire workers</b> — they produce automatically, even while the app is closed (8h cap, upgradable).</p>\n      <p>⭐ Buy <b>Upgrades</b> to multiply everything. Catch the wandering 🧞 <b>random events</b> for frenzies, lamps and loot.</p>\n      <p>⚔️ Fight monsters for XP, coins and rare drops. Bring cooked food — you auto-eat below 50% HP.</p>\n      <p>🏺 Dig up artifact sets and donate them to the Museum for permanent bonuses. Then <b>Ascend</b> for Ancient Runes.</p>\n      <p>💀 Get <b>Slayer tasks</b> from masters. Higher Slayer levels unlock tougher monsters, some needing special kit (earmuffs, mirror shield, leaf-bladed weapons, rock hammer).</p>\n      <p>⚔️ In the <b>God Wars Dungeon</b>, kill followers for kill count, then face the generals for Bandos, Armadyl and godsword pieces. Combine parts in your bank.</p>\n      <p>🙏 Offer bones at the altar. Prayer boosts your combat and, from level 43, protects you from melee.</p>\n      <p>A fan-made idle game inspired by classic MMO skilling. Not affiliated with any game company.</p></div>`;
+    )}</div></div>\n    <div class="panel"><h3>📊 Stats</h3><div class="stats">\n      <div>Taps (run / all)</div><b>${fmt(t.taps)} / ${fmt(e.taps)}</b>\n      <div>Kills (run / all)</div><b>${fmt(t.kills)} / ${fmt(e.kills)}</b>\n      <div>Coins earned (run)</div><b>🪙${fmt(t.earned)}</b>\n      <div>Total XP (run / all)</div><b>${fmt(t.xpRun)} / ${fmt(e.xp)}</b>\n      <div>Rare finds</div><b>${fmt(t.rares)}</b>\n      <div>Random events</div><b>${fmt(t.events)}</b>\n      <div>Ascensions</div><b>${S.asc.count}</b>\n      <div>Workers</div><b>${Object.values(S.workers).reduce((t, e) => t + e, 0)}</b></div></div>\n    <div class="panel"><h3>💾 Save</h3><p class="muted small">Your game autosaves on this device. Export a backup code to move it to another phone.</p>\n      <div class="chips"><button class="chip" data-act="export">Export save</button><button class="chip" data-act="import">Import save</button><button class="chip" data-act="savenow">Save now</button></div>\n      <label class="toggle"><input type="checkbox" data-act="vibrate" ${S.settings.vibrate ? "checked" : ""}> Vibrate on rare drops</label>\n      <button class="btn danger" data-act="wipe">Delete save &amp; restart</button></div>\n    <div class="panel muted small"><h3>How to play</h3>\n      <p>⛏️ <b>Tap</b> a skill's stage to gather or craft. Mine ore → smelt bars at the <b>Furnace</b> → smith gear at the <b>Anvil</b>.</p>\n      <p>👷 <b>Hire workers</b> — they produce automatically, even while the app is closed (8h cap, upgradable).</p>\n      <p>⭐ Buy <b>Upgrades</b> to multiply everything. Catch the wandering 🧞 <b>random events</b> for frenzies, lamps and loot.</p>\n      <p>⚔️ Fight monsters for XP, coins and rare drops. Bring cooked food — you auto-eat below 50% HP.</p>\n      <p>🏺 Dig up artifact sets and donate them to the Museum for permanent bonuses. Then <b>Ascend</b> for Ancient Runes.</p>\n      <p>💀 Get <b>Slayer tasks</b> from masters. Higher Slayer levels unlock tougher monsters, some needing special kit (earmuffs, mirror shield, leaf-bladed weapons, rock hammer).</p>\n      <p>🙏 Offer bones at the altar. Prayer boosts your combat and, from level 43, protects you from melee.</p>\n      <p>A fan-made idle game inspired by classic MMO skilling. Not affiliated with any game company.</p></div>`;
 }
 function openModal(t) {
   const e = $("#modal");

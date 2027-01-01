@@ -61,38 +61,12 @@ const TROPHY = [
       }),
       t
     );
-  },
-  RAID_TROPHY = [
-    ["chambers", "🏛️", "Chambers of Xeric"],
-    ["bloodhall", "🩸", "Theatre of Blood"],
-    ["sunvault", "⚱️", "Tombs of Amascut"],
-    ["caves", "🌋", "Fight Caves"],
-    ["inferno", "☄️", "Inferno"],
-    ["gauntlet", "🐇", "The Gauntlet"],
-    ["cgauntlet", "🩸", "Corrupted Gauntlet"],
-  ],
-  RAID_T = [10, 50, 250],
-  raidTrophyOf = (e) => {
-    const t = S.raids?.[e] || 0,
-      s = (S.lifetime.raidMax ||= {});
-    s[e] = Math.max(s[e] || 0, t);
-    let o = -1;
-    return (
-      RAID_T.forEach((t, a) => {
-        s[e] >= t && (o = a);
-      }),
-      o
-    );
   };
 function trophyBonus() {
   let e = 0;
   for (const t of trophyBosses()) {
     const s = trophyOf(t);
     s >= 0 && (e += TROPHY[s][3]);
-  }
-  for (const [t] of RAID_TROPHY) {
-    const s = raidTrophyOf(t);
-    s >= 0 && (e += 2 * TROPHY[s][3]);
   }
   return e;
 }
@@ -217,12 +191,7 @@ function viewCollections() {
         .join("");
   } else if ("trophy" === e) {
     const e = trophyBosses().sort((e, t) => e.lvl - t.lvl);
-    s = `<div class="panel small">Trophies come from your <b>lifetime</b> boss kills (🥉 50 · 🥈 250 · 🥇 1,000) and raid clears (🥉 10 · 🥈 50 · 🥇 250). Each one mounted adds permanent damage everywhere: bronze +0.25%, silver +0.5%, gold +1% (raids count double). Total: <b class="y">+${fmtD(100 * (M.trophy || 0))}% damage</b>.</div>\n      <h3 class="sec-h">🏛️ Raids & runs</h3><div class="boss-grid">${RAID_TROPHY.map(
-      ([e, t, s]) => {
-        const o = raidTrophyOf(e);
-        return `<div class="boss-tile trophy t${o}"><span class="bt-icon">${t}</span><b>${s}</b><small>${o >= 0 ? TROPHY[o][1] + " " + TROPHY[o][2] : `${fmt(S.lifetime.raidMax?.[e] || 0)}/${RAID_T[0]}`}</small></div>`;
-      },
-    ).join("")}</div>\n      <h3 class="sec-h">👑 Bosses</h3><div class="boss-grid">${e
+    s = `<div class="panel small">Trophies come from your <b>lifetime</b> boss kills (🥉 50 · 🥈 250 · 🥇 1,000). Each one mounted adds permanent damage everywhere: bronze +0.25%, silver +0.5%, gold +1%. Total: <b class="y">+${fmtD(100 * (M.trophy || 0))}% damage</b>.</div>\n      <h3 class="sec-h">👑 Bosses</h3><div class="boss-grid">${e
       .map((e) => {
         const t = trophyOf(e),
           s = lifeKills(e.id),

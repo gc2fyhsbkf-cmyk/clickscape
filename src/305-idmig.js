@@ -4,7 +4,11 @@ const chValid = (c) =>
     ? !!ITEMS[c.id]
     : "kill" === c.k
       ? !!MONSTER_BY_ID[c.id]
-      : ("level" === c.k || "shed" === c.k) && !!SKILLS[c.id]);
+      : "level" === c.k || "shed" === c.k
+        ? !!SKILLS[c.id]
+        : "equip" === c.k
+          ? !!ITEMS[c.id]
+          : ["house", "feat", "vreq"].includes(c.k)); // v14.80: later goal kinds were dropped and redrawn every tick
 chFill = ((o) =>
   function () {
     try {

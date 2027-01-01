@@ -304,158 +304,7 @@ const ECHO_PER_SHARD = 400;
     return r > 0 ? a.slice(0, r) + i + a.slice(r) : a + i;
   })(viewCombat)),
   it7("obsidiancoin", "Tokkul", 1, "emblem", "#3a3a3a", { cat: "misc" }));
-const CAVES = [],
-  INFERNO = [];
-([
-  ["fc_kih", "Tz-Kih", "🦇", 22, 20, 30, 20, 4],
-  ["fc_kek", "Tz-Kek", "🪨", 45, 40, 50, 40, 7],
-  ["fc_xil", "Tok-Xil", "🦂", 90, 60, 90, 70, 13],
-  ["fc_mejkot", "Yt-MejKot", "🦍", 180, 120, 160, 120, 25],
-  ["fc_zek", "Ket-Zek", "🔥", 360, 200, 280, 200, 40],
-].forEach(([e, a, t, n, i, r, s, o], c) => {
-  (MON({
-    id: e,
-    name: a,
-    icon: t,
-    lvl: n,
-    hp: i,
-    atk: r,
-    def: s,
-    mh: o,
-    spd: 3,
-    area: "minigames",
-    raid: "caves",
-    order: c,
-    minCombat: 60,
-    drops: [["obsidiancoin", 1, 2 * n, 4 * n]],
-  }),
-    CAVES.push(e));
-}),
-  MON({ ...MONSTER_BY_ID.magmor, id: "fc_magmor", area: "minigames", raid: "caves", order: CAVES.length, boss: !0, drops: [] }),
-  CAVES.push("fc_magmor"),
-  [
-    ["inf_nibbler", "Jal-Nib", "🐜", 32, 40, 80, 60, 5],
-    ["inf_bat", "Jal-MejRah", "🦇", 85, 80, 140, 100, 12],
-    ["inf_blob", "Jal-Ak", "🫧", 165, 160, 220, 160, 25],
-    ["inf_meleer", "Jal-ImKot", "🦍", 240, 220, 300, 220, 32],
-    ["inf_ranger", "Jal-Xil", "🏹", 370, 260, 380, 260, 40, "ranged"],
-    ["inf_mage", "Jal-Zek", "🧙", 490, 320, 440, 300, 48, "magic"],
-  ].forEach(([e, a, t, n, i, r, s, o, c], l) => {
-    (MON({
-      id: e,
-      name: a,
-      icon: t,
-      lvl: n,
-      hp: i,
-      atk: r,
-      def: s,
-      mh: o,
-      spd: 3,
-      atype: c,
-      area: "minigames",
-      raid: "inferno",
-      order: l,
-      minCombat: 100,
-      drops: [["obsidiancoin", 1, 3 * n, 5 * n]],
-    }),
-      INFERNO.push(e));
-  }),
-  MON({
-    ...MONSTER_BY_ID.pyraxis,
-    id: "inf_pyraxis",
-    area: "minigames",
-    raid: "inferno",
-    order: INFERNO.length,
-    boss: !0,
-    sacrifice: void 0,
-    drops: [],
-  }),
-  INFERNO.push("inf_pyraxis"),
-  gear(
-    "bow_of_faerdhinen",
-    "Bow of faerdhinen",
-    "weapon",
-    [0, 0, 0],
-    { ranged: 80, rooftop: 70 },
-    { kind: "longbow", tint: "#8ae8e8", wclass: "ranged", ratk: 128, rstr: 106, spd: 1, value: 1e8 },
-  ),
-  gear(
-    "blade_of_saeldor",
-    "Blade of saeldor",
-    "weapon",
-    [94, 89, 0],
-    { attack: 75 },
-    { kind: "sword", tint: "#8ae8e8", spd: 0.9, value: 3e7 },
-  ),
-  [
-    ["crystal_helm", "Crystal helm", "head", "coif", 12, 30],
-    ["crystal_body", "Crystal body", "body", "dhidebody", 46, 80],
-    ["crystal_legs", "Crystal legs", "legs", "chaps", 26, 50],
-  ].forEach(([e, a, t, n, i, r]) =>
-    gear(e, a, t, [0, 0, r], { defence: 70, ranged: 70 }, { kind: n, tint: "#8ae8e8", ratk: i, rstr: 0, value: 2e7, crystal: !0 }),
-  ),
-  (PETS.crystalling = { name: "Youngllef", icon: "🐰", st: "combat", chance: 0, desc: "+3% combat max hit (Gauntlet pet)" }));
-const GAUNT = [],
-  CGAUNT = [];
-([
-  ["g_bear", "Crystalline bear", "🐻", 90, 120, 100, 80, 14],
-  ["g_dragon", "Crystalline dragon", "🐉", 150, 180, 160, 120, 20],
-  ["g_hunllef", "Crystalline Hunllef", "🐇", 674, 600, 300, 200, 36],
-].forEach(([e, a, t, n, i, r, s, o], c) => {
-  (MON({
-    id: e,
-    name: a,
-    icon: t,
-    hue: 160,
-    lvl: n,
-    hp: i,
-    atk: r,
-    def: s,
-    mh: o,
-    spd: 3,
-    atype: 2 === c ? "magic" : "melee",
-    area: "minigames",
-    raid: "gauntlet",
-    order: c,
-    boss: 2 === c,
-    minCombat: 90,
-    drops: [],
-  }),
-    GAUNT.push(e));
-}),
-  [
-    ["cg_bear", "Corrupted bear", "🐻", 180, 240, 200, 160, 24],
-    ["cg_dragon", "Corrupted dragon", "🐉", 300, 360, 300, 220, 32],
-    ["cg_hunllef", "Corrupted Hunllef", "🐇", 894, 1e3, 450, 280, 48],
-  ].forEach(([e, a, t, n, i, r, s, o], c) => {
-    (MON({
-      id: e,
-      name: a,
-      icon: t,
-      hue: 330,
-      lvl: n,
-      hp: i,
-      atk: r,
-      def: s,
-      mh: o,
-      spd: 3,
-      atype: 2 === c ? "ranged" : "melee",
-      area: "minigames",
-      raid: "cgauntlet",
-      order: c,
-      boss: 2 === c,
-      minCombat: 110,
-      drops: [],
-    }),
-      CGAUNT.push(e));
-  }));
-const GAUNT_LOOT = [
-  ["crystal_helm", 3],
-  ["crystal_body", 3],
-  ["crystal_legs", 3],
-  ["blade_of_saeldor", 1],
-  ["bow_of_faerdhinen", 1],
-];
+// The Nightmare (a boss, kept)
 (gear(
   "inquisitors_great_helm",
   "Inquisitor's great helm",
@@ -524,155 +373,9 @@ const GAUNT_LOOT = [
       ["clue_elite", 1 / 40, 1, 1],
       ["pet:little_nightmare", 4e-4, 1, 1],
     ],
-  }),
-  gear(
-    "gladiator_torso",
-    "Fighter torso",
-    "body",
-    [0, 4, 62],
-    { defence: 40 },
-    { kind: "platebody", tint: "#7a4a2a", untradeable: !0, value: 1 },
-  ),
-  gear(
-    "penance_gloves",
-    "Penance gloves",
-    "hands",
-    [6, 6, 6],
-    { defence: 40 },
-    { kind: "gloves", tint: "#5a3a2a", untradeable: !0, value: 1 },
-  ),
-  gear("fighter_hat", "Fighter hat", "head", [0, 3, 10], { defence: 45 }, { kind: "hat", tint: "#c84a2a", untradeable: !0, value: 1 }));
-const BA_SHOP = [
-    ["gladiator_torso", 150],
-    ["penance_gloves", 80],
-    ["fighter_hat", 120],
-  ],
-  BAWAVES = [];
-for (let e = 1; e <= 9; e++)
-  (MON({
-    id: "ba_w" + e,
-    name: `Penance wave ${e}`,
-    icon: "👹",
-    hue: 20 * e,
-    lvl: 30 + 12 * e,
-    hp: 40 + 18 * e,
-    atk: 30 + 12 * e,
-    def: 20 + 10 * e,
-    mh: 4 + 2 * e,
-    spd: 2.6,
-    area: "minigames",
-    raid: "ba",
-    order: e - 1,
-    minCombat: 40,
-    drops: [],
-  }),
-    BAWAVES.push("ba_w" + e));
-(MON({
-  id: "ba_queen",
-  name: "Penance Queen",
-  icon: "👑",
-  hue: 0,
-  lvl: 209,
-  hp: 400,
-  atk: 180,
-  def: 120,
-  mh: 22,
-  spd: 3,
-  area: "minigames",
-  raid: "ba",
-  order: 9,
-  boss: !0,
-  minCombat: 40,
-  drops: [],
-}),
-  BAWAVES.push("ba_queen"));
-const RUNS = {
-  caves: {
-    list: CAVES,
-    name: "Fight Caves",
-    icon: "🌋",
-    done: (e) => (add("molten_cape", 1), logItem("molten_cape", 1), add("obsidiancoin", 8e3), "a Fire cape and 8,000 tokkul"),
-    desc: "Five waves of TzHaar, then TzTok-Jad. Rewards a Fire cape and tokkul. Combat 60+.",
-  },
-  inferno: {
-    list: INFERNO,
-    name: "Inferno",
-    icon: "☄️",
-    need: () => have("molten_cape") || "molten_cape" === S.equip.cape,
-    needTxt: "Bring a Fire cape (it is sacrificed)",
-    start: () => {
-      (have("molten_cape") ? remove("molten_cape", 1) : (S.equip.cape = null), recalc());
-    },
-    done: (e) => (
-      add("hellsgate_cape", 1),
-      logItem("hellsgate_cape", 1),
-      add("obsidiancoin", 16e3),
-      rnd() < 0.01 * M.luck && givePet("pyre_whelp"),
-      "an Infernal cape and 16,000 tokkul"
-    ),
-    desc: "Six waves of Jal, then TzKal-Zuk. Costs a Fire cape. Rewards an Infernal cape. Combat 100+.",
-  },
-  gauntlet: {
-    list: GAUNT,
-    name: "The Gauntlet",
-    icon: "🐇",
-    done: () => gauntLoot(1 / 14, 5e-4),
-    desc: "Crystalline creatures then the Hunllef. 1/14 chance per run of crystal armour, Blade of saeldor or Bow of faerdhinen. Combat 90+.",
-  },
-  cgauntlet: {
-    list: CGAUNT,
-    name: "Corrupted Gauntlet",
-    icon: "🩸",
-    need: () => (S.raids?.gauntlet || 0) >= 10,
-    needTxt: "Complete the Gauntlet 10 times",
-    done: () => gauntLoot(1 / 6, 1 / 800),
-    desc: "The Corrupted Hunllef: much harder, 1/6 purple chance. Unlocks after 10 Gauntlet runs.",
-  },
-  ba: {
-    list: BAWAVES,
-    name: "Barbarian Assault",
-    icon: "🪓",
-    done: () => ((S.ba = (S.ba || 0) + 25), "25 honour points"),
-    desc: "Nine Penance waves, then the Queen. 25 honour points per run for the Fighter torso, Penance gloves and Fighter hat. Combat 40+.",
-  },
-};
-function gauntLoot(e, a) {
-  if (rnd() < e * M.luck) {
-    const e = pickWeighted(GAUNT_LOOT);
-    return (rareGet(e, 1, "drop"), logItem(e, 1), rnd() < 50 * a && givePet("crystalling"), "💜 " + ITEMS[e].name);
-  }
-  const t = randInt(2e4, 6e4);
-  return (gainCoins(t), add("cut_bloodstone", randInt(1, 3)), `🪙${fmt(t)} and dragonstones`);
-}
-((raidKill = ((e) =>
-  function (a) {
-    const t = RUNS[a.raid];
-    if (!t) return e(a);
-    if (a.order < t.list.length - 1) return ((S.combat.mon = t.list[a.order + 1]), void (UI.force = !0));
-    const n = (S.raids ||= {});
-    n[a.raid] = (n[a.raid] || 0) + 1;
-    const i = t.done(a),
-      r = `${t.icon} ${t.name} complete (${n[a.raid]}): ${i}`;
-    (OFF ? OFFLOG.push(r) : (toast(r, String(i).startsWith("💜") || "inferno" === a.raid ? "pet" : "rare", 7e3), SFX.play("clue")),
-      t.start || "caves" === a.raid || "inferno" === a.raid ? (retreat(), (S.combat.mon = t.list[0])) : (S.combat.mon = t.list[0]),
-      (UI.force = !0));
-  })(raidKill)),
-  (viewCombat = ((e) =>
-    function () {
-      const a = e();
-      if ("minigames" !== (UI.area || curMon().area) || "monsters" !== UI.ctab) return a;
-      const n = S.raids || {},
-        i = curMon(),
-        r = Object.entries(RUNS)
-          .map(([e, a]) => {
-            const t = a.need && !a.need(),
-              r = i.raid === e ? i.order : -1;
-            return `<div class="panel"><h3>${a.icon} ${a.name} <small class="muted">· ${fmt(n[e] || 0)} completions</small></h3><p class="small">${a.desc}</p>\n      ${r >= 0 ? `<p class="small">Wave ${r + 1}/${a.list.length}: <b>${i.name}</b></p>` : ""}\n      ${"ba" === e ? `<p class="small">Honour points: <b class="y">${fmt(S.ba || 0)}</b></p><div class="chips">${BA_SHOP.map(([e, a]) => `<button class="chip ${(S.ba || 0) < a ? "locked" : ""}" data-act="ba-buy" data-id="${e}">${itemIcon(e)} ${ITEMS[e].name} · ${a}</button>`).join("")}</div>` : ""}\n      <button class="btn big ${t ? "disabled" : ""}" data-act="run-start" data-id="${e}">${t ? "🔒 " + a.needTxt : S.combat.fighting && i.raid === e ? "In progress…" : "Start"}</button></div>`;
-          })
-          .join(""),
-        s = a.indexOf('<div class="list">');
-      return s > 0 ? a.slice(0, s) + r + a.slice(s) : a + r;
-    })(viewCombat)),
+  }));
+// v14.84: Fight Caves, Inferno, the Gauntlet, Barbarian waves and their raid runs deleted (cut in v14.55).
+(
   (OUTFITS.smith = ["smithing", "#5a5a6a", "Smiths'"]),
   (OUTFITS.raiments = ["spellcraft", "#3ac8a8", "Raiments"]),
   ["smith", "raiments"].forEach((e) => {
@@ -832,7 +535,6 @@ function tutorialPanel() {
 !(function () {
   const page = (e, a, t, n, i) => CLOG.push({ id: e, name: a, icon: t, cat: n, items: i });
   (page("echo", "Echoes", "✴️", "Bosses", ["ring_of_echoes", "echo_cape"]),
-    page("gauntlet", "The Gauntlet", "🐇", "Minigames", [...GAUNT_LOOT.map((e) => e[0]), "pet:youngllef"]),
     page("nightmare", "The Nightmare", "👁️‍🗨️", "Bosses", [
       "inquisitors_great_helm",
       "inquisitors_hauberk",
@@ -841,13 +543,6 @@ function tutorialPanel() {
       "eldritch_nightmare_staff",
       "pet:little_nightmare",
     ]),
-    page(
-      "ba",
-      "Barbarian Assault",
-      "🪓",
-      "Minigames",
-      BA_SHOP.map((e) => e[0]),
-    ),
     page("skillmini", "Foundry & Rift", "⚒️", "Skilling", [
       ...["smith", "raiments"].flatMap((e) => OUTFIT_PIECES.map(([a]) => `${e}_${a}`)),
       "pet:kovac",
@@ -855,9 +550,7 @@ function tutorialPanel() {
     ]),
     CLOG.flatMap((e) => e.items).forEach((e) => CLOG_ITEMS.add(e)));
   const addS = (e, a) => (SOURCES[e] ||= []).push(a);
-  (GAUNT_LOOT.forEach(([e]) => addS(e, "The Gauntlet / Corrupted Gauntlet")),
-    BA_SHOP.forEach(([e, a]) => addS(e, `Barbarian Assault (${a} honour points)`)),
-    ["smith", "raiments"].forEach((e) =>
+  (["smith", "raiments"].forEach((e) =>
       OUTFIT_PIECES.forEach(([a]) =>
         addS(`${e}_${a}`, ("smith" === e ? "Giants' Foundry crates" : "Guardians of the Rift pouches") + " · +2.5% XP each (just own it)"),
       ),
@@ -870,8 +563,6 @@ function tutorialPanel() {
     ach("relic_4", "Relic Hunter", "Pick all four relics in one run", "🔮", (e) => Object.keys(e.S.relic?.picks || {}).length >= 4, 15),
     ach("chal_1", "Challenger", "Complete an ascension challenge", "🏁", (e) => Object.keys(e.S.lifetime.chal || {}).length >= 1, 20),
     ach("chal_all", "Master of Trials", "Complete every challenge", "🏆", (e) => CHALLENGES.every((a) => e.S.lifetime.chal?.[a.id]), 75),
-    ach("inferno_run", "Into the Fire", "Complete an Inferno run", "☄️", (e) => (e.S.raids?.inferno || 0) >= 1, 40),
-    ach("cg_1", "Corrupted", "Complete the Corrupted Gauntlet", "🩸", (e) => (e.S.raids?.cgauntlet || 0) >= 1, 30),
     ach("echo_kill", "Echo Slayer", "Defeat an Echo boss", "✴️", (e) => Object.keys(e.S.kills).some((e) => e.startsWith("echo_")), 30));
 })();
 for (const e of MONSTERS) MONSTER_BY_ID[e.id] = e;
@@ -940,27 +631,6 @@ for (const e of [
             toast("✴️ The shards fuse into a divine shard!", "pet"),
             SFX.play("pet"));
           break;
-        case "run-start": {
-          const e = RUNS[t.id];
-          if (!e) break;
-          const a = curMon();
-          if (S.combat.fighting && a.raid === t.id) break;
-          if (e.need && !e.need()) {
-            toast("🔒 " + e.needTxt, "warn");
-            break;
-          }
-          (S.combat.fighting && retreat(), e.start?.(), (S.combat.mon = e.list[0]), startFight());
-          break;
-        }
-        case "ba-buy": {
-          const e = BA_SHOP.find((e) => e[0] === t.id);
-          if ((S.ba || 0) < e[1]) {
-            toast(`You need ${e[1]} honour points.`, "warn");
-            break;
-          }
-          ((S.ba -= e[1]), add(e[0], 1), logItem(e[0], 1), toast(`🪓 You receive a ${ITEMS[e[0]].name}.`, "rare"));
-          break;
-        }
         default:
           n = !1;
       }

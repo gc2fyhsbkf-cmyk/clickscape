@@ -60,13 +60,6 @@ const JOURNEY = [
       () => lifeAsc() >= 1,
     ],
     [
-      "exp",
-      "🧭 Send an expedition",
-      "Expeditions (Menu) bring back loot for your tier after a real-time trip.",
-      () => (S.lifetime.exped || 0) > 0 || (S.exped || []).some(Boolean),
-      () => lifeAsc() >= 1,
-    ],
-    [
       "shrine",
       "⚙️ Build a contraption",
       "Salvaged components build permanent contraptions at the Workshop.",

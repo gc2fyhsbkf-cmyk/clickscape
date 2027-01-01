@@ -15,7 +15,7 @@ const ROAD = [
     [2, "👷", "Foreman", "Hires workers for you", { foreman: 1 }],
     [3, "⚖️", "First covenant", "Choose a run rule with a big upside and a catch"],
     [4, "📦", "Quartermaster", "Buys upgrades for you", { quartermaster: 1 }],
-    [5, "🏠", "Eternal estate", "Your house, guild shares & training grounds survive Transcendence", { estate: 1 }],
+    [5, "🏠", "Eternal estate", "Your training grounds survive Transcendence", { estate: 1 }],
     [6, "⚖️", "Second covenant", "Run two covenants at once"],
     [7, "⏳", "Timeless I", "+12h offline progress", { timeless: 1 }],
     [8, "🎲", "Wider choice", "Transcendence rewards offer 4 cards instead of 3"],

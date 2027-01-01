@@ -156,7 +156,7 @@ function specPanel(e) {
   return `<div class="panel spec-panel"><h3>⭐ Specialists <small class="muted">· ${t.length}/3 · kept forever</small></h3>\n    ${n || '<p class="small muted">Workers who put in the hours can become a <b>specialist</b> with a trait (Swift, Mentor, Lucky…): about one in 80 worker-hours for the first, rarer after. They level up while this station works.</p>'}\n    ${t.length && !s ? '<p class="small cb-red">Hire at least one worker here to put your specialists back to work.</p>' : ""}\n    ${t.length ? '<p class="tiny muted">At level 10, promote one to <b>Foreman</b> for +50% on their trait.</p>' : ""}</div>`;
 }
 function boot42() {
-  (boot41(), recalc(), (UI.force = !0), render());
+  (boot40(), recalc(), (UI.force = !0), render());
 }
 ((tickCore = ((e) =>
   function (t) {

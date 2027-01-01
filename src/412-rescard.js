@@ -17,7 +17,7 @@ function rcIco(id) {
 function rcSkIco(st) {
   let sk = "";
   for (const k in SKILL_STATIONS) SKILL_STATIONS[k]?.includes?.(st) && !sk && (sk = k);
-  return `<span class="rp-i"><img src="art/ui/s_${sk}.webp" alt=""></span>`;
+  return `<span class="rp-i"><i class="gi gi-sk-${sk}" style="width:16px;height:16px;vertical-align:0"></i></span>`;
 }
 cpPerks = function () {
   const el = document.querySelector(".fview .pf-perks");
@@ -54,7 +54,7 @@ cpPerks = function () {
     });
   const sm = el.closest(".fb-info")?.querySelector(":scope>small"),
     m = /Lv (\d+) · ([\d.,]+[KMBT]?) XP/.exec(sm?.textContent || "");
-  m && (sm.innerHTML = `Needs Lv ${m[1]} · <b>${m[2]}</b> XP each` + (title ? ` · <b class="rc-ttl">${title}</b>` : ""), sm.classList.add("rc-sub"), (sm.style.display = ""));
+  m && (sm.innerHTML = `${/^hx_[gf]_/.test(a.id) ? "House trophy" : `Needs Lv ${m[1]}`} · <b>${m[2]}</b> XP each` + (title ? ` · <b class="rc-ttl">${title}</b>` : ""), sm.classList.add("rc-sub"), (sm.style.display = ""));
   el.innerHTML = `<div class="rc-perks">${L.join("")}${R.join("")}</div>`;
   const bar = el.closest(".pf-box")?.querySelector(".pf-bar");
   if (bar) {

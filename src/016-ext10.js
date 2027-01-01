@@ -116,237 +116,7 @@ function prayerPanel() {
             .replace(/<p class="small">🙏 Prayer: [\s\S]*?<\/p>/, "")
             .replace('<div class="panel"><h3>Combat style</h3>', prayerPanel() + '<div class="panel"><h3>Combat style</h3>');
     })(viewCombat)));
-const VOID_SET = [
-  ["warden_knight_top", "Void knight top", "body", "platebody", 100],
-  ["warden_knight_robe", "Void knight robe", "legs", "robeskirt", 100],
-  ["warden_knight_gloves", "Void knight gloves", "hands", "gloves", 60],
-  ["warden_melee_helm", "Void melee helm", "head", "full_helm", 80],
-  ["warden_ranger_helm", "Void ranger helm", "head", "coif", 80],
-  ["warden_mage_helm", "Void mage helm", "head", "hat", 80],
-  ["elite_warden_top", "Elite void top", "body", "platebody", 250],
-  ["elite_warden_robe", "Elite void robe", "legs", "robeskirt", 250],
-];
-function voidStyle() {
-  const e = S.equip,
-    t = ["warden_knight_top", "elite_warden_top"].includes(e.body),
-    a = ["warden_knight_robe", "elite_warden_robe"].includes(e.legs);
-  if (!t || !a || "warden_knight_gloves" !== e.hands) return null;
-  const s = { warden_melee_helm: "melee", warden_ranger_helm: "ranged", warden_mage_helm: "magic" }[e.head];
-  return s ? { s: s, elite: "elite_warden_top" === e.body && "elite_warden_robe" === e.legs } : null;
-}
-(VOID_SET.forEach(([e, t, a, s]) =>
-  gear(
-    e,
-    t,
-    a,
-    [0, 0, "body" === a ? 45 : "legs" === a ? 30 : 8],
-    { defence: 42 },
-    { kind: s, tint: e.startsWith("elite") ? "#e8e0c8" : "#3a3a3a", trim: "#c8a83a", untradeable: !0, value: 1, void: !0 },
-  ),
-),
-  it7("pc_points", "Pest Control points", 0, "emblem", "#8a3ad8", { hidden: !0 }));
-const PC_RUN = ["pc_portal_purple", "pc_portal_blue", "pc_portal_yellow", "pc_portal_red"];
-([
-  ["purple", "Purple"],
-  ["blue", "Blue"],
-  ["yellow", "Yellow"],
-  ["red", "Red"],
-].forEach(([e, t], a) =>
-  MON({
-    id: "pc_portal_" + e,
-    name: t + " portal",
-    icon: "🌀",
-    hue: [270, 210, 50, 0][a],
-    lvl: 90,
-    hp: 160,
-    atk: 70,
-    def: 60 + 10 * a,
-    mh: 10,
-    spd: 2.6,
-    area: "minigames",
-    raid: "pc",
-    order: a,
-    minCombat: 40,
-    drops: [],
-  }),
-),
-  (raidKill = ((e) =>
-    function (t) {
-      if ("pc" !== t.raid) return e(t);
-      if (t.order < PC_RUN.length - 1) return ((S.combat.mon = PC_RUN[t.order + 1]), void (UI.force = !0));
-      ((S.pc = S.pc || { pts: 0, games: 0 }),
-        (S.pc.pts += 12),
-        S.pc.games++,
-        gainCoins(500 + 20 * combatLevel()),
-        OFF
-          ? OFFLOG.push("🛡️ Won a game of Pest Control (+12 points).")
-          : toast(`🛡️ The Void Knight is safe! +12 Pest Control points (${S.pc.pts}).`, "rare"),
-        (S.combat.mon = PC_RUN[0]),
-        (UI.force = !0));
-    })(raidKill)),
-  gear(
-    "pharaoh_fang",
-    "Osmumten's fang",
-    "weapon",
-    [105, 103, 0],
-    { attack: 82 },
-    { kind: "sword", tint: "#e8d8a0", spd: 0.85, value: 4e7 },
-  ),
-  gear("lanternring", "Lightbearer", "ring", [0, 0, 0], null, { kind: "ring", tint: "#ffd84a", value: 8e6 }),
-  gear(
-    "elidinis_ward",
-    "Elidinis' ward",
-    "shield",
-    [0, 0, 53],
-    { defence: 80, prayer: 80 },
-    { kind: "kiteshield", tint: "#3ac8c8", matk: 25, mdmg: 5, value: 2e7 },
-  ),
-  gear(
-    "sunscale_mask",
-    "Masori mask",
-    "head",
-    [0, 0, 8],
-    { defence: 30, ranged: 80 },
-    { kind: "coif", tint: "#c8a83a", ratk: 12, rstr: 2, value: 15e6 },
-  ),
-  gear(
-    "sunscale_body",
-    "Masori body",
-    "body",
-    [0, 0, 59],
-    { defence: 30, ranged: 80 },
-    { kind: "dhidebody", tint: "#c8a83a", ratk: 43, rstr: 4, value: 3e7 },
-  ),
-  gear(
-    "sunscale_chaps",
-    "Masori chaps",
-    "legs",
-    [0, 0, 35],
-    { defence: 30, ranged: 80 },
-    { kind: "chaps", tint: "#c8a83a", ratk: 27, rstr: 2, value: 25e6 },
-  ),
-  gear(
-    "tumekens_shadow",
-    "Tumeken's shadow",
-    "weapon",
-    [0, 0, 0],
-    { magic: 85 },
-    { kind: "staff", tint: "#5a2a8a", wclass: "magic", cast: "celestial", matk: 35, mdmg: 30, twoHanded: !0, spd: 1, value: 9e8 },
-  ),
-  (PETS.tumekens_guardian = { name: "Tumeken's guardian", icon: "🐈‍⬛", st: "combat", chance: 0, desc: "+3% combat max hit (ToA pet)" }));
-const RAID_TOA = ["sunvault_sobekar", "sunvault_scarabis", "sunvault_baboonar", "sunvault_akhenon", "sunvault_wardens"],
-  TOA_BASE = {};
-[
-  ["sunvault_sobekar", "Zebak", "🐊", 380, 450, 300, 180, 32, 3, "magic", "ranged"],
-  ["sunvault_scarabis", "Kephri", "🪲", 300, 400, 260, 220, 28, 2.4, "ranged", "magic"],
-  ["sunvault_baboonar", "Ba-Ba", "🐒", 380, 480, 320, 160, 34, 3, "melee", "melee"],
-  ["sunvault_akhenon", "Akkha", "⚱️", 400, 500, 330, 200, 34, 3, "magic", "magic"],
-  ["sunvault_wardens", "Elidinis & Tumeken", "🗿", 900, 1200, 420, 240, 44, 3, "melee", "magic"],
-].forEach(([e, t, a, s, o, n, r, i, c, d, l], p) => {
-  (MON({
-    id: e,
-    name: t,
-    icon: a,
-    lvl: s,
-    hp: o,
-    atk: n,
-    def: r,
-    mh: i,
-    spd: c,
-    weak: d,
-    atype: l,
-    area: "raids",
-    raid: "sunvault",
-    order: p,
-    boss: "sunvault_wardens" === e,
-    minCombat: 100,
-    drops: [],
-  }),
-    (TOA_BASE[e] = { hp: o, atk: n, def: r, mh: i }));
-});
-const TOA_UNIQUES = [
-    ["lanternring", 7],
-    ["pharaoh_fang", 7],
-    ["elidinis_ward", 3],
-    ["sunscale_mask", 2],
-    ["sunscale_body", 2],
-    ["sunscale_chaps", 2],
-    ["tumekens_shadow", 1],
-  ],
-  TOA_COMMON = [
-    ["coins", 3e4, 12e4],
-    ["blood_glyphstone", 100, 400],
-    ["cut_diamond", 3, 8],
-    ["volcanic_bar", 8, 20],
-    ["magic_logs", 20, 60],
-    ["dragon_bones", 5, 15],
-  ];
-function toaScale() {
-  const e = S.raids?.toaLvl || 0,
-    t = 1 + e / 250;
-  for (const a of RAID_TOA) {
-    const s = MONSTER_BY_ID[a],
-      o = TOA_BASE[a];
-    ((s.hp = Math.round(o.hp * t)),
-      (s.atk = Math.round(o.atk * t)),
-      (s.def = Math.round(o.def * (1 + e / 500))),
-      (s.mh = Math.round(o.mh * (1 + e / 400))));
-  }
-}
-((raidKill = ((e) =>
-  function (t) {
-    if ("sunvault" !== t.raid) return e(t);
-    const a = (S.raids ||= {});
-    if ("sunvault_wardens" !== t.id) return ((S.combat.mon = RAID_TOA[t.order + 1]), void (UI.force = !0));
-    ((a.sunvault = (a.sunvault || 0) + 1), track("raid", "sunvault", 1));
-    const s = a.toaLvl || 0,
-      o = [];
-    if (rnd() < 0.1 * (1 + s / 150) * M.luck) {
-      const e = pickWeighted(TOA_UNIQUES);
-      (rareGet(e, 1, "drop"),
-        logItem(e, 1),
-        o.push("💜 " + ITEMS[e].name),
-        (a.toaPurples = (a.toaPurples || 0) + 1),
-        rnd() < (1 / 60) * (1 + s / 300) && givePet("tumekens_guardian"));
-    } else
-      for (let e = 0; e < 2; e++) {
-        const [e, t, a] = TOA_COMMON[randInt(0, TOA_COMMON.length - 1)],
-          n = 1 + s / 300;
-        if ("coins" === e) {
-          const e = Math.round(randInt(t, a) * n);
-          (gainCoins(e), o.push("🪙" + fmt(e)));
-        } else {
-          const s = Math.round(randInt(t, a) * n);
-          (add(e, s), o.push(`${s} × ${ITEMS[e].name}`));
-        }
-      }
-    const n = `⚱️ Tombs of Amascut (level ${s}) complete (${a.sunvault}): ${o.join(", ")}`;
-    (OFF ? OFFLOG.push(n) : (toast(n, o[0]?.startsWith("💜") ? "pet" : "rare", 7e3), SFX.play(o[0]?.startsWith("💜") ? "pet" : "clue")),
-      (S.combat.mon = RAID_TOA[0]),
-      (UI.force = !0));
-  })(raidKill)),
-  (raidPanel = ((e) =>
-    function () {
-      const t = S.raids || {},
-        a = curMon(),
-        s = "sunvault" === a.raid ? a.order : -1,
-        o = t.toaLvl || 0;
-      return (
-        e() +
-        `<div class="panel"><h3>⚱️ Tombs of Amascut <small class="muted">· ${fmt(t.sunvault || 0)} completions · ${fmt(t.toaPurples || 0)} purples</small></h3>\n    <div class="chips">${RAID_TOA.map((e, t) => `<span class="chip ${t < s ? "on" : ""}">${MONSTER_BY_ID[e].icon} ${MONSTER_BY_ID[e].name.split(" ")[0]}${t < s ? " ✔" : ""}</span>`).join("")}</div>\n    <p class="small">Raid level <b class="y">${o}</b>: monsters ×${fmtD(1 + o / 250)} HP · purple chance ×${fmtD(1 + o / 150)} (1/${Math.round(10 / (1 + o / 150))}).</p>\n    <div class="chips">${[0, 100, 200, 300, 400, 500].map((e) => `<button class="chip ${o === e ? "on" : ""}" data-act="sunvault-lvl" data-id="${e}">${e}</button>`).join("")}</div>\n    <p class="muted small">Uniques: Lightbearer, Osmumten's fang, Elidinis' ward, Masori armour and Tumeken's shadow. Requires combat level 100.</p>\n    <button class="btn big" data-act="sunvault-start">${S.combat.fighting && "sunvault" === a.raid ? "Raid in progress…" : "Enter the Tombs"}</button></div>`
-      );
-    })(raidPanel)),
-  (viewCombat = ((e) =>
-    function () {
-      const t = e();
-      if ("minigames" !== (UI.area || curMon().area) || "monsters" !== UI.ctab) return t;
-      const s = S.pc || { pts: 0, games: 0 },
-        o = curMon(),
-        n = voidStyle(),
-        r = `<div class="panel"><h3>🛡️ Pest Control <small class="muted">· ${fmt(s.pts)} points · ${fmt(s.games)} games</small></h3>\n    <p class="small">Destroy the four portals to save the Void Knight. Each win gives <b>12 points</b> and coins. Requires combat 40.</p>\n    <button class="btn big" data-act="pc-start">${S.combat.fighting && "pc" === o.raid ? "Game in progress…" : "Board the lander"}</button>\n    <h3>Void Knight rewards</h3><p class="muted small">Full void (top, robe, gloves + a helm) gives +10% accuracy and damage for that helm's style (ranged +12.5%). Elite void adds +5% more. ${n ? `<span class="y">Active: ${n.s}${n.elite ? " (elite)" : ""}</span>` : ""}</p>\n    <div class="list">${VOID_SET.map(([e, t, , , a]) => `<div class="upg ${have(e) || Object.values(S.equip).includes(e) ? "got" : ""}"><div class="upg-icon">${itemIcon(e)}</div><div class="upg-main"><b>${t}</b><small>${a} points</small></div><button class="btn ${s.pts < a ? "poor" : ""}" data-act="pc-buy" data-id="${e}">Buy</button></div>`).join("")}</div></div>`,
-        i = t.indexOf('<div class="list">');
-      return i > 0 ? t.slice(0, i) + r + t.slice(i) : t + r;
-    })(viewCombat)));
+// v14.84: Void armour, Pest Control and Tombs of Amascut deleted (cut in v14.55).
 const KC_MS = [50, 100, 250, 500, 1e3],
   kcTier = (e) => KC_MS.filter((t) => (S.kills[e.id] || 0) >= t).length;
 ((killMonster = ((e) =>
@@ -395,8 +165,6 @@ const KC_MS = [50, 100, 250, 500, 1e3],
         S.pets.phoenix && (M.rate.fire *= 1.05),
         S.pets.tiny_tempor && (M.rate.fish *= 1.05),
         S.pets.lavaling && (M.rate.mine *= 1.05));
-      const s = voidStyle();
-      s && s.s === wclass() && ((M.capeAcc *= 1.1), (M.dmg *= ("ranged" === s.s ? 1.125 : 1.1) * (s.elite ? 1.05 : 1)));
       for (const e of STATION_ORDER) {
         const a = Math.pow(1.5, t.haste || 0);
         ((M.rate[e] *= a), (M.tap[e] *= a));
@@ -669,28 +437,7 @@ async function cloudDownload() {
         `<div class="panel"><h3>☁️ Cloud save</h3>\n      <p class="muted small">Sync your save between devices with a free private GitHub Gist. Create a token at github.com → Settings → Developer settings → Personal access tokens (classic) with only the <b>gist</b> box ticked, then paste it on each device. The token is stored only on this device.</p>\n      <input id="cloud-token" type="password" class="qty-in" placeholder="GitHub token (ghp_…)" value="${esc(t.token || "")}" autocomplete="off">\n      <input id="cloud-gist" type="text" class="qty-in" placeholder="Gist ID (filled in after first upload)" value="${esc(t.gist || "")}" autocomplete="off">\n      <div class="row-btns"><button class="btn" data-act="cloud-save">💾 Save settings</button><button class="btn" data-act="cloud-up">⬆️ Upload</button><button class="btn" data-act="cloud-down">⬇️ Download</button></div>\n      <label class="toggle"><input type="checkbox" data-act="cloud-auto" ${t.auto ? "checked" : ""}> Auto-upload every 10 minutes</label>\n      ${t.last ? `<p class="muted tiny">Last upload: ${new Date(t.last).toLocaleString()}</p>` : ""}</div>\n    <div class="panel"><h3>📁 Save file</h3>`,
       );
     })(viewSettings)),
-  CLOG.push({
-    id: "sunvault",
-    name: "Tombs of Amascut",
-    icon: "⚱️",
-    cat: "Raids",
-    items: [...TOA_UNIQUES.map((e) => e[0]), "pet:tumekens_guardian"],
-  }),
-  CLOG.push({ id: "pc", name: "Pest Control", icon: "🛡️", cat: "Minigames", items: VOID_SET.map((e) => e[0]) }),
-  CLOG.flatMap((e) => e.items).forEach((e) => CLOG_ITEMS.add(e)),
-  TOA_UNIQUES.forEach(([e]) => (SOURCES[e] ||= []).push("Tombs of Amascut (raid purple)")),
-  VOID_SET.forEach(([e, , , , t]) => (SOURCES[e] ||= []).push(`Pest Control reward shop (${t} points)`)),
   ["prayer_potion", "super_restore"].forEach((e) => (SOURCES[e] ||= []).push("Herblore")),
-  ach("sunvault_1", "Tomb Raider", "Complete the Tombs of Amascut", "⚱️", (e) => (e.S.raids?.sunvault || 0) >= 1, 25),
-  ach(
-    "sunvault_300",
-    "Expert Raider",
-    "Complete a level 300+ Tombs of Amascut",
-    "🏺",
-    (e) => (e.S.raids?.sunvault || 0) >= 1 && (e.S.raids?.toaLvl || 0) >= 300,
-    40,
-  ),
-  ach("void_set", "Knight of the Void", "Wear a full void set", "🛡️", () => !!voidStyle(), 15),
   ach("trans_1", "Beyond the Veil", "Transcend for the first time", "✴️", (e) => (e.S.trans?.count || 0) >= 1, 50));
 for (const e of MONSTERS) MONSTER_BY_ID[e.id] = e;
 Object.keys(ITEMS).forEach((e) => {
@@ -720,7 +467,7 @@ for (const e of [
           (t.off ? 1 : 0) +
           t.prot +
           (t.pot ? 1 : 0) +
-          ("monsters" === UI.ctab ? JSON.stringify(S.pc || {}) + (S.raids?.toaLvl || 0) : "")
+          ""
         );
       }
       return "ascension" === UI.view ? e() + JSON.stringify(S.trans || {}) : e();
@@ -751,35 +498,6 @@ for (const e of [
         case "pr-pot":
           PR().pot = t.checked;
           break;
-        case "pc-start": {
-          const e = curMon();
-          if (S.combat.fighting && "pc" === e.raid) break;
-          (S.combat.fighting && retreat(), (S.combat.mon = PC_RUN[0]), startFight());
-          break;
-        }
-        case "pc-buy": {
-          const e = VOID_SET.find((e) => e[0] === a.id),
-            t = (S.pc ||= { pts: 0, games: 0 });
-          if (t.pts < e[4]) {
-            toast(`You need ${e[4]} Pest Control points.`, "warn");
-            break;
-          }
-          ((t.pts -= e[4]), add(e[0], 1), logItem(e[0], 1), toast(`🛡️ You receive a ${e[1]}.`, "rare"));
-          break;
-        }
-        case "sunvault-lvl":
-          if (S.combat.fighting && "sunvault" === curMon().raid) {
-            toast("Finish or leave the current raid first.", "warn");
-            break;
-          }
-          (((S.raids ||= {}).toaLvl = +a.id), toaScale());
-          break;
-        case "sunvault-start": {
-          const e = curMon();
-          if (S.combat.fighting && "sunvault" === e.raid) break;
-          (S.combat.fighting && retreat(), toaScale(), (S.combat.mon = RAID_TOA[0]), startFight());
-          break;
-        }
         case "trans":
           return (
             openModal(

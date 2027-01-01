@@ -210,15 +210,7 @@ try {
   }
   SOURCES.holy_water = ["Spiritualism Lv 10 · Shrine: Bless Holy Water (Vial of Water + Bones)"];
 } catch (e) {}
-((contracts = ((o) =>
-  function () {
-    const c = o.apply(this, arguments);
-    try {
-      for (const v of Object.values(c || {})) v?.items && (v.items = v.items.filter(([id]) => ITEMS[id] && !ITEMS[id].hidden));
-    } catch (e) {}
-    return c;
-  })(contracts)),
-  (add = ((o) =>
+((add = ((o) =>
     function (id, n, ...r) {
       const it = ITEMS[id];
       if (!(it?.hidden && n > 0) || /^__/.test(id) || "misc" === it.cat || "emblem" === it.kind) return o.call(this, id, n, ...r);

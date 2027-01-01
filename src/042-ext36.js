@@ -7,8 +7,7 @@ function offlineParts() {
   const e = [["Base", 4]];
   (has("long_rest") && e.push(["🛏️ Feather Bed", 2]),
     nightLvl() && e.push(["🌙 Night shift", NIGHT.hours * nightLvl()]),
-    perk("tireless") && e.push(["⏳ Tireless (essence)", 2 * perk("tireless")]),
-    room("portal") && e.push(["🌀 Portal chamber", 2 * room("portal")]));
+    perk("tireless") && e.push(["⏳ Tireless (essence)", 2 * perk("tireless")]));
   const t = S.trans?.perks?.timeless || 0;
   (t && e.push(["✴️ Timeless", 6 * t]), "function" == typeof relicOn && relicOn("fairy") && e.push(["🧚 Fairy's Flight", 4]));
   const s = permBuffs().reduce((e, t) => e + (t.offline || 0), 0);
@@ -32,8 +31,6 @@ function nightPanel() {
     e && ((e.desc = "Offline progress limit +2h"), (e.cost = 25e4), (e.eff = { type: "offline", hours: 2 }));
     const t = ASC_PERKS.find((e) => "tireless" === e.id);
     t && (t.desc = (e) => `+${2 * e}h offline progress`);
-    const s = HOUSE.find((e) => "portal" === e.id);
-    s && (s.desc = (e) => `+${2 * e}h offline progress`);
     const r = ("undefined" != typeof TRANS_PERKS ? TRANS_PERKS : []).find((e) => "timeless" === e.id);
     r && (r.desc = (e) => `+${6 * e}h offline progress`);
     const a = RELICS.flat(2).find((e) => e && "fairy" === e.id);

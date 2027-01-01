@@ -279,7 +279,7 @@ const profStore = () => (S.prof ||= {}),
     try {
       rk = rankOf(STATIONS[a?.st]?.skill);
     } catch (e) {}
-    return 100 + 10 * Math.min(18, rk || 0) + 10 * (S?.trans?.count || 0);
+    return 100 + 20 * Math.min(18, rk || 0) + 10 * (S?.trans?.count || 0); // v14.98: +20 per AC (was +10)
   },
   PROF_GRP = {};
 function profGroupKey(a) {
@@ -674,7 +674,7 @@ function profMigrateGroups() {
           (box.querySelector(".pf-bar i").style.width = (100 * P.f).toFixed(1) + "%"));
         const lvChanged = box.dataset.l !== String(P.L);
         ((box.dataset.l = P.L),
-          lvChanged && (box.querySelector(".pf-perks").innerHTML = P.txt + (P.next ? ` · <em>next ${P.next}</em>` : "")));
+          lvChanged && ((box.querySelector(".pf-perks").innerHTML = P.txt + (P.next ? ` · <em>next ${P.next}</em>` : "")), "function" == typeof cpPerks && cpPerks()));
       } catch (e) {}
       return r;
     })(liveUpdate)));

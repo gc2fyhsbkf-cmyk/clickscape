@@ -93,14 +93,6 @@ VIEWS.skills = ((o) =>
       return h.replace(
         /<button class="skill-cell([^"]*)" data-act="skill" data-id="([a-z_]+)">([\s\S]*?)<span class="sc-name">([^<]*)<\/span>/g,
         (m, c, sk, mid, name) => {
-          try {
-            (LV[sk] || 1) >= (MAX_LVL[sk] || 99) &&
-              ("undefined" == typeof PACE_CB || !PACE_CB.has(sk)) &&
-              (mid = mid.replace(
-                /(<span class="sc-icon">[\s\S]*?)(<\/span>)/,
-                '$1<span class="sc-asc" title="At the level cap: this skill can ascend (bring its tribute)">🌀</span>$2',
-              ));
-          } catch (e) {}
           const tags = SC_TAGS.map((f) => {
             try {
               return f(sk) || "";

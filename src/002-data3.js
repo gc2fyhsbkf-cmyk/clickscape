@@ -421,8 +421,6 @@ const staff = (e, a, t, r, o, i, l, n = {}) =>
 (staff("staff_of_fire", "Staff of fire", 8, 0, null, "staff", "#d04010", { value: 500 }),
   staff("fire_battlestaff", "Fire battlestaff", 12, 0, { magic: 30 }, "staff", "#e05a10", { value: 4e3 }),
   staff("mystic_fire_staff", "Mystic fire staff", 15, 5, { magic: 40 }, "staff", "#ff7a2a", { value: 15e3 }),
-  staff("ahrims_staff", "Ahrim's staff", 15, 5, { magic: 70, attack: 70 }, "staff", "#4a4a5a", { rare: !0, value: 3e5, set: "ysolde" }),
-  staff("staff_of_the_dead", "Staff of the dead", 17, 15, { magic: 75, attack: 75 }, "staff", "#3a8a3a", { rare: !0, value: 6e6 }),
   staff("tidecaller_trident", "Trident of the seas", 25, 0, { magic: 75 }, "trident", "#2a8ac8", {
     rare: !0,
     cast: "trident",
@@ -676,163 +674,7 @@ const BOWS = [
   ),
   STATION_ACTIONS.fletch.sort((e, a) => e.lvl - a.lvl),
   STATION_ACTIONS.anvil.sort((e, a) => e.lvl - a.lvl));
-const BARROWS = [
-    {
-      id: "ysolde",
-      name: "Ahrim the Blighted",
-      icon: "🧙",
-      hue: 230,
-      style: "magic",
-      pieces: [
-        ["ahrims_hood", "hood", "head", "hat"],
-        ["ahrims_robetop", "robetop", "body", "robe"],
-        ["ahrims_robeskirt", "robeskirt", "legs", "robeskirt"],
-        ["ahrims_staff"],
-      ],
-      eff: "25% chance to hit 30% harder (magic)",
-    },
-    {
-      id: "ronbark",
-      name: "Dharok the Wretched",
-      icon: "🧟",
-      style: "melee",
-      pieces: [
-        ["dharoks_helm", "helm", "head", "full_helm"],
-        ["dharoks_platebody", "platebody", "body", "platebody"],
-        ["dharoks_platelegs", "platelegs", "legs", "platelegs"],
-        ["dharoks_greataxe", "greataxe", "weapon", "battleaxe"],
-      ],
-      eff: "Hits harder the lower your health",
-    },
-    {
-      id: "blightpain",
-      name: "Guthan the Infested",
-      icon: "🧟",
-      hue: 90,
-      style: "melee",
-      pieces: [
-        ["guthans_helm", "helm", "head", "full_helm"],
-        ["guthans_platebody", "platebody", "body", "platebody"],
-        ["guthans_chainskirt", "chainskirt", "legs", "platelegs"],
-        ["guthans_warspear", "warspear", "weapon", "spear"],
-      ],
-      eff: "25% chance to heal the damage you deal",
-    },
-    {
-      id: "brakka",
-      name: "Karil the Tainted",
-      icon: "🧝",
-      hue: 0,
-      style: "ranged",
-      pieces: [
-        ["karils_coif", "coif", "head", "coif"],
-        ["karils_leathertop", "leathertop", "body", "dhidebody"],
-        ["karils_leatherskirt", "leatherskirt", "legs", "chaps"],
-        ["karils_crossbow", "crossbow", "weapon", "crossbow"],
-      ],
-      eff: "25% chance to fire a second bolt",
-    },
-    {
-      id: "hvarak",
-      name: "Torag the Corrupted",
-      icon: "🧟",
-      hue: 200,
-      style: "melee",
-      pieces: [
-        ["torags_helm", "helm", "head", "full_helm"],
-        ["torags_platebody", "platebody", "body", "platebody"],
-        ["torags_platelegs", "platelegs", "legs", "platelegs"],
-        ["torags_hammers", "hammers", "weapon", "maul"],
-      ],
-      eff: "Take 10% less damage",
-    },
-    {
-      id: "trindf",
-      name: "Verac the Defiled",
-      icon: "🧟",
-      hue: 300,
-      style: "melee",
-      pieces: [
-        ["veracs_helm", "helm", "head", "full_helm"],
-        ["veracs_brassard", "brassard", "body", "platebody"],
-        ["veracs_plateskirt", "plateskirt", "legs", "platelegs"],
-        ["veracs_flail", "flail", "weapon", "maul"],
-      ],
-      eff: "25% chance for a hit to ignore defence",
-    },
-  ],
-  BARROWS_TINT = { ysolde: "#4a4a5e", ronbark: "#4e4a40", blightpain: "#4a5a40", brakka: "#5a4a3a", hvarak: "#50505a", trindf: "#4e3e4e" };
-BARROWS.forEach((e) => {
-  const a = BARROWS_TINT[e.id],
-    t = e.name.split(" ")[0] + "'s ";
-  e.pieces.forEach(([r, o, i, l]) => {
-    if ("ahrims_staff" === r) return;
-    const n = t + o;
-    if ("weapon" === i) {
-      const t = {
-        dharoks_greataxe: [103, 105, 1.4, !0],
-        guthans_warspear: [75, 75, 1.1, !0],
-        torags_hammers: [68, 72, 1, !0],
-        veracs_flail: [68, 72, 1, !1],
-      }[r];
-      "karils_crossbow" === r
-        ? gear(
-            r,
-            n,
-            "weapon",
-            [0, 0, 0],
-            { ranged: 70 },
-            { kind: l, tint: a, ratk: 84, wclass: "ranged", ammo: "bolt", ammoCap: 7, spd: 0.85, twoHanded: !0, set: e.id, value: 4e5 },
-          )
-        : gear(
-            r,
-            n,
-            "weapon",
-            [t[0], t[1], 0],
-            { attack: 70, strength: 70 },
-            { kind: l, tint: a, spd: t[2], twoHanded: t[3], set: e.id, spear: "guthans_warspear" === r, value: 5e5 },
-          );
-    } else
-      "magic" === e.style
-        ? gear(
-            r,
-            n,
-            i,
-            [0, 0, { head: 15, body: 52, legs: 33 }[i]],
-            { magic: 70, defence: 70 },
-            { kind: l, tint: a, matk: { head: 6, body: 30, legs: 22 }[i], set: e.id, value: 4e5 },
-          )
-        : "ranged" === e.style
-          ? gear(
-              r,
-              n,
-              i,
-              [0, 0, { head: 18, body: 60, legs: 34 }[i]],
-              { ranged: 70, defence: 70 },
-              { kind: l, tint: a, ratk: { head: 7, body: 30, legs: 17 }[i], set: e.id, value: 4e5 },
-            )
-          : gear(r, n, i, [0, 0, { head: 45, body: 82, legs: 79 }[i]], { defence: 70 }, { kind: l, tint: a, set: e.id, value: 6e5 });
-  });
-});
-const BARROWS_PIECES = BARROWS.flatMap((e) => e.pieces.map((e) => e[0]));
-BARROWS.forEach((e, a) =>
-  MONSTERS.push({
-    id: "crypt_" + e.id,
-    name: e.name,
-    icon: e.icon,
-    hue: e.hue,
-    lvl: [98, 115, 115, 98, 115, 115][a],
-    hp: 100,
-    atk: 100,
-    def: 100,
-    mh: 22 + (a % 3),
-    spd: 2.4,
-    area: "minigames",
-    crypt: e.id,
-    weak: "magic" === e.style ? "melee" : (e.style, "magic"),
-    drops: [],
-  }),
-);
+// v14.84: Barrows (crypt brothers, their sets and the chest) deleted (cut in v14.55).
 const THIEVING = [
   { id: "man", name: "Pickpocket man", lvl: 1, xp: 8, hp: 3, coins: [3, 3], icon: "🧑", loot: [], clue: ["easy", 1 / 150] },
   { id: "cake_stall", name: "Cake stall", lvl: 5, xp: 16, hp: 4, icon: "🍰", loot: [["cake", 1, 1, 1]] },
@@ -1004,101 +846,8 @@ Object.entries(CLUE_TIERS).forEach(([e, a]) =>
 );
 const cosmetic = (e, a, t, r, o, i = [0, 0, 0], l = {}) =>
   gear(e, a, t, i, l.req || null, { kind: r, tint: o, cosmetic: !0, rare: !0, value: l.value || 5e4, ...l });
-(cosmetic("highwayman_mask", "Highwayman mask", "head", "hat", "#2a2a2a"),
-  cosmetic("blue_beret", "Blue beret", "head", "hat", "#2a4ab8"),
-  cosmetic("bobs_shirt", "Bob's red shirt", "body", "robe", "#c8302a"),
-  cosmetic("team_cape", "Team cape", "cape", "cape", "#2a8a3a"),
-  cosmetic("black_cane", "Black cane", "weapon", "staff", "#1a1a1a", [4, 4, 0], { value: 3e4 }),
-  cosmetic("ranger_boots", "Ranger boots", "feet", "boots", "#3a7a3a", [0, 0, 4], { ratk: 8, value: 4e6 }),
-  cosmetic("wizard_boots", "Wizard boots", "feet", "boots", "#2a3a9a", [0, 0, 2], { matk: 5, value: 2e6 }),
-  cosmetic("red_headband", "Red headband", "head", "hat", "#c8302a"),
-  cosmetic("ancientmetal_platebody_g", "Adamant platebody (g)", "body", "platebody", "#2e6a3a", [0, 0, 45], {
-    req: { defence: 30 },
-    trim: "#e8c030",
-    value: 1e6,
-  }),
-  cosmetic("ancientmetal_kiteshield_g", "Adamant kiteshield (g)", "shield", "kiteshield", "#2e6a3a", [0, 0, 25], {
-    req: { defence: 30 },
-    trim: "#e8c030",
-    value: 6e5,
-  }),
-  cosmetic("robin_hood_hat", "Robin hood hat", "head", "hat", "#4a8a2a", [0, 0, 4], { ratk: 8, req: { ranged: 40 }, value: 6e6 }),
-  cosmetic("volcanic_full_helm_g", "Rune full helm (g)", "head", "full_helm", "#3aa4b4", [0, 0, 18], {
-    req: { defence: 40 },
-    trim: "#e8c030",
-    value: 3e6,
-  }),
-  cosmetic("volcanic_platebody_g", "Rune platebody (g)", "body", "platebody", "#3aa4b4", [0, 0, 54], {
-    req: { defence: 40 },
-    trim: "#e8c030",
-    value: 8e6,
-  }),
-  cosmetic("volcanic_platelegs_g", "Rune platelegs (g)", "legs", "platelegs", "#3aa4b4", [0, 0, 36], {
-    req: { defence: 40 },
-    trim: "#e8c030",
-    value: 6e6,
-  }),
-  cosmetic("volcanic_kiteshield_g", "Rune kiteshield (g)", "shield", "kiteshield", "#3aa4b4", [0, 0, 30], {
-    req: { defence: 40 },
-    trim: "#e8c030",
-    value: 5e6,
-  }),
-  cosmetic("pirate_hat", "Pirate hat", "head", "hat", "#2a2a2a"),
-  cosmetic("third_age_full_helmet", "3rd age full helmet", "head", "full_helm", "#e8e8f0", [0, 0, 47], {
-    req: { defence: 65 },
-    trim: "#e8c030",
-    value: 12e7,
-  }),
-  cosmetic("third_age_platebody", "3rd age platebody", "body", "platebody", "#e8e8f0", [0, 0, 96], {
-    req: { defence: 65 },
-    trim: "#e8c030",
-    value: 3e8,
-  }),
-  cosmetic("third_age_platelegs", "3rd age platelegs", "legs", "platelegs", "#e8e8f0", [0, 0, 78], {
-    req: { defence: 65 },
-    trim: "#e8c030",
-    value: 25e7,
-  }),
-  cosmetic("third_age_kiteshield", "3rd age kiteshield", "shield", "kiteshield", "#e8e8f0", [0, 0, 63], {
-    req: { defence: 65 },
-    trim: "#e8c030",
-    value: 4e8,
-  }),
-  cosmetic("third_age_range_top", "3rd age range top", "body", "dhidebody", "#e8e8f0", [0, 0, 55], {
-    ratk: 30,
-    req: { ranged: 65, defence: 45 },
-    trim: "#3a7ab8",
-    value: 2e8,
-  }),
-  cosmetic("third_age_robe_top", "3rd age robe top", "body", "robe", "#e8e8f0", [0, 0, 26], {
-    matk: 24,
-    req: { magic: 65, defence: 30 },
-    trim: "#3a7ab8",
-    value: 15e7,
-  }),
-  cosmetic("third_age_pickaxe", "3rd age pickaxe", "pickaxe", "pickaxe", "#e8e8f0", [0, 0, 0], {
-    cat: "tool",
-    mult: 11,
-    req: { mining: 61 },
-    trim: "#e8c030",
-    value: 1e9,
-  }),
-  cosmetic("gilded_scimitar", "Gilded scimitar", "weapon", "scimitar", "#e8c030", [45, 44, 0], { req: { attack: 40 }, value: 2e7 }));
-const CLUE_UNIQUES = {
-    easy: ["highwayman_mask", "blue_beret", "bobs_shirt", "team_cape", "black_cane"],
-    medium: ["ranger_boots", "wizard_boots", "red_headband", "ancientmetal_platebody_g", "ancientmetal_kiteshield_g"],
-    hard: ["robin_hood_hat", "volcanic_full_helm_g", "volcanic_platebody_g", "volcanic_platelegs_g", "volcanic_kiteshield_g", "pirate_hat"],
-    elite: [
-      "third_age_full_helmet",
-      "third_age_platebody",
-      "third_age_platelegs",
-      "third_age_kiteshield",
-      "third_age_range_top",
-      "third_age_robe_top",
-      "third_age_pickaxe",
-      "gilded_scimitar",
-    ],
-  },
+// v14.86: the riddle boxes' borrowed uniques (third age, trims, berets...) deleted (cut in v14.55).
+const CLUE_UNIQUES = { easy: [], medium: [], hard: [], elite: [] },
   CLUE_COMMON = {
     easy: [
       ["coins", 50, 400],
@@ -1468,8 +1217,6 @@ const ACHIEVEMENTS = [],
     (e) => Object.values(e.S.clues.done).reduce((e, a) => e + a, 0) >= 50,
     4,
   ),
-  ach("barrows1", "Crypt raider", "Open the Barrows chest", "⚱️", (e) => (e.S.crypt.chests || 0) >= 1, 2),
-  ach("crypt_set", "Full set", "Wear a complete Barrows set", "🧟", (e) => e.fullBarrows, 3),
   ach("pet1", "Something is following you", "Get your first pet", "🐾", (e) => Object.keys(e.S.pets).length >= 1, 2),
   ach("pet10", "Menagerie", "Own 10 pets", "🦁", (e) => Object.keys(e.S.pets).length >= 10, 5),
   ach("godsword", "Divine weapon", "Assemble a godsword", "🗡️", (e) => e.owns((e) => "godsword" === e.kind), 3),

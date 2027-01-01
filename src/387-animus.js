@@ -88,9 +88,16 @@ function dmSpend() {
       const { xp: xp, n: n } = dmWorkDone(l);
       return (xp > 0 && gainXP("darkmagic", xp * (i || 1)), n || 0);
     })(doYield)));
+let DM_WORK_BUSY = !1;
 const dmWork = () => {
-  const f = dmA().cur.find((q) => q && ITEMS[q.id] && dmFuelLeft(q) > 0);
-  return f ? Math.max(1, 1.6 * dmCx(f.id)) : 5;
+  if (DM_WORK_BUSY) return 5; // v15.02: anything this reads may ask a burn's work again (item values, rates): never re-enter
+  DM_WORK_BUSY = !0;
+  try {
+    const f = dmA().cur.find((q) => q && ITEMS[q.id] && dmFuelLeft(q) > 0);
+    return f ? Math.max(1, 1.6 * dmCx(f.id)) : 5;
+  } finally {
+    DM_WORK_BUSY = !1;
+  }
 };
 function dmWorkDone(l) {
   const e = dmA(),

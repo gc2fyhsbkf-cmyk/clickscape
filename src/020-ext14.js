@@ -231,102 +231,9 @@ const capText = () => `${99 + capBonus()} / ${120 + capBonus()}`,
   FOODS.sort((e, a) => ITEMS[a].heal - ITEMS[e].heal),
   METALS.push(
     ...ATIERS.map((e) => ({ id: e.id, name: e.name, tint: e.tint, lvl: e.lvl, tier: e.tier, eq: e.lvl - 20, bv: e.bv, fxp: e.fxp })),
-  ),
-  addSkill("sailing", "Sailing", "⛵", "#2a6ab8"),
-  addStation(
-    "harbour",
-    { skill: "sailing", name: "Harbour", verb: "Sail", worker: "Deckhand", wicon: "🧑‍✈️", wbase: 60, upg: "Navigator's" },
-    "hunt",
-  ),
-  STATION_ORDER.splice(STATION_ORDER.indexOf("harbour"), 1),
-  STATION_ORDER.splice(STATION_ORDER.indexOf("hunt") + 1, 0, "harbour"),
-  SKILL_ORDER.splice(SKILL_ORDER.indexOf("sailing"), 1),
-  SKILL_ORDER.splice(SKILL_ORDER.indexOf("hunter") + 1, 0, "sailing"),
-  [
-    ["trade_goods", "Trade goods", 180, "crate", "#a87a4a"],
-    ["pirate_doubloon", "Pirate doubloon", 1500, "emblem", "#ffd84a"],
-    ["sea_salvage", "Sea salvage", 1, "crate", "#3a6a8a"],
-    ["dragon_metal_shard", "Dragon metal shard", 6e4, "shard", "#c83a2a"],
-    ["voidborn_pearl", "Abyssal pearl", 25e4, "orb", "#3a3a8a"],
-    ["star_coral", "Star coral", 9e5, "material", "#ff8ac8"],
-  ].forEach(([e, a, t, r, i]) => it7(e, a, t, r, i, { cat: "sea_salvage" === e ? "misc" : "drop", open: "sea_salvage" === e })),
-  [
-    ["sl_trade", "Coastal trade run", 1, 30, 6, { trade_goods: 1 }],
-    ["sl_trawler", "Fishing trawler", 15, 55, 8, { raw_swordfish: 2 }],
-    ["sl_pirates", "Hunt pirates", 35, 110, 11, { pirate_doubloon: 1 }],
-    ["sl_salvage", "Deep sea salvage", 55, 180, 14, { sea_salvage: 1 }],
-    ["sl_dragon", "Voyage to Dragon Isle", 75, 300, 20, { dragon_metal_shard: 1 }],
-    ["sl_trench", "Abyssal trench dive", 100, 520, 28, { voidborn_pearl: 1 }],
-    ["sl_star", "Celestial sea", 130, 900, 36, { star_coral: 1 }],
-    ["sl_leviathan", "Hunt the Leviathan", 170, 1600, 48, { leviathan_scale: 1 }],
-  ].forEach(([e, a, t, r, i, n]) => A7({ id: e, st: "harbour", name: a, lvl: t, xp: r, hp: i, out: n, icon: Object.keys(n)[0] })),
-  (PETS.seagull = { name: "Gull", icon: "🕊️", st: "harbour", chance: 1 / 4e3, desc: "+10% Sailing speed" }));
-const SHIP = [
-    ["hull", "🛶 Hull", "Sailing speed +20% per level", { birch_plank: 50, redmaple_plank: 20 }],
-    ["sails", "⛵ Sails", "Voyages bring back +15% cargo per level", { silk: 40, bowstring: 20 }],
-    ["cannon", "💣 Cannons", "Rare cargo +25% per level", { steel_bar: 40, volcanic_bar: 5 }],
-  ],
-  shipLvl = (e) => S.ship?.[e] || 0,
-  shipCost = (e, a) => ({
-    coins: Math.round(2e5 * Math.pow(5, a)),
-    items: Object.fromEntries(Object.entries(SHIP.find((a) => a[0] === e)[3]).map(([e, t]) => [e, Math.round(t * Math.pow(2, a))])),
-  });
-function shipPanel() {
-  return `<div class="panel"><h3>🚢 Your ship</h3>${SHIP.map(([e, a, t]) => {
-    const r = shipLvl(e),
-      i = shipCost(e, r),
-      n = S.coins >= i.coins && Object.entries(i.items).every(([e, a]) => have(e) >= a);
-    return `<div class="upg"><div class="upg-icon">${a.split(" ")[0]}</div><div class="upg-main"><b>${a} ${r}/10</b><small>${t} (now +${r * ("hull" === e ? 20 : "sails" === e ? 15 : 25)}%)</small>\n      ${
-      r < 10
-        ? `<small>🪙${fmt(i.coins)} · ${Object.entries(i.items)
-            .map(([e, a]) => `<span class="${have(e) >= a ? "" : "cb-red"}">${fmt(a)} ${ITEMS[e].name.toLowerCase()}</span>`)
-            .join(" · ")}</small>`
-        : ""
-    }</div>\n      ${r < 10 ? `<button class="btn ${n ? "" : "poor"}" data-act="ship-up" data-id="${e}">Upgrade</button>` : '<span class="y">MAX</span>'}</div>`;
-  }).join(
-    "",
-  )}\n    <p class="muted small">The ship is kept through ascension. Voyages also carry exotic materials for Godforged smithing (Leviathan scales) and ship upgrades.</p></div>`;
-}
-((CRATES.sea_salvage = {
-  loot: [
-    ["coins", 2e3, 15e3],
-    ["volcanic_bar", 1, 3],
-    ["cut_diamond", 1, 3],
-    ["dragon_metal_shard", 1, 2],
-    ["clue_hard", 1, 1],
-    ["voidborn_pearl", 0, 0],
-  ],
-}),
-  (doYield = ((e) =>
-    function (a, t, r, i) {
-      const n = e(a, t, r, i);
-      if ("harbour" === a && n > 0) {
-        const e = rollCount(n, 0.15 * shipLvl("sails"));
-        if (e) for (const a in t.out) add(a, t.out[a] * e);
-        if (rollCount(n, (1 / 400) * M.luck * (1 + 0.25 * shipLvl("cannon")))) {
-          const e = pickWeighted([
-            ["clue_elite", 4],
-            ["voidborn_pearl", 2],
-            ["leviathan_scale", LV.sailing >= 120 ? 1 : 0],
-            ["mystery_box", 6],
-          ]);
-          (add(e, 1), OFF || toast(`⛵ Rare cargo: <b>${ITEMS[e].name}</b>!`, "rare"));
-        }
-      }
-      return n;
-    })(doYield)),
-  (recalc4 = ((e) =>
-    function () {
-      if ((e(), !S.asc || !M.rate.harbour)) return;
-      const a = 1 + 0.2 * shipLvl("hull");
-      ((M.rate.harbour *= a), (M.tap.harbour *= a));
-    })(recalc4)),
-  (viewSkill = ((e) =>
-    function () {
-      const a = e();
-      return "sailing" === UI.skill ? a.replace('<div class="list">', shipPanel() + '<div class="list">') : a;
-    })(viewSkill)),
-  (VIEWS.skill = viewSkill),
+  ));
+// v14.84: Sailing (Harbour, voyages, the ship) deleted (the fleet, cut in v14.55).
+((VIEWS.skill = viewSkill),
   MON({
     id: "rift_depths",
     name: "Depth guardian",
@@ -585,14 +492,6 @@ const relicLvl = (e) => Math.min(3, 1 + Math.floor((S.lifetime.relicUse?.[e] || 
     untradeable: !0,
     value: 1,
   }),
-  gear("hellsgate_totality_cape", "Infernal max cape", "cape", [6, 10, 15], null, {
-    kind: "cape",
-    tint: "#b8180c",
-    trim: "#ffffff",
-    perk: "max",
-    untradeable: !0,
-    value: 1,
-  }),
   RECIPES.push(
     { out: "corrupted_warped_bow", inp: { warped_bow: 1, echo_shard: 200 } },
     ...["full_helm", "platebody", "platelegs"]
@@ -657,13 +556,6 @@ const UPKEEP = (e) => {
     })(openItemModal)),
   (function () {
     (CLOG.push({
-      id: "sailing",
-      name: "Sailing",
-      icon: "⛵",
-      cat: "Skilling",
-      items: ["pirate_doubloon", "dragon_metal_shard", "voidborn_pearl", "star_coral", "leviathan_scale", "pet:seagull"],
-    }),
-      CLOG.push({
         id: "upgrades",
         name: "Item upgrades",
         icon: "✨",
@@ -685,7 +577,6 @@ const UPKEEP = (e) => {
               .join(" + ")}`,
           ));
       }),
-      ach("sail_50", "Seafarer", "Reach Sailing 50", "⛵", (e) => e.LV.sailing >= 50, 10),
       ach("depth_50", "Into the Abyss", "Reach Rift depth 50", "🕳️", (e) => (e.S.lifetime.depthBest || 0) >= 50, 30),
       ach("prestige_1", "Again!", "Prestige a skill", "⭐", (e) => Object.keys(e.S.lifetime.prest || {}).length >= 1, 20),
       ach(
@@ -715,22 +606,6 @@ for (const e of Object.keys(ITEMS)) {
       const t = a.dataset;
       let r = !0;
       switch (t.act) {
-        case "ship-up": {
-          const e = t.id,
-            a = shipLvl(e);
-          if (a >= 10) break;
-          const r = shipCost(e, a);
-          if (S.coins < r.coins || !Object.entries(r.items).every(([e, a]) => have(e) >= a)) {
-            toast("You don’t have everything for that upgrade.", "warn");
-            break;
-          }
-          ((S.coins -= r.coins),
-            Object.entries(r.items).forEach(([e, a]) => remove(e, a)),
-            ((S.ship ||= {})[e] = a + 1),
-            recalc(),
-            toast(`🚢 ${SHIP.find((a) => a[0] === e)[1]} upgraded to ${a + 1}!`, "rare"));
-          break;
-        }
         case "prestige":
           return (
             openModal(

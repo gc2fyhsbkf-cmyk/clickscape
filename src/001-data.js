@@ -709,8 +709,6 @@ const GOD_TINT = { orum: "#8a7440", seraphae: "#e0cc80", kaelth: "#dcdcec", mort
     { defence: 65 },
     { kind: "platebody", tint: GOD_TINT.orum, value: 18e6 },
   ),
-  gear("orum_tassets", "Bandos tassets", "legs", [0, 2, 71], { defence: 65 }, { kind: "platelegs", tint: GOD_TINT.orum, value: 25e6 }),
-  gear("orum_boots", "Bandos boots", "feet", [0, 2, 20], { defence: 65 }, { kind: "boots", tint: GOD_TINT.orum }),
   gear(
     "seraphae_helmet",
     "Armadyl helmet",
@@ -735,9 +733,6 @@ const GOD_TINT = { orum: "#8a7440", seraphae: "#e0cc80", kaelth: "#dcdcec", mort
     { defence: 70, ranged: 70 },
     { kind: "chaps", tint: GOD_TINT.seraphae, ratk: 20, value: 3e7 },
   ),
-  gear("titan_full_helm", "Torva full helm", "head", [8, 8, 62], { defence: 80 }, { kind: "full_helm", tint: "#43404e", value: 12e7 }),
-  gear("titan_platebody", "Torva platebody", "body", [12, 8, 120], { defence: 80 }, { kind: "platebody", tint: "#43404e", value: 18e7 }),
-  gear("titan_platelegs", "Torva platelegs", "legs", [8, 6, 88], { defence: 80 }, { kind: "platelegs", tint: "#43404e", value: 15e7 }),
   gear(
     "helm_of_neitiznot",
     "Helm of Neitiznot",
@@ -821,7 +816,6 @@ const GOD_TINT = { orum: "#8a7440", seraphae: "#e0cc80", kaelth: "#dcdcec", mort
     { attack: 80, defence: 80 },
     { kind: "gloves", tint: "#4a6a2a", value: 2e7 },
   ),
-  gear("skyhunter_vambraces", "Zaryte vambraces", "hands", [18, 2, 8], { defence: 80 }, { kind: "gloves", tint: "#6a3a8a", value: 6e7 }),
   gear("volcanic_boots", "Rune boots", "feet", [0, 0, 12], { defence: 40 }, { kind: "boots", tint: "#3aa4b4", value: 9e3 }),
   gear("dragon_boots", "Dragon boots", "feet", [0, 4, 16], { defence: 60 }, { kind: "boots", tint: "#b3261e", value: 3e5 }),
   gear(

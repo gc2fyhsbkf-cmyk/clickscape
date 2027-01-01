@@ -169,15 +169,7 @@ function shrinePanel() {
                   ? (M.xp *= a)
                   : "luck" === s.type && (M.luck *= a);
       }
-  })(recalc4)),
-  (viewHouse = ((e) =>
-    function () {
-      return e() + shrinePanel();
-    })(viewHouse)),
-  (VIEWS.house = ((e) =>
-    function () {
-      return rebrand(e());
-    })(viewHouse)));
+  })(recalc4)));
 for (const e of SHRINES)
   ((SOURCES[e.mat] ||= []).push(`Builds the Shrine of the ${e.name} (House)`),
     e.arts.forEach((t) => (SOURCES[t] ||= []).push(`Offer at the Shrine of the ${e.name} (House)`)));

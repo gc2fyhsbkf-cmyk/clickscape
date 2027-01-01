@@ -105,8 +105,8 @@ const homeSec = (e, t) => (t ? `<h3 class="home-sec">${e}</h3>${t}` : "");
       return "home" === UI.view ? e() + "|" + new Date().getHours() + "|" + (UI.skill || "") + JSON.stringify(S.equip) : e();
     })(viewSig)));
 const MORE_GROUPS = [
-    ["🗺️ Adventures", ["season", "expeditions", "quests", "diaries", "clue", "worldboss", "academy"]],
-    ["💰 Work & trade", ["contracts", "commissions"]],
+    ["🗺️ Adventures", ["season", "quests", "diaries", "clue", "worldboss", "academy"]],
+    ["💰 Work & trade", ["commissions"]],
     ["🌀 Progression", ["ascension", "transcend", "apotheosis", "house", "character", "costume"]],
     ["🏆 Goals & collections", ["challenges", "achievements", "clog", "collections", "bestiary", "pets"]],
     ["📊 Stats & history", ["stats", "records", "tracker", "msglog"]],
@@ -117,7 +117,6 @@ const MORE_GROUPS = [
     [/trading post|grand exchange/i, "ge"],
     [/transcend/i, "transcend"],
     [/apotheosis/i, "apotheosis"],
-    [/expedition/i, "expeditions"],
   ];
 function regroupMore(e) {
   const t = document.createElement("template");

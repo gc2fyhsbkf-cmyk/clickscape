@@ -303,7 +303,7 @@ try {
   for (const t in CRATES) CRATES[t].loot && (CRATES[t].loot = gLoot(CRATES[t].loot));
 } catch (t) {}
 try {
-  for (const t of [DROP_BANDS, TOA_COMMON, TOB_COMMON])
+  for (const t of [DROP_BANDS])
     Array.isArray(t) &&
       t.forEach((e, o) => {
         Array.isArray(e) && (t[o] = gLoot([e])[0]);

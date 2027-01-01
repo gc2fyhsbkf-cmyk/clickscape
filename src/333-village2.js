@@ -60,7 +60,7 @@ function vxShow(id, rowText) {
             (out.appendChild(pic),
             out.insertAdjacentHTML(
               "beforeend",
-              '<p class="muted small vx-cap">Tap a house to open it. Each house holds the workers of its stations; build it up with planks and stone, and Carpentry stars raise the worker cap too.</p>',
+              '<p class="muted small vx-cap">Tap a house to open it. Each house holds the workers of its stations; build it up with planks, stone and totems, and Carpentry stars raise the worker cap too.</p>',
             )),
           rep && out.appendChild(rep),
           grid && out.appendChild(grid),

@@ -22,11 +22,28 @@ try { for (const t in CLUE_TIERS) CLUE_TIERS[t].rare = 0; } catch (e) {}
 regionOf = ((o) => function (m) { return m && CUT_MON.has(m.id) ? null : o.apply(this, arguments); })(regionOf);
 try { for (const k in REG_CACHE) delete REG_CACHE[k]; } catch (e) {}
 canFight = ((o) => function (m) { return m && CUT_MON.has(m.id) ? 'This foe is gone for now.' : o.apply(this, arguments); })(canFight);
-// 4 · nothing from the cut content can come in any more: it arrives as its coin value instead
-add = ((o) => function (id, n) {
-  if (CUT_ITEMS.has(id) && n > 0) { try { S.coins += Math.round(Math.min(ITEMS[id].value || 0, 1e6) * n); } catch (e) {} return; }
-  return o.apply(this, arguments);
-})(add);
+// 4 · v14.84: the cut content is deleted, not hidden: its monsters (the 5 Divine War bosses and every raid, crypt, cave,
+// siege and trial foe), their unique items and the riddle boxes' borrowed uniques. No coins for owned copies (beta rule).
+const CUT_IDS = /^(orum|seraphae|kaelth|mortis)_key_piece$|^(pc_points|gladiator_torso|penance_gloves|fighter_hat|hellsgate_totality_cape)$|^(warden_|elite_warden_|sanguine_|arbiter_|echo_(bow|blade|staff)_skin$|bu_(nyxara|grukk|kreearra|lyra|krazh)_)|^(avernic_defender|crimson_rapier|crimsonstaff_staff|scythe_of_pain|ahrims_staff|arcane_prayer_scroll|dexterous_prayer_scroll|arcanist_wand|bastion_bulwark|dragon_hunter_crossbow|earthshaker_maul|warped_bow|warped_buckler)$|^elderrobe_/;
+try {
+  for (const id of Object.keys(ITEMS)) CUT_IDS.test(id) && CUT_ITEMS.add(id);
+  const gone = new Set(MONSTERS.filter((m) => m && (CUT_MON.has(m.id) || m.raid || m.crypt)).map((m) => m.id));
+  for (let i = MONSTERS.length - 1; i >= 0; i--) MONSTERS[i] && gone.has(MONSTERS[i].id) && MONSTERS.splice(i, 1);
+  for (const id of gone) delete MONSTER_BY_ID[id];
+  for (const id of CUT_ITEMS) {
+    delete ITEMS[id];
+    try { delete SOURCES[id]; } catch (e) {}
+    S?.bank && delete S.bank[id];
+  }
+  for (const t in CLUE_UNIQUES) CLUE_UNIQUES[t] = [];
+  try { WARD_IDS.splice(0, WARD_IDS.length, ...WARD_IDS.filter((id) => ITEMS[id])); } catch (e) {}
+  try {
+    for (const s of WARD_SETS) Array.isArray(s[1]) && s[1].splice(0, s[1].length, ...s[1].filter((id) => ITEMS[id]));
+    WARD_SETS.splice(0, WARD_SETS.length, ...WARD_SETS.filter((s) => s[1].length));
+  } catch (e) {}
+  const used = new Set(MONSTERS.map((m) => m.area));
+  for (let i = AREAS.length - 1; i >= 0; i--) ["gwd", "minigames", "raids", "echo"].includes(AREAS[i][0]) && !used.has(AREAS[i][0]) && AREAS.splice(i, 1);
+} catch (e) { console.warn("cut purge", e); }
 // 5 · achievements, collection log pages and titles
 try { for (let i = ACHIEVEMENTS.length - 1; i >= 0; i--) if (CUT_ACH.has(ACHIEVEMENTS[i].id)) ACHIEVEMENTS.splice(i, 1); } catch (e) {}
 try {
@@ -51,19 +68,5 @@ render = ((o) => function () {
   const r = o.apply(this, arguments); try { cutTidy(document.getElementById('view')); } catch (e) {} return r;
 })(render);
 openModal = ((o) => function () { const r = o.apply(this, arguments); try { cutTidy(document.getElementById('modal')); } catch (e) {} return r; })(openModal);
-// 7 · saves: sell what's owned once (bank, worn gear, saved loadouts); leave the fight if it was a cut boss
-function cutMigrate() {
-  if (!S || S.cut55) return;
-  let coins = 0, n = 0;
-  const sell = (id, q) => { coins += Math.round(Math.min(ITEMS[id]?.value || 0, 1e6) * q); n += q; };   // capped: some of these were valued in the hundreds of millions
-  for (const id of Object.keys(S.bank || {})) if (CUT_ITEMS.has(id) && S.bank[id] > 0) { sell(id, S.bank[id]); delete S.bank[id]; }
-  for (const sl in S.equip || {}) if (CUT_ITEMS.has(S.equip[sl])) { sell(S.equip[sl], 1); S.equip[sl] = null; }
-  for (const st in S.kit || {}) for (const sl in S.kit[st] || {}) if (CUT_ITEMS.has(S.kit[st][sl])) { sell(S.kit[st][sl], 1); S.kit[st][sl] = null; }
-  try { if (CUT_MON.has(S.combat?.mon) || MONSTER_BY_ID[S.combat?.mon]?.raid || MONSTER_BY_ID[S.combat?.mon]?.crypt) { S.combat.fighting = false; S.combat.mon = 'chicken'; } } catch (e) {}
-  S.cut55 = 1;
-  if (coins) { S.coins += coins; setTimeout(() => { try { toast(`🧹 ${fmt(n)} items from removed activities were sold for 🪙${fmt(coins)}.`, 'info', 6000); } catch (e) {} }, 2500); }
-}
-try { cutMigrate(); } catch (e) {}
-load = ((o) => function () { const r = o.apply(this, arguments); try { cutMigrate(); } catch (e) {} return r; })(load);
 // riddle boxes are riddle boxes everywhere (the collection log called them "maps")
 SKN_RULES.push([/(\d+) (easy|medium|hard|elite|master) maps(?!\w)/g, '$1 $2 riddle boxes'], [/(\d+) (easy|medium|hard|elite|master) map(?!\w)/g, '$1 $2 riddle box']);

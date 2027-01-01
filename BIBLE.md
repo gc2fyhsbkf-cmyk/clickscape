@@ -506,3 +506,59 @@ Placeholders in the game until the pack lands. Make each its own folder in the n
 - Counter window (perfect block, 1.6s): abilities 50% stronger (damage or duration); an attack ability then cracks Stone Skin.
 - Names are original (Daniel: the first set borrowed RuneScape's). Old abilities removed.
 - Bot test, Normal, Daniel's save: good play 44s (combo 2.93/3 on average); sloppy play 84s (2.95/3); spamming 0 damage in 230s.
+
+## Art plan and future content art (31 Dec)
+- `ART_PLAN.md` holds the prioritized art list for the Higgsfield trial (P1 needed now, P2 Boss Hunter, P3 field: tier tool sheds, workers holding the equipped tier's tool, better action animation, P4 adventure ink drawings, P5 monster variants, P6 future content: armour sets, weapons, cosmetics, pets, P7 UI, P8 redo).
+- Art made for things not in the game yet goes in `art/future/<kind>/` and is listed here under "Future content art" with what it is for. It is not wired in until the feature is built.
+
+## v15.04 — first Higgsfield art in game (31 Dec)
+- Own icons: golden_riddle_box (casket series style), mysterious_pickaxe (ART_OWN set in 423; Rod/Hatchet still borrow gold art), effigy_fox (HD_ART_OWN in 431; other Effigies still use their pelt).
+- Pipeline: `python3 /home/claude/hf/proc.py <png> art/i/<id>.webp` (trims alpha >40, 5% margin, 128px). Haze in a model's alpha can shrink the crop: clamp alpha <40 to 0 first.
+- Armour-on-character test (nano_banana_3 edit on art/p/base): body comes back pixel-identical, so a helmet can be cut out as a layer (`/home/claude/hf/layer.py`). Snug helmets let base hair show; plan = one bald base head for use under helmets.
+- Attack clip test (seedance_2_5, 480p draft is the only free video size on the trial; 720p refused): start = end frame gives a clean loop, style holds, but the sword can drop out mid-swing. Fix by prompting the grip or using Kling.
+
+## v15.05 — P1 art pass (31 Dec)
+- 432-hfart.js (last before 398): HF_ART list gives 53 items their own art/i icon (overrides earlier `as` aliases). Add new ids there.
+- Done: Mysterious Rod/Hatchet, Fox/Otter/Bear camp beds, all 5 Effigies, Stone dust, Riddle Box, seed pouches II–VII (colours follow herbs: green, teal, blue, purple, gold, crimson, silver), herbs VI–VII, all 9 meals, Pastry, Stock, Daily Chest, Caravan Horn, 7 trinkets, 7 enchanting scrolls (gem-coloured seals), Shadow Ore, Gold Steel Band, Eternal Arcane Logs, Mending brew II–V.
+- Trial limit: 2 generations at a time across all models. About 25 s each.
+- Not done (feature not built yet): star-pelt beds, Stone Warden unique, riddle pet set.
+- Placeholder audit: 163 items that monsters can drop still use the old vector icons. Some carry RuneScape names (zulrahs_scales, voidwaker, inquisitors_*, dragon_hunter_lance, tyrannical/treasonous ring, ring_of_the_gods, seers/archers/warrior ring, eldritch_nightmare_staff): rename before giving them art.
+
+## v15.06 — RuneScape sweep + placeholder art (31 Dec)
+- 433-names.js: display-name renames (ids untouched). Items: Dark Bow→Duskstring Bow, Battlestaff→Warstaff (Fire/Smoke too), Staff of Fire→Flame Staff, the four Jars (Burrow Soil, Desert Grit, Bog Water, Rot), Holy Elixir→Sanctified Draught, Spectral/Seraphic Sigil→Phantom/Seraph Seal, Smouldering Stone→Cinderheart Stone, Frozen Key→Rime Key, Hydra Talon/Hide, Basilisk Mandible, Demonic/Serpenta's Faceplate, Azure/Arcane Fang, Burrower Pelt, Black Wyrm King's Trophy, Old-world Badge/Idol/Figurine/Reliquary, Broken Nest, Grand Battle Brew, Greater Accuracy/Defence Potion, Marksman Potion, Wyrmbone Necklace, Riveted Jerkin/Leggings, Hallow Masks, Apprentice Hat/Robe/Skirt, Pendant of Might/Precision/Sorcery, Band of Stamina, Forgeheart Mantle (was the broken "The's Mantle"), Hive-tempered Chainbody (was "(KQ)"), Drakehide Jerkin/Leggings/Bracers sets, Leather Cap/Jerkin/Leggings/Bracers. Thieving ladder: Townsfolk, Bakery Cart, Field Hand, Cloth Cart, Seed Merchant, Watchman, Silversmith's Table, Banner Knight, Templar, Jeweller's Table, Champion, Sylvan Ranger/Lord, Obsidian Smith. Monsters: Mossback Giant, Onyx Demon.
+- Pairs are also pushed into SKN_RULES so logs/tooltips clean on display. Runs after 279-renames (its 0 ms timer and wrappers).
+- LESSON: modules share one global scope. 433 first used `rnApply`, which silently replaced 279's function of the same name. Always prefix new top-level names.
+- Art: 3x3 sheets (seedream, 2k) give 9 icons per job. Tools in /home/claude/hf: sh.sh (download+debg+slice per sheets/plan.txt), slice.py, debg.py (edge flood + flat pale holes), install.py (p1/*.png → art/i + HF_ART), plan3.py (tier sheets).
+- 280 items now have own icons (HF_ART). Trial 5-hour limit is shared across all free image models.
+- v15.07: all reachable items now have own icons (552 in HF_ART; audit = items craftable, droppable or in bank whose itemIcon lacks art/ → 0).
+- Tier looks used: Shadow smoky grey-violet, Gold Steel steel+gold trim, Voidforged purple nebula, Ascended pearly opal, Exalted steel-blue+silver wings, Divine gold+halo star, Eternal green+gold knotwork, Godforged molten cracked red, Starmetal blue starfield, Voidsteel violet-black, Primordial mossy bronze-stone+green spirals. Named sets = tiers: Nullstone=Voidforged, Haloguard=Ascended, Bastion=Exalted, Aegisite=Divine, Everwall=Eternal, Titanite=Godforged, Lunarite=Starmetal, Abyssguard=Voidsteel, Worldstone=Primordial.
+- gt_needle = Crafting Box, gt_pestle = Bowl, gt_symbol = Moonflame Brooch; these three use a wood ladder (Arcane, Mystical, Ascended, Ascended II, Exalted, Exalted II...), not the metal tiers.
+- Sheet gotchas: some come back opaque white or gradient (debg handles), some with 10 drawings (reslice.py with '-' to skip); slice.py uses reading order when blob count = item count.
+
+## v15.08 — Boss Hunter art (31 Dec)
+- 434-bhart.js: ability/ultimate icons are art/ui/bh_<key>.webp (strike/split per style: bh_strike_melee etc., ults bh_ult_<style>). `ic` is a getter returning <img>; old glyph kept as A.glyph.
+- Stone Warden: arena art/bk/bh_warden.webp; phase art art/m/bh_warden_p2/p3.webp (edit model on massive_golem, fitted to the same bbox) swapped by a bhPhase wrapper with a flash.
+- Future boss art filed: art/future/boss/{swamp_hag,storm_caller,hollow_king,drake_ember,drake_frost}.webp (469x491 like art/m), arenas art/future/arena/{bog,storm}.webp.
+- Trial: daily session ~88% used 31 Dec 21:00; resets 18:08 UTC 1 Jan. 150 trial credits unused (Nano Banana Pro 2k = 2 credits/image ≈ 75 sheets).
+
+## v15.09 — Boss fight UI pass + painted Woodworking room (31 Dec)
+- 435-bhui.js: fight screen restyle. Painted emblems art/ui/bhui_{block,attack,dodge}.webp on Block/Attack/Dodge; forged-metal plates (inset bevel + coloured rim per action), framed bars, framed ability slots; Attack charge is a subtle rising glow with a bright edge.
+- 436-fieldpaint.js FIELD_PAINT: painted rooms. Daniel's rule: room features must be painted INTO the scene (edit model, same camera/light/perspective), never a floating overlay. ROOMS[sk].bg is a getter → bg / bg_f1 / bg_f2 / bg_f3 by feature level (1/3/5). Tool cabinet = shed1..4 (tiers 0-3) + shed_t4..t17, every tier drawn by Higgsfield (sheet of 9 from a reference cabinet + tier strip), cut with /home/claude/hf/cabcut.py (480 wide + baked contact shadow). Worker w1/w2 = 2-frame overlay (frame 2 by edit model, aligned by feet).
+- Tool tier order: 0 Bronze, 1 Ferrous, 2 Steel, 3 Blue Steel, 4 Ancient, 5 Volcanic, 6 Shadow, 7 Demonic, 8 Gold Steel, 9 Voidforged, 10 Ascended, 11 Exalted, 12 Divine, 13 Eternal, 14 Godforged, 15 Starmetal, 16 Voidsteel, 17 Primordial.
+- Done: fletching (art/f/fletch2, "bench") and crafting (craft2 bg_f1-3 painted Flax Loft replaces the pasted feat overlay; worker moved to x34). Next: alchemy/dark magic, carpentry, spellcraft, smithing; plus banked room upgrades for future features in art/future/field/<skill>/.
+
+## v15.11 — Layered rooms (31 Dec, after Daniel: "stop placing things over background art")
+- Rule: a room is a clean PLATE plus LAYERS. Every object is painted by the edit model INTO the plate (same camera, light, perspective, real contact shadow), then lifted out with /home/claude/hf/extract.py (colour-matches the edit to the plate outside the zone, keeps changed pixels + shadow, feathered zone edges). Layers are full-frame (box 0,0,100,100), stacked back to front: cabinet → feature → worker. Zones never let one object sit on another; where a nearer object overlaps a further one (bench in front of cabinet base), only the nearer object's hard pixels are used there, never its soft shadow.
+- Cabinet tiers: paint tier once into the plate, then 17 material-only edits of THAT image (shape/position never jump). Worker: painted into the plate, frame 2 = arms-only edit; both frames share one alpha (union) so nothing flickers.
+- fletching done: art/f/fletch2/{plate,cab_t0-17,feat1-3,wk1,wk2}.webp (24 files, 1.8 MB). Crafting is back on its old SCENE3 set until it's redone the same way (next).
+
+## v15.12 (31 Dec) Crafting layered room
+- Crafting rebuilt the layered way: art/f/craft3/{plate, cab_t0-17, feat1-3, wk1, wk2}.webp (2.6 MB). Old pasted SCENE3 crafting entry removed; craft2 deleted.
+- Flax Loft: 1 drying rack, 2 + spinning wheel and wool basket, 3 + loom and linen. Cabinet = crafter's thread cabinet, 18 painted materials. Crafter frame 2 lifts a stitch.
+- PIPELINE FIX: edit-model outputs are 2528x1696 (not exactly 3:2) and each generation stretches ~0.8% horizontally. ALWAYS run hf/align.py (ECC affine) on every edit before extract.py. Save layers with RGB zeroed under alpha 0 (no webp exact) to avoid block artefacts and bloat.
+- Tier swaps: keep tier 0's layer alpha, replace only the consensus cabinet silhouette (changed in >=9 of 17 tiers), so glow effects never leak onto the beams.
+
+## v15.13 (1 Jan) Brewing layered room
+- Brewing rebuilt the layered way: art/f/brew3/ (24 files, 1.8 MB). Brewer stirs the cauldron (2 frames). Apothecary cabinet on the right wall, 18 tier materials. Fence's Ledger: 1 writing desk with ledger, 2 + scales, coins and a strongbox under the desk, 3 + coin sack and a crate of bottles (stage 3 = stage 2 desk plus the new floor items, so the desk stays the same size). brew2 deleted.
+- hf/roombuild.py builds any room from room.json (featZone single zone; feature pixels over the cabinet kept only where they are solid AND have real texture change, so candle glow etc. never smears over the cabinet). hf/dl.py downloads finished jobs by index.
+- Still pasted (SCENE3): cooking only. Worker-only rooms still using pasted workers: smithing, dark magic, spellcraft, carpentry.

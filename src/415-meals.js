@@ -48,7 +48,8 @@ try {
         hp = a.hp,
         fix = (k, v, g) => Object.defineProperty(a, k, { get: g ? Object.assign(() => v, g) : () => v, set() {}, configurable: !0, enumerable: !0 });
       // level, work and XP are fixed numbers: later passes can't move them
-      (fix("xp", xp, { _xf: 1, _xpr: 1 }), fix("hp", hp), fix("lvl", L), fix("_L", L));
+      (fix("xp", xp, { _xf: 1, _xpr: 1 }), fix("hp", hp), fix("lvl", L), fix("_L", L), fix("_s", 0), fix("_s0", 0));
+      // v14.80: a later pass gave pies and stews a star (3 and 4) and the star pass then set their work to 2,816 and 13,824
       ACTIONS[a.id] = a;
       (STATION_ACTIONS[a.st] ||= []).push(a);
       ML_IDS.push(a.id);

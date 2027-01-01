@@ -191,17 +191,6 @@ const SFX2 = (() => {
   function (a) {
     return (SFX2("legend"), t(a));
   })(fanLegend)),
-  (chestModal = ((t) =>
-    function (a) {
-      const e = t(a);
-      return (SFX2("chest"), e);
-    })(chestModal)),
-  (deliver = ((t) =>
-    function (a) {
-      const e = S.lifetime.conDone || 0,
-        n = t(a);
-      return ((S.lifetime.conDone || 0) > e && SFX2("contract"), n);
-    })(deliver)),
   (attackAnim = ((t) =>
     function (a) {
       const e = lastAnim;
@@ -221,13 +210,6 @@ function boot52() {
       (t(a, e, n), /craft|Reforged/i.test(e) && SFX2("quality"));
     })(fanBanner)),
   JOURNEY.push(
-    [
-      "con1",
-      "📜 Complete a contract",
-      "Factions on the Contracts page (More) want things you make: finish an order for coins and permanent reputation.",
-      () => (S.lifetime.conDone || 0) >= 1,
-      () => totalLevel() >= 150,
-    ],
     [
       "wb1",
       "🌍 Send your fighter to the World boss",

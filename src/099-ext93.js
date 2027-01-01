@@ -65,7 +65,7 @@ function petCat(e) {
       ? "event"
       : PET_SRC[e]
         ? "boss"
-        : /ToB|ToA|CoX|Gauntlet|Crystal Trial|raid|Inferno|Colosseum/i.test(t.desc) || "olmlet" === e
+        : /ToB|ToA|CoX|Gauntlet|Crystal Trial|raid|Inferno|Colosseum/i.test(t.desc)
           ? "raid"
           : "other";
 }
@@ -80,14 +80,9 @@ function petRarity(e) {
 }
 const PET_HINT = {
   snail: "🌱 Farming harvests",
-  olmlet: "🏛️ Chambers raid",
   wolfbeast: "📜 Master treasure maps",
-  crystalling: "💎 Crystal Trial",
-  lil_zik: "🩸 Theatre raid",
-  tumekens_guardian: "🏺 Tombs raid",
   kovac: "⚒️ Foundry crates",
   voidborn_protector: "🌀 Rift pouches",
-  explorer: "🧭 Expeditions",
   phoenix: "🔥 Frostheart (Firemaking)",
   tiny_tempor: "🌩️ Stormspirit (Fishing)",
   lavaling: "🌋 Magma Titan (Mining)",

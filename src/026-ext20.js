@@ -84,7 +84,7 @@ function deRune(e, s = new Set(), t = 9) {
         r && "number" == typeof e[t] ? ((e[r] = (e[r] || 0) + third(e[t])), delete e[t]) : deRune(e[t], s);
       }
 }
-([MONSTERS, CRATES, DROP_BANDS, TOA_COMMON, TOB_COMMON, IMP_LOOT].forEach((e) => deRune(e)),
+([MONSTERS, CRATES, DROP_BANDS, IMP_LOOT].forEach((e) => deRune(e)),
   deRune(RDT, void 0, 2),
   deRune(TRIBUTE_POOL, void 0, 1));
 for (let e = GE_ITEMS.length - 1; e >= 0; e--) runeSwap(GE_ITEMS[e]) && (GE_SET.delete(GE_ITEMS[e]), GE_ITEMS.splice(e, 1));

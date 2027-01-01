@@ -75,11 +75,21 @@ const alS = () => (S.alch ||= { pts: 0, refs: [], cur: [] }),
   alFuelOk = (e) => !!ITEMS[e] && alVal(e) > 0 && !S.locked?.[e] && have(e) > 0,
   AL_H = 5;
 let ALFIT = null;
+let ALFIT_BUSY = !1;
 function alFit() {
   if (ALFIT) return ALFIT;
+  if (ALFIT_BUSY) return { c: 6, b: 0.3 }; // v15.01: a burn's work reads this fit; never re-enter while building it
+  ALFIT_BUSY = !0;
+  try {
+    return alFitBuild();
+  } finally {
+    ALFIT_BUSY = !1;
+  }
+}
+function alFitBuild() {
   const e = [];
   for (const a of Object.values(ACTIONS)) {
-    if (!a || a.retired || 0 !== a._s || !a.out || !(a.xp > 0) || !(a.hp > 0) || "fire" === a.st) continue;
+    if (!a || "fire" === a.st || a.retired || 0 !== a._s || !a.out || !(a.xp > 0) || !(a.hp > 0)) continue;
     const t = ITEMS[Object.keys(a.out)[0]]?.value;
     t > 0 && e.push([Math.log(t), Math.log(a.xp / a.hp)]);
   }
@@ -101,12 +111,13 @@ const alCircles = () =>
 let AL_SRC = null;
 function alSrcRate(e) {
   if (!AL_SRC) {
-    AL_SRC = {};
+    const S0 = {};
+    AL_SRC = S0; // v15.01: set first so a re-entrant call sees a (partial) table instead of rebuilding it
     for (const e of Object.values(ACTIONS))
-      if (e && !e.retired && "fire" !== e.st && e.out && e.xp > 0 && e.hp > 0 && !e.star)
+      if (e && "fire" !== e.st && !e.retired && e.out && e.xp > 0 && e.hp > 0 && !e.star)
         for (const a in e.out) {
           const t = e.xp / e.hp / Math.max(1, e.out[a]);
-          (AL_SRC[a] > 0 && !(t < AL_SRC[a])) || (AL_SRC[a] = t);
+          (S0[a] > 0 && !(t < S0[a])) || (S0[a] = t);
         }
   }
   if (AL_SRC[e] > 0) return AL_SRC[e];

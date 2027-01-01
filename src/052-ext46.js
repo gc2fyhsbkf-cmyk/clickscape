@@ -82,7 +82,6 @@ function recordRows() {
     ["💀", "Monsters killed", fmt(e.kills || 0)],
     ["👑", "Most-killed boss", a ? `${a[0].icon} ${a[0].name} <small>${fmt(a[1])} KC</small>` : "—"],
     ["🌀", "Ascensions · TD · Apotheosis", `${fmt(lifeAsc())} · ${fmt(tcount())} · ${fmt(apoCount())}`],
-    ["📜", "Contracts done", fmt(e.conDone || 0)],
     ["📖", "Codex sets · trophies", `${codexSets()} · +${fmtD(100 * (M.trophy || 0))}% dmg`],
     ["⭐", "Specialists · Elder pets", `${s} · ${n}`],
     ["👗", "Wardrobe pieces", `${wardOwned().length}/${WARD_IDS.length}`],
